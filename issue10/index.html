@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第10回｜大腸がんの中の口内菌 — 犯人は亜種の「半分」だけだった</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#5b6e46; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #5b6e46; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#5b6e46; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.prev { background:#8a5a2e; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:#efe9da; border:1px solid #d8cfb4; border-radius:999px; padding:6px 12px; font-size:13px; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  @media (max-width:640px){ .strip{ grid-template-columns:repeat(5,1fr); gap:5px; } }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } }
+  .todo { border:2px dashed #9db38a !important; background:#f6f8f1 !important; min-height:120px; display:flex; flex-direction:column; justify-content:center; }
+  .todo figcaption { text-align:center; color:#5b6e46; font-weight:700; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  .tplgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:640px){ .tplgrid{ grid-template-columns:1fr; } }
+  .tpl { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:8px; }
+  .tpl p { font-size:12.5px; text-align:center; margin-top:4px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#5b6e46; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #5b6e46; color:#5b6e46; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">病理・最新研究ダイジェスト 第10回</div>
+  <h1>大腸がんの中にいた口内菌。<br>「犯人」は亜種の半分だけだった</h1>
+  <p class="cite">Zepeda-Rivera M, et al. <i>Nature</i> 2024;628:424–432（大腸癌とフソバクテリウム）</p>
+
+  <!-- 結論の模式図 -->
+  <figure>
+    <svg viewBox="0 0 640 190" width="100%" role="img" aria-label="結論の模式図">
+      <!-- 口 -->
+      <text x="70" y="24" font-size="14" font-weight="700">口の中</text>
+      <rect x="20" y="34" width="130" height="90" rx="10" fill="#eef3e6" stroke="#9db38a"/>
+      <g stroke-width="5" stroke-linecap="round">
+        <line x1="40" y1="55" x2="62" y2="55" stroke="#4e9a51"/><line x1="85" y1="50" x2="107" y2="50" stroke="#8e7cc3"/>
+        <line x1="45" y1="80" x2="67" y2="80" stroke="#8e7cc3"/><line x1="90" y1="85" x2="112" y2="85" stroke="#4e9a51"/>
+        <line x1="55" y1="105" x2="77" y2="105" stroke="#4e9a51"/><line x1="95" y1="108" x2="117" y2="108" stroke="#8e7cc3"/>
+      </g>
+      <text x="30" y="145" font-size="12">C1（緑）とC2（紫）が半々</text>
+      <!-- 胃 -->
+      <text x="245" y="24" font-size="14" font-weight="700">胃の酸</text>
+      <rect x="205" y="34" width="130" height="90" rx="10" fill="#fdeeee" stroke="#d99a9a"/>
+      <g stroke-width="5" stroke-linecap="round" opacity="0.9">
+        <line x1="225" y1="60" x2="247" y2="60" stroke="#4e9a51" opacity="0.25"/>
+        <line x1="255" y1="80" x2="277" y2="80" stroke="#8e7cc3"/>
+        <line x1="230" y1="100" x2="252" y2="100" stroke="#4e9a51" opacity="0.25"/>
+        <line x1="285" y1="65" x2="307" y2="65" stroke="#8e7cc3"/>
+      </g>
+      <text x="200" y="145" font-size="12">pH3で10分＝両方死ぬ。</text>
+      <text x="200" y="162" font-size="12">餌（グルタミン酸）があるとC2だけ約60分生存</text>
+      <!-- 腫瘍 -->
+      <text x="450" y="24" font-size="14" font-weight="700">大腸がんの中</text>
+      <rect x="400" y="34" width="220" height="90" rx="10" fill="#f1eefb" stroke="#8e7cc3"/>
+      <g stroke-width="5" stroke-linecap="round">
+        <line x1="420" y1="55" x2="442" y2="55" stroke="#8e7cc3"/><line x1="460" y1="50" x2="482" y2="50" stroke="#8e7cc3"/>
+        <line x1="500" y1="58" x2="522" y2="58" stroke="#8e7cc3"/><line x1="545" y1="48" x2="567" y2="48" stroke="#8e7cc3"/>
+        <line x1="430" y1="85" x2="452" y2="85" stroke="#8e7cc3"/><line x1="480" y1="90" x2="502" y2="90" stroke="#4e9a51"/>
+        <line x1="530" y1="82" x2="552" y2="82" stroke="#8e7cc3"/><line x1="565" y1="95" x2="587" y2="95" stroke="#8e7cc3"/>
+        <line x1="455" y1="108" x2="477" y2="108" stroke="#8e7cc3"/><line x1="520" y1="110" x2="542" y2="110" stroke="#8e7cc3"/>
+      </g>
+      <text x="410" y="145" font-size="12">残るのは、ほぼC2だけ</text>
+      <!-- 矢印 -->
+      <line x1="155" y1="79" x2="198" y2="79" stroke="#888" stroke-width="2.5" marker-end="url(#arr)"/>
+      <line x1="340" y1="79" x2="393" y2="79" stroke="#888" stroke-width="2.5" marker-end="url(#arr)"/>
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#888"/></marker></defs>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：フソバクテリウム亜種animalisは2系統（C1/C2）に分かれ、腫瘍に居つくのはC2だけ</figcaption>
+  </figure>
+
+  <!-- 火の連鎖 -->
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>2012</b>　2チームが独立に発見。同じ雑誌（Genome Research）の同じ号に並んで掲載：大腸がんに口内菌フソバクテリウムが多い（Kosticら／Castellarinら）</div>
+    <div class="step"><b>2013</b>　Rubinsteinら：菌の接着分子FadAが大腸上皮のE-cadherinにくっついてβ-cateninを動かす＝「ただ居るだけではない」</div>
+    <div class="step"><b>2017</b>　Bullmanら（Science）：菌は転移にも付いていく。抗菌薬メトロニダゾールで菌入りの腫瘍の増殖が鈍る（下のISH像）</div>
+    <div class="step"><b>2020</b>　「がんマイクロバイオーム」ブーム。血液や組織の菌DNAでがんを診断できる、という大規模解析がNatureに出る</div>
+    <div class="step"><b>2023</b>　大反発：Gihawiら（mBio）が再解析し「分類器は全面的に間違い。ヒトのDNAを菌と誤認」と発表（下のゴシップ欄）</div>
+    <div class="step"><b>2024</b>　本論文：DNAの断片ではなく、腫瘍から生きた菌を実際に培養して全ゲノムを読む「原点回帰」で、犯人を系統レベルまで追い詰めた</div>
+  </div>
+
+  <!-- 周辺論文の図：Bullman 2017 ISH -->
+  <h2>まず「目で見る」証拠（2017年の布石）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/bullman2017_fig2_ish.jpg" alt="Bullman 2017のin situ hybridization像" loading="lazy" decoding="async">
+      <span class="badge" style="left:31%; top:20%;">1</span>
+      <span class="badge" style="left:70%; top:55%;">2</span>
+    </div>
+    <figcaption><span class="tag prev">周辺論文の図</span>Bullman et al., Science 2017, Fig.2：in situ hybridization（赤＝フソバクテリウム）。上段＝大腸がん原発巣、下段＝肝転移巣</figcaption>
+    <p class="legend"><b>1</b> 原発巣：がん細胞の集団の中に赤い菌が入り込む（左端Aは粘膜表面のバイオフィルム）　<b>2</b> 肝転移巣（緑線の右が正常肝）にも、がんの腺管の中に菌がいる</p>
+    <p class="legend">数字：原発巣と転移巣で菌のゲノムは <span class="num">99.9%超</span> 一致＝同じ株が付いていった。凍結ペア11例中9例（82%）で原発巣が菌陽性。</p>
+  </figure>
+
+  <!-- Fig.1 -->
+  <h2>材料集め：腫瘍から生きた菌を採る</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_niche.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+      <span class="badge" style="left:13%; top:6%;">1</span>
+      <span class="badge" style="left:83%; top:53%;">2</span>
+      <span class="badge" style="left:48%; top:75%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：材料の集め方（a）、菌種の内訳（b）、遺伝子の比較（c–e）、亜種の内訳（f）、病原因子の表（g）</figcaption>
+    <p class="legend"><b>1</b> 材料集めの全体図：腫瘍から培養した株と、口から採った株を、全ゲノム＋メチル化まで読む　<b>2</b> 亜種で分けると、腫瘍に多いのは animalis（Fna）だけ（P=0.0232）。他の亜種は差なし　<b>3</b> 病原因子（fadA、fap2等）の有無の一覧表。Fnaの中で「一部の因子を持たない一団」が見えた＝2系統発見のきっかけ</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">130個の腫瘍 → 培養できたのは59人分・65株（嫌気性菌はそれだけ難しい）</span><br>
+    <small>全ゲノムを閉じて読んだのは146株。そのうちフソバクテリウム・ヌクレアタム（Fn）は135株＝腫瘍由来55＋口由来80。口の株はATCCと韓国の口腔菌バンク（KCOM）からの借り物。</small>
+  </div>
+
+  <!-- Fig.2 -->
+  <h2>発見：亜種は2つに割れていた</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2_clades.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+      <span class="badge" style="left:15%; top:24%;">1</span>
+      <span class="badge" style="left:47%; top:22%;">2</span>
+      <span class="badge" style="left:80%; top:68%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：全ゲノム系統樹（a）、ANIの表（b）、遺伝子内容の地図（c）、主成分分析（d）、メチル化の違い（e）、口と腫瘍での系統の割合（f）</figcaption>
+    <p class="legend"><b>1</b> 系統樹：Fnaの輪が緑（C1）と紫（C2）に割れる　<b>2</b> ANI表の黒い2ブロック＝C1とC2。系統の間は似ていない　<b>3</b> 割合の棒グラフ：口の中ではC1とC2は半々（NS＝差なし）。腫瘍ではC2が圧倒的（P&lt;0.00001）</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">ANI（ゲノム同士の一致率）＝ 一致した塩基 ÷ 比べた塩基の全体</span><br>
+    <small>細菌の「種」の境界はANI 95%。C1とC2の間は <span class="num">91.6–93.1%</span> ＝「同じ亜種の2系統」というより、ほぼ別種どうしの距離。</small>
+  </div>
+
+  <!-- もし違えば Set 1 -->
+  <h2>「もし違えば」①：系統の割合の読み方</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <text x="4" y="30" font-size="11">口</text>
+        <rect x="30" y="18" width="80" height="16" fill="#4e9a51"/><rect x="110" y="18" width="80" height="16" fill="#8e7cc3"/>
+        <text x="4" y="72" font-size="11">腫瘍</text>
+        <rect x="30" y="60" width="24" height="16" fill="#4e9a51"/><rect x="54" y="60" width="136" height="16" fill="#8e7cc3"/>
+        <text x="30" y="102" font-size="10" fill="#4e9a51">■ C1</text><text x="80" y="102" font-size="10" fill="#8e7cc3">■ C2</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：口は半々、腫瘍はC2ばかり</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <text x="4" y="30" font-size="11">口</text>
+        <rect x="30" y="18" width="80" height="16" fill="#4e9a51"/><rect x="110" y="18" width="80" height="16" fill="#8e7cc3"/>
+        <text x="4" y="72" font-size="11">腫瘍</text>
+        <rect x="30" y="60" width="80" height="16" fill="#4e9a51"/><rect x="110" y="60" width="80" height="16" fill="#8e7cc3"/>
+        <text x="30" y="102" font-size="10" fill="#4e9a51">■ C1</text><text x="80" y="102" font-size="10" fill="#8e7cc3">■ C2</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「系統は関係ない」なら：腫瘍でも半々のまま</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <text x="4" y="30" font-size="11">口</text>
+        <rect x="30" y="18" width="80" height="16" fill="#4e9a51"/><rect x="110" y="18" width="80" height="16" fill="#8e7cc3"/>
+        <text x="4" y="72" font-size="11">腫瘍</text>
+        <rect x="30" y="60" width="136" height="16" fill="#4e9a51"/><rect x="166" y="60" width="24" height="16" fill="#8e7cc3"/>
+        <text x="30" y="102" font-size="10" fill="#4e9a51">■ C1</text><text x="80" y="102" font-size="10" fill="#8e7cc3">■ C2</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「逆」なら：腫瘍で多いのはC1の方だったはず</p>
+    </div>
+  </div>
+
+  <!-- Fig.3 -->
+  <h2>C2だけが持つ「道具」</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3_compare.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+      <span class="badge" style="left:19%; top:9%;">1</span>
+      <span class="badge" style="left:53%; top:9%;">2</span>
+      <span class="badge" style="left:48%; top:86%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：病原因子の割合（a）、がん細胞への侵入の写真と棒グラフ（b）、遺伝子の地図（c）、オペロンの並び（d）、発現の変化（e,f）</figcaption>
+    <p class="legend"><b>1</b> 病原因子の顔ぶれが系統で違う。fap2・cmpA・fusolisinはC2だけが持つ　<b>2</b> 大腸がん細胞株への侵入：C2の方が多い（P=0.0113）　<b>3</b> C2だけが持つ遺伝子の並び（eut／pdu）＝腸の中の栄養（エタノールアミン等）を使う道具。C2関連の遺伝子因子は195個</p>
+    <p class="legend">姿も違う：菌の長さ C1 平均2.01μm 対 C2 平均 <span class="num">5.26μm</span>（C2は細長い）。</p>
+  </figure>
+
+  <!-- Fig.4 -->
+  <h2>マウス：C2を飲ませると腺腫が増える</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4_mouse.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+      <span class="badge" style="left:35%; top:20%;">1</span>
+      <span class="badge" style="left:64%; top:36%;">2</span>
+      <span class="badge" style="left:90%; top:20%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：実験の組み立て（a）、大腸の腺腫の数（b）、腸の代謝物の分布（c）</figcaption>
+    <p class="legend"><b>1</b> 大腸炎を起こしたApc<sup>Min/+</sup>マウスに、菌を1回だけ飲ませる（各群8匹、菌は系統ごとに3株混合）　<b>2</b> 大腸の腺腫の数：C2群だけ多い（対C1 P=0.0070／対対照 P=0.0009）。C1群は対照と差なし（NS）　<b>3</b> 代謝物1,296種の分布：C2群だけ別の集団に離れる</p>
+  </figure>
+
+  <!-- もし違えば Set 2 -->
+  <h2>「もし違えば」②：マウスの腺腫の数</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="25" y1="8" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/>
+        <g fill="#888"><circle cx="50" cy="92" r="4"/><circle cx="62" cy="96" r="4"/><circle cx="56" cy="86" r="4"/></g>
+        <g fill="#4e9a51"><circle cx="100" cy="90" r="4"/><circle cx="112" cy="95" r="4"/><circle cx="106" cy="84" r="4"/></g>
+        <g fill="#8e7cc3"><circle cx="152" cy="88" r="4"/><circle cx="164" cy="66" r="4"/><circle cx="158" cy="48" r="4"/><circle cx="170" cy="30" r="4"/><circle cx="148" cy="74" r="4"/></g>
+        <text x="38" y="122" font-size="10">対照</text><text x="94" y="122" font-size="10">C1</text><text x="146" y="122" font-size="10">C2</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：C2だけ多い。C1は対照並み</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="25" y1="8" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/>
+        <g fill="#888"><circle cx="50" cy="92" r="4"/><circle cx="62" cy="96" r="4"/><circle cx="56" cy="86" r="4"/></g>
+        <g fill="#4e9a51"><circle cx="100" cy="90" r="4"/><circle cx="112" cy="95" r="4"/><circle cx="106" cy="84" r="4"/></g>
+        <g fill="#8e7cc3"><circle cx="152" cy="91" r="4"/><circle cx="164" cy="96" r="4"/><circle cx="158" cy="85" r="4"/></g>
+        <text x="38" y="122" font-size="10">対照</text><text x="94" y="122" font-size="10">C1</text><text x="146" y="122" font-size="10">C2</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「菌は無関係」なら：3群とも同じくらい</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="25" y1="8" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/>
+        <g fill="#888"><circle cx="50" cy="92" r="4"/><circle cx="62" cy="96" r="4"/><circle cx="56" cy="86" r="4"/></g>
+        <g fill="#4e9a51"><circle cx="100" cy="88" r="4"/><circle cx="112" cy="64" r="4"/><circle cx="106" cy="46" r="4"/><circle cx="118" cy="30" r="4"/><circle cx="96" cy="72" r="4"/></g>
+        <g fill="#8e7cc3"><circle cx="152" cy="91" r="4"/><circle cx="164" cy="96" r="4"/><circle cx="158" cy="85" r="4"/></g>
+        <text x="38" y="122" font-size="10">対照</text><text x="94" y="122" font-size="10">C1</text><text x="146" y="122" font-size="10">C2</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「逆」なら：増えるのはC1群の方だったはず</p>
+    </div>
+  </div>
+
+  <!-- Fig.5 -->
+  <h2>ヒトで確かめる：切除標本と便</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig5_human.jpg" alt="論文Fig.5" loading="lazy" decoding="async">
+      <span class="badge" style="left:52%; top:8%;">1</span>
+      <span class="badge" style="left:83%; top:8%;">2</span>
+      <span class="badge" style="left:44%; top:84%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.5：腫瘍と隣接正常のペア比較（a）、2つのコホート（b）、便のメタ解析（c）、便627人分の内訳（d）</figcaption>
+    <p class="legend"><b>1</b> 菌種レベルでは Fn が腫瘍に多い（P=0.0022、ペア62例）　<b>2</b> 系統まで分けると、C2だけが腫瘍に多い（P=0.0093）。C1は差なし（P=0.2154）　<b>3</b> 便627人分の内訳：C2だけ検出147人／C1だけ5人／両方31人／どちらも無し444人</p>
+    <p class="legend">腫瘍の中の比較は2コホートで再現（n=116 で P=0.0009、n=86 で P=0.0014）。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">便でFnaが見つかる割合：大腸がん 29.2% ÷ 健常 4.8% ≒ 6.1倍</span><br>
+    <small>便メタゲノムの再解析（がん627人／健常619人）。ただし系統別に分けると、差を担うのはC2。C2と一緒でないC1は、がんとの関連が消える。</small>
+  </div>
+
+  <!-- もし違えば Set 3 -->
+  <h2>「もし違えば」③：腫瘍 vs 隣の正常組織</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="25" y1="8" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/>
+        <line x1="55" y1="88" x2="155" y2="30" stroke="#8e7cc3" stroke-width="3"/>
+        <line x1="55" y1="70" x2="155" y2="66" stroke="#4e9a51" stroke-width="3"/>
+        <circle cx="55" cy="88" r="4" fill="#8e7cc3"/><circle cx="155" cy="30" r="4" fill="#8e7cc3"/>
+        <circle cx="55" cy="70" r="4" fill="#4e9a51"/><circle cx="155" cy="66" r="4" fill="#4e9a51"/>
+        <text x="38" y="122" font-size="10">正常</text><text x="140" y="122" font-size="10">腫瘍</text>
+        <text x="160" y="30" font-size="10" fill="#8e7cc3">C2</text><text x="160" y="66" font-size="10" fill="#4e9a51">C1</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：C2だけ腫瘍で増える</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="25" y1="8" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/>
+        <line x1="55" y1="85" x2="155" y2="35" stroke="#8e7cc3" stroke-width="3"/>
+        <line x1="55" y1="75" x2="155" y2="45" stroke="#4e9a51" stroke-width="3"/>
+        <circle cx="55" cy="85" r="4" fill="#8e7cc3"/><circle cx="155" cy="35" r="4" fill="#8e7cc3"/>
+        <circle cx="55" cy="75" r="4" fill="#4e9a51"/><circle cx="155" cy="45" r="4" fill="#4e9a51"/>
+        <text x="38" y="122" font-size="10">正常</text><text x="140" y="122" font-size="10">腫瘍</text>
+        <text x="160" y="35" font-size="10" fill="#8e7cc3">C2</text><text x="160" y="45" font-size="10" fill="#4e9a51">C1</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「両系統とも増える」なら：種レベルで見ても同じ結論だった</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="25" y1="8" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/>
+        <line x1="55" y1="60" x2="155" y2="58" stroke="#8e7cc3" stroke-width="3"/>
+        <line x1="55" y1="75" x2="155" y2="73" stroke="#4e9a51" stroke-width="3"/>
+        <circle cx="55" cy="60" r="4" fill="#8e7cc3"/><circle cx="155" cy="58" r="4" fill="#8e7cc3"/>
+        <circle cx="55" cy="75" r="4" fill="#4e9a51"/><circle cx="155" cy="73" r="4" fill="#4e9a51"/>
+        <text x="38" y="122" font-size="10">正常</text><text x="140" y="122" font-size="10">腫瘍</text>
+        <text x="160" y="58" font-size="10" fill="#8e7cc3">C2</text><text x="160" y="73" font-size="10" fill="#4e9a51">C1</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「どちらも増えない」なら：2012年の発見自体が成り立たない</p>
+    </div>
+  </div>
+
+  <!-- 数字の倉庫（折り畳み） -->
+  <details>
+    <summary>数字の倉庫（タップで開く）</summary>
+    <ul>
+      <li>胃の酸の関門：模擬胃液pH3では両系統とも10分で死滅。グルタミン酸を足すとC2だけ約60分生存（GDARという耐酸システムはC2の全株にあり、C1には無い）</li>
+      <li>酸化ストレス：C2マウスでは GSSG/GSH比 が対照の3.5倍・C1の3.0倍（P=0.0031／0.0047、代謝物は各群4匹）</li>
+      <li>メチル化の指紋：モチーフ GTNm6AC と GCm6AG はC1の100%・C2の0%。Gm6ANTC はC1の0%・C2の63%</li>
+      <li>便メタ解析の効果量：C2＝0.45（P=5.55×10<sup>−15</sup>）、C1＝0.21（P=4.45×10<sup>−4</sup>）。ただしC2共存例を除くとC1は有意でなくなる</li>
+      <li>大腸がん関連遺伝子クラスター：483個（口側は241個）。C2関連は195個。eut/pduの2つのオペロンでC2固有内容の約20%</li>
+      <li>査読の期間：投稿2023年2月19日 → 受理2024年2月8日（約1年）</li>
+    </ul>
+  </details>
+
+  <!-- 泥臭さ -->
+  <h2>泥臭いところ</h2>
+  <div class="chips">
+    <span class="chip">嫌気培養：腫瘍130個に挑んで、株が取れたのは59人分</span>
+    <span class="chip">対照の口の株は、ATCCと韓国の菌バンクからの借り物</span>
+    <span class="chip">分野の標準モデル株（Fnn ATCC 25586）は別の亜種で、大腸がん関連遺伝子は17.6%しか持っていなかった＝10年間の実験の土台がずれていた</span>
+    <span class="chip">マウスの便からは、飲ませた菌が低レベルでしかも検出不安定（それでも腺腫は増えた）</span>
+    <span class="chip">マウスは各群8匹・菌は1回だけ経口投与</span>
+    <span class="chip">「種」として測ると見えず、「系統」まで分解して初めて見えた</span>
+  </div>
+
+  <!-- ゴシップ（一次資料で裏付けたものだけ） -->
+  <h2>裏話：分野を揺らした大反発</h2>
+  <div class="gossip">
+    <b>2020年のNature論文への全面否定。</b>「菌のDNAで33種のがんを当てられる」としたPooreらの大規模解析（TCGA 17,625検体）を、2023年にGihawiら（ジョンズ・ホプキンス、Salzbergら）が再解析（mBio）。ヒトのDNAを菌と誤認して数百万件の偽陽性が出ていたこと、データ変換の誤りが「がん種ごとの人工的な指紋」を作っていたことを示し、「分類器は全面的に間違い」と結論。同データを使った後続研究10本超も巻き添えとされた。DNA断片だけの研究が疑いの目で見られる時代に、本論文が「生きた菌を培養して株で示す」古典的手法に戻ったのには、この背景がある。
+  </div>
+
+  <!-- 間のコマ（仮枠） -->
+  <h2>間のコマ</h2>
+  <div class="strip">
+    <figure><img src="assets/gap-fuso-a1.jpg" alt="口の中の糸状の細菌" loading="lazy" decoding="async"><figcaption>A1 口の中：歯ぐきに付く糸状の菌</figcaption></figure>
+    <figure><img src="assets/gap-fuso-a2.jpg" alt="胃の酸を通り抜ける菌" loading="lazy" decoding="async"><figcaption>A2 胃の酸の中を通り抜ける</figcaption></figure>
+    <figure><img src="assets/gap-fuso-a3.jpg" alt="大腸に到着する菌" loading="lazy" decoding="async"><figcaption>A3 大腸にたどり着く</figcaption></figure>
+    <figure><img src="assets/gap-fuso-a4.jpg" alt="腫瘍の中に居つく菌" loading="lazy" decoding="async"><figcaption>A4 腫瘍の中に居ついて増える</figcaption></figure>
+    <figure><img src="assets/gap-fuso-a5.jpg" alt="ポリープが増えた腸" loading="lazy" decoding="async"><figcaption>A5 ポリープが増えた腸</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）</span>始点＝論文にある／間は論文にない／終点＝論文にある</p>
+
+  <!-- 周辺のコマ（仮枠） -->
+  <h2>周辺のコマ</h2>
+  <div class="strip">
+    <figure><img src="assets/gap-fuso-b1.jpg" alt="嫌気チャンバーでシャーレを扱う研究者" loading="lazy" decoding="async"><figcaption>B1 嫌気チャンバーでシャーレを扱う</figcaption></figure>
+    <figure><img src="assets/gap-fuso-b2.jpg" alt="大型シーケンサーにセルを入れる研究者" loading="lazy" decoding="async"><figcaption>B2 大型シーケンサーにセルを入れる</figcaption></figure>
+    <figure><img src="assets/gap-fuso-b3.jpg" alt="コロニーをピンセットで釣る手" loading="lazy" decoding="async"><figcaption>B3 コロニーをピンセットで釣る</figcaption></figure>
+    <figure><img src="assets/gap-fuso-b4.jpg" alt="系統樹と棒グラフの解析画面" loading="lazy" decoding="async"><figcaption>B4 系統樹と棒グラフの解析画面</figcaption></figure>
+    <figure><img src="assets/gap-fuso-b5.jpg" alt="夜に培養器の前で待つ研究者" loading="lazy" decoding="async"><figcaption>B5 夜、培養器の前で待つ研究者</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）</span>製品・機械・方法の「周辺」＝卓越した読者が頭の中で補う画像</p>
+
+  <!-- もし違えば 生成枠（仮枠） -->
+  <h2>「もし違えば」の追加コマ</h2>
+  <div class="strip" style="grid-template-columns:repeat(3,1fr);">
+    <figure><img src="assets/gap-fuso-c1.jpg" alt="割合パターンの模式図：左は半々、右は赤い長菌ばかり" loading="lazy" decoding="async"><figcaption>C1 左は半々・右は赤い長菌ばかり</figcaption></figure>
+    <figure><img src="assets/gap-fuso-c2.jpg" alt="割合パターンの模式図：左右とも半々" loading="lazy" decoding="async"><figcaption>C2 左右とも半々（差がない）</figcaption></figure>
+    <figure><img src="assets/gap-fuso-c3.jpg" alt="割合パターンの模式図：左は赤ばかり、右は青ばかり" loading="lazy" decoding="async"><figcaption>C3 左は赤ばかり・右は青ばかり（正反対）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>教材用の模式図として生成したもの（実データの改変ではない）</p>
+
+  <!-- フィードバック -->
+  <h2>この回はどうだった？</h2>
+  <div class="fb">
+    <span>実務に届いた</span><span>既に知っていた</span><span>実務と遠い</span><span>対照図が分かりやすい</span><span>次は別の臓器で</span>
+  </div>
+
+  <p class="src">出典：Zepeda-Rivera M, et al. Nat. 2024 Apr;628(8007):424–432. doi:10.1038/s41586-024-07182-w（PMC11006615）／周辺論文：Bullman S, et al. Science. 2017;358:1443–1448（PMC5823247）／火付け役：Kostic AD, et al. Genome Res. 2012;22:292–298、Castellarin M, et al. Genome Res. 2012;22:299–306、Rubinstein MR, et al. Cell Host Microbe. 2013;14:195–206／反発：Gihawi A, et al. mBio. 2023;14(5):e01607-23（対象は Poore GD, et al. Nature. 2020 の再解析）。模式図・テンプレートは原典の数字の「形」をなぞったもので、データそのものではない。</p>
+
+</div>
+</body>
+</html>
