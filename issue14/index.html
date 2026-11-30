@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第14回｜顕微鏡はそのまま、標本を膨らませる — 電顕なしで足突起が見えた</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#5a4a7a; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #5a4a7a; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#5a4a7a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  @media (max-width:640px){ .strip{ grid-template-columns:repeat(5,1fr); gap:5px; } }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } }
+  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+  .strip3 figure { padding:6px; margin-bottom:0; }
+  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .strip4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
+  .strip4 figure { padding:6px; margin-bottom:0; }
+  .strip4 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  .tplgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:640px){ .tplgrid{ grid-template-columns:1fr; } }
+  .tpl { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:8px; }
+  .tpl p { font-size:12.5px; text-align:center; margin-top:4px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#5a4a7a; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #5a4a7a; color:#5a4a7a; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#5a4a7a; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">病理・最新研究ダイジェスト 第14回</div>
+  <h1>顕微鏡はそのまま、標本を膨らませる<br>— 電顕なしで「足突起」が見えた</h1>
+  <p class="cite">Zhao Y, Bucur O, Irshad H, et al. <i>Nature Biotechnology</i> 2017;35(8):757–764（expansion pathology：臨床標本を物理的に約4.5倍に膨らませて測る）</p>
+
+  <!-- 結論の模式図 -->
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">解像度は、レンズではなく標本の側で稼ぐ</text>
+      <g>
+        <rect x="40" y="60" width="200" height="10" fill="#8a7fb0"/>
+        <rect x="40" y="60" width="50" height="10" fill="#b03a2e"/>
+        <text x="40" y="95" font-size="12.5">膨張前：200nmの足突起は光顕の限界の外</text>
+        <text x="40" y="115" font-size="12.5" fill="#666">突起同士が溶けて「連続した帯」に見える</text>
+      </g>
+      <g>
+        <rect x="370" y="60" width="230" height="10" fill="#8a7fb0"/>
+        <rect x="370" y="60" width="215" height="10" fill="#2e6b30"/>
+        <text x="370" y="95" font-size="12.5" font-weight="700">膨張後（約4.5倍）：同じ光顕で突起が分かれる</text>
+        <text x="370" y="115" font-size="12.5" fill="#666">実効解像度 約70nm。正常とMCDが判る</text>
+      </g>
+      <text x="30" y="165" font-size="12" fill="#666">発想の転換：顕微鏡を強くするのではなく、見る対象そのものを大きくする</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：FFPE・H&amp;E済み・凍結——どの形の臨床標本も、水で膨らむゲルに載せ替えて約4.5倍に物理拡大すると、普通の光学顕微鏡で約70nmの世界が見えた。腎の微小変化型ネフローゼ（MCD）の診断と、乳腺早期病変の核異型判定で、その差が数字になった</figcaption>
+  </figure>
+
+  <!-- 火の連鎖 -->
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>火種（見えないものは診断できない）</b>　足細胞の足突起（幅 約200nm）も、核の微細な異型も、光学顕微鏡の回折限界の向こう側にある。電顕と超解像顕微鏡はあるが、高価で習熟が重く、臨床標本には広がらなかった</div>
+    <div class="step"><b>2015（借り物ではなく発明）</b>　Chen・Tillberg・Boyden が Science に expansion microscopy（ExM）を発表。水を吸って膨らむポリマー（ポリアクリル酸ナトリウム）の網を組織の中に作り、標本そのものを等方的に大きくしてしまう</div>
+    <div class="step"><b>proExM（留める工夫）</b>　市販の係留分子 AcX でタンパク質や抗体をゲルの網に結び付け、膨らんでもラベルが流れない版が続いた</div>
+    <div class="step"><b>壁（臨床標本は素直じゃない）</b>　FFPEはパラフィンと強い固定、H&amp;E標本はカバースリップと封入剤、凍結は別物。基礎研究の標本向けプロトコルは、そのままでは臨床標本に効かなかった</div>
+    <div class="step"><b>2017</b>　病理側（BIDMCの病理部門）と工学側（MIT）が組み、臨床標本の3形態すべてに対応させた ExPath を Nature Biotechnology に発表。腎病理医と乳腺病理医が「本当に診断に使えるか」の判定側に回った</div>
+  </div>
+
+  <p class="legend" style="margin-top:20px;"><b>この回の読み順：Fig.4（腎）を解くための3つの問い</b></p>
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span>問い1：<b>拡大で何が起きたか</b>——ズームではなく、標本そのものが大きくなった</div>
+    <div class="tourcard"><span class="tnum">2</span>問い2：<b>「見えない」には2種類ある</b>——病変で消えたのか、解像度が足りず溶けたのか。膨張前は両方が同じ姿になる</div>
+    <div class="tourcard"><span class="tnum">3</span>問い3：<b>証明はどこか</b>——同じ検体の電子顕微鏡像と並べて一致を見る。EMが「答え合わせ」役に回る</div>
+    <div class="tourcard"><span class="tnum">4</span>まず<b>Fig.1</b>で「膨らませても歪まない」ことの検証の作法を見る</div>
+    <div class="tourcard"><span class="tnum">5</span><b>Fig.4</b>で足突起とライン断面のピークを読む</div>
+    <div class="tourcard"><span class="tnum">6</span><b>Fig.3→Fig.5</b>で、8臓器への広がりと乳腺の計算診断を見る</div>
+  </div>
+
+  <!-- Fig.1 -->
+  <h2>道具と材料：膨らませても、形は裏切らないか（Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_workflow.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+      <span class="badge" style="left:12%; top:12%;">1</span>
+      <span class="badge" style="left:45%; top:38%;">2</span>
+      <span class="badge" style="left:72%; top:55%;">3</span>
+      <span class="badge" style="left:20%; top:82%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：ExPathの処理の流れ（A）、膨張前（B）と膨張後（C）の乳腺組織、長さ測定の誤差曲線（D,E,H,I）、超解像SIM像（F）とExPath像（G）の対比、H&amp;E標本からの復活（J,K）、HER2のDNA FISH（L,M）</figcaption>
+    <p class="legend"><b>1</b> 流れ図（A）：標本の出発形態（FFPE／H&amp;E／凍結）ごとに前処理を変え、係留→ゲル化→消化→膨潤へ合流させる　<b>2</b> 誤差曲線（D,E）：膨張前後の画像で同じ長さを測り、ずれ（RMS誤差）が測定長の数%に収まるかを見る。「大きくする」より先に「歪ませない」を証明する順序　<b>3</b> SIM対比（F,G）：本物の超解像顕微鏡の像と並べ、ExPath像が同じ構造を示すか確かめる　<b>4</b> H&amp;Eからの復活（J,K）とFISH（L,M）：診断済みのスライドからでも始められ、膨張後でもDNA FISHができることの実演</p>
+    <p class="legend">数字：膨張係数は約 <span class="num">4〜5</span> 倍（乳腺の検証では平均4.3、SD 0.3）。実効解像度は約 <span class="num">70</span> nm。標本は膨張後に99%超が水になり、透明で屈折率が水にそろう。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">膨張後のスケールバーは「膨張後の世界の長さ」で書かれている</span><br>
+    <small>Fig.4で 5μm と書かれた膨張後画像の実物大は 23.5μm（4.7倍）。読み違えると、構造の大きさを丸ごと間違える。この回の図を読むときの第一の落とし穴。</small>
+  </div>
+
+  <!-- 間のコマ -->
+  <h2>論文が飛ばす間：スライドが膨らむまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="液体に浸したスライドからカバースリップが浮いて外れる場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A1：キシレンの液に浸したスライドから、カバースリップが浮いて外れる場面</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="錨の付いた抗体が網に結ばれる模式" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A2：錨（AcX）の付いた抗体が、ゲルの網に1つずつ結ばれていく模式</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="組織の中に透明な網目が編まれる場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A3：組織の断面の中で、透明な網目状のゲルが編まれていく場面</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="酵素がタンパク質をほぐしゲルがガラスから離れる場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A4：ハサミ形の酵素がタンパク質をほぐし、ゲル標本がガラスから離れて透明になる場面</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="膨らんだゲル標本と物差し" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A5：水を吸って膨らんだゲル標本。組織の模様はそのまま、大きさだけが変わった</figcaption></figure>
+  </div>
+  <p class="stripnote">始点＝論文にある（診断済みスライド）／間は論文にない／終点＝論文にある（膨張後の蛍光像）</p>
+
+  <!-- 周辺のコマ -->
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="電子顕微鏡とウルトラミクロトームのある部屋" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B1：電子顕微鏡と、超薄切片を作る機械のある部屋。これまで足突起はここでしか見えなかった</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="水を吸って膨らむポリマーの粒" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B2：水を吸って大きく膨らむ高吸水性ポリマーの粒。膨潤の主役はこの性質</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="光学顕微鏡と積まれた標本トレイのある病理医の机" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B3：普通の光学顕微鏡と、横に積まれた標本トレイ。ExPathが狙うのはこの机の上</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="モニターの画像を見て判定用紙に記入する観察者たち" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B4：番号だけの画像を見て、判定用紙に記入する観察者たち（ブラインド試験の現場）</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="核が色分けの輪郭で囲まれたモニター画面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B5：モニターの中で核1つ1つが色分けの輪郭で囲まれていく画面（セグメンテーション）</figcaption></figure>
+  </div>
+  <p class="stripnote">腎のブラインド試験は観察者7人（病理医4人＋非病理医3人）。乳腺の計算診断は、著者らが先に作っていた核異型の計算病理モデルの続きである。</p>
+
+  <div class="gossip"><b>検証済みの泥臭さ</b>　強く固定されたヒト組織（リンパ節・皮膚・肝）は、元のproExMの条件では均一に膨らまなかった。効いたのは消化バッファーのEDTAを 1mM から <b>25mM</b> への増量で、自家蛍光の低下も付いてきた。逆に凍結標本では係留分子AcXを 0.1 → 0.03 mg/mL に薄くする必要があった。「万能プロトコル」はなく、標本の素性ごとに条件をいじった記録がMethodsに残っている。</div>
+
+  <!-- Fig.4 -->
+  <h2>難解な図①：足突起は「山の数」で読む（Fig.4）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4_kidney.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+      <span class="badge" style="left:14%; top:16%;">1</span>
+      <span class="badge" style="left:46%; top:30%;">2</span>
+      <span class="badge" style="left:74%; top:52%;">3</span>
+      <span class="badge" style="left:32%; top:80%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：正常腎の膨張前（A）と膨張後（B）、点線に沿ったactinin-4強度のプロファイル（C）、正常例の電子顕微鏡像（D）とExPath像（E）、MCD例の電子顕微鏡像（F）とExPath像（G）</figcaption>
+    <p class="legend"><b>1</b> 膨張前（A）：糸球体の形は見えるが、足突起の1本1本は溶けて判らない　<b>2</b> 膨張後（B）：同じ顕微鏡で、突起の列が分かれて見える　<b>3</b> 電顕（D,F）とExPath（E,G）のペア：同じ患者で、正常は突起が立ち、MCDは連続したシートになる——両者で同じ結論になることが証明　<b>4</b> プロファイル（Cと各パネル下段）：点線を横切る蛍光の強さの山。山の数＝突起の数、山の間隔＝突起の間隔。MCDでは山が消えて平らになる</p>
+    <p class="legend">数字：ブラインド試験の正答率は膨張前 <span class="num">65.7%</span>（SD 17%）→ 膨張後 <span class="num">90%</span>（SD 8%）、p=0.0088。観察者間の一致（Fleiss κ）は 0.35±0.13 → 0.68±0.14 で、臨床的に許容できる閾値0.40を膨張後だけが越えた。材料は正常3検体・MCD 2検体・FSGS 1検体、膨張前後 各10画像。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">「見えない」には2種類ある：病変で消えたのか、解像度が足りず溶けたのか</span><br>
+    <small>膨張前の画像では、正常な足突起も「連続した帯」に見える。つまり膨張前だけを見れば、正常をMCDと誤読する方向に倒れる。膨張は、この混同をほどくためにある。</small>
+  </div>
+
+  <h2>解きほぐす①：Fig.4は、こう組み立てられている</h2>
+  <div class="strip4">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><path d="M10 55 q8 -22 16 0 q8 -22 16 0 q8 -22 16 0 q8 -22 16 0 q8 -22 16 0" fill="none" stroke="#7a4a9e" stroke-width="4"/><rect x="8" y="58" width="104" height="5" fill="#c9a86a"/><line x1="14" y1="20" x2="106" y2="20" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階1：基底膜の上に立つ足突起の列に、点線を1本引く</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><path d="M10 70 L22 35 L34 70 L46 35 L58 70 L70 35 L82 70 L94 35 L106 70" fill="none" stroke="#7a4a9e" stroke-width="3"/></svg>
+      <p><span class="tag tpl">自作図</span>段階2：点線に沿った蛍光の強さをグラフにすると、等間隔の山になる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><path d="M10 40 q50 14 100 0" fill="none" stroke="#7a4a9e" stroke-width="4"/><rect x="8" y="52" width="104" height="5" fill="#c9a86a"/></g><line x1="10" y1="75" x2="110" y2="75" stroke="#999" stroke-width="3"/></svg>
+      <p><span class="tag tpl">自作図</span>段階3：MCDでは突起がシート状になり、山は消えて平らになる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><rect x="8" y="14" width="46" height="56" fill="#ddd"/><path d="M16 55 q6 -18 12 0 q6 -18 12 0" fill="none" stroke="#555" stroke-width="3"/><rect x="66" y="14" width="46" height="56" fill="#eaf7ea"/><path d="M74 55 q6 -18 12 0 q6 -18 12 0" fill="none" stroke="#2e6b30" stroke-width="3"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階4：同じ患者の電顕像と並べ、結論が一致して完成（＝Fig.4D–G）</p>
+    </div>
+  </div>
+  <div class="strip4">
+    <figure><img src="assets/band_e4_1.png" alt="基底膜の上に立つ足突起1本の拡大図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-1：基底膜の上に立つ足突起1本だけ。幅 約200nm——光顕の限界の外にある主役</figcaption></figure>
+    <figure><img src="assets/band_e4_2.png" alt="等間隔に並ぶ突起の列" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-2：等間隔に並ぶ突起の列。これを横切ると、プロファイルの山が1つずつ立つ</figcaption></figure>
+    <figure><img src="assets/band_e4_3.png" alt="指を組んだような突起と連続したシートの対比" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-3：左＝指を組んだような正常の突起、右＝連続したシート（MCDの消失像）</figcaption></figure>
+    <figure><img src="assets/band_e4_4.png" alt="電顕風の像と蛍光像のペア" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-4：電顕風のグレーの像と、緑の蛍光像のペア。同じ突起の形が両方に出る</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <h2>「もし違えば」①：足突起の見え方（Fig.4）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><path d="M15 45 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0" fill="none" stroke="#7a4a9e" stroke-width="4"/><path d="M15 95 L30 70 L45 95 L60 70 L75 95 L90 70 L105 95 L120 70 L135 95 L150 70 L165 95" fill="none" stroke="#7a4a9e" stroke-width="2.5"/><text x="35" y="25" font-size="10">突起が等間隔・山も等間隔</text></svg>
+      <p><span class="tag tpl">模式図</span>実データの形：膨張後、突起は等間隔に分かれ、プロファイルは等間隔の山になる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><path d="M15 50 q80 12 170 0" fill="none" stroke="#7a4a9e" stroke-width="5"/><line x1="15" y1="90" x2="185" y2="90" stroke="#7a4a9e" stroke-width="2.5"/><text x="30" y="25" font-size="10">帯に見える・山がない</text></svg>
+      <p><span class="tag tpl">模式図</span>もし「膨らませなかったら」：正常でも突起は溶けて帯に見え、山は立たない（＝膨張前の姿。病変と見分けが付かない）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><path d="M15 45 q6 -25 14 0 q16 -25 26 0 q8 -25 16 0 q20 -25 30 0 q6 -25 12 0" fill="none" stroke="#7a4a9e" stroke-width="4"/><path d="M15 95 L26 70 L40 95 L62 70 L76 95 L102 70 L112 95" fill="none" stroke="#7a4a9e" stroke-width="2.5"/><text x="35" y="25" font-size="10">間隔が伸び縮みする</text></svg>
+      <p><span class="tag tpl">模式図</span>もし「膨張が歪んでいたら」：突起の間隔が場所ごとに伸び縮みし、山の間隔も乱れるはずだった（Fig.1の誤差検証がこれを潰した）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c4_1.png" alt="等間隔の足突起と等間隔の波形" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C4-1：等間隔に並ぶ足突起と、その下の等間隔の波形（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c4_2.png" alt="連続したシート状の足細胞と平らな波形" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C4-2：突起が溶けて連続したシートに見え、波形は平ら（膨らませなかったら）</figcaption></figure>
+    <figure><img src="assets/band_c4_3.png" alt="間隔の乱れた足突起と波形" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C4-3：突起の間隔が伸び縮みし、波形の山の間隔も乱れる（膨張が歪んでいたら）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <!-- Fig.3 -->
+  <h2>難解な図②：8臓器すべてで、同じだけ膨らむか（Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3_tma.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+      <span class="badge" style="left:16%; top:10%;">1</span>
+      <span class="badge" style="left:55%; top:35%;">2</span>
+      <span class="badge" style="left:30%; top:70%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：組織マイクロアレイ（TMA）で並べた8臓器（乳腺・前立腺・肺・大腸・膵・腎・肝・卵巣）の正常と癌。各ブロックは5枚組（コア全体／膨張前の小視野と拡大／膨張後の同じ視野）</figcaption>
+    <p class="legend"><b>1</b> 行＝臓器、左＝正常、右＝癌。まず「どの臓器の話か」を縦に読む　<b>2</b> 5枚組の読み方：左端のコア全体像から、中央の小視野へ入り、右の膨張後で同じ場所を見返す。黄色いスケールバーが膨張後の印　<b>3</b> 膨張後に初めて分かれるケラチンとビメンチンのフィラメント——上皮と間質の境の微細構造が、この図の本当の主役</p>
+    <p class="legend">数字：8臓器すべてで膨張係数は約4〜5倍、平均 <span class="num">4.7</span>（SD 0.2）、臓器間のばらつきは10%未満。「腎だけ・乳腺だけの裏技」ではなく、標本一般の方法であることの証明がこの図。</p>
+  </figure>
+
+  <h2>「もし違えば」②：8臓器グリッド（Fig.3）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c3_1.png" alt="蛍光像が整然と並ぶグリッド" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C3-1：臓器ごとに違う模様の蛍光像が、整然と格子に並ぶ（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c3_2.png" alt="コマの大きさがばらついて崩れたグリッド" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C3-2：一部のコマだけ極端に拡大・縮小して格子が崩れる（臓器ごとに膨らみ方が違ったら）</figcaption></figure>
+    <figure><img src="assets/band_c3_3.png" alt="緑色の霧に覆われたグリッド" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C3-3：全コマが緑色の霧に覆われ、構造が見えない（自家蛍光が残ったら。膨張後は標本の99%超が水になり、一部チャネルで自家蛍光が約1桁下がった）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成したもの（実データの改変ではない）。自家蛍光の実測は論文Fig.2（肺・乳腺）で行われている。</p>
+
+  <!-- Fig.5 -->
+  <h2>難解な図③：核が分かれると、判定が当たる（Fig.5）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig5_breast.jpg" alt="論文Fig.5" loading="lazy" decoding="async">
+      <span class="badge" style="left:14%; top:12%;">1</span>
+      <span class="badge" style="left:48%; top:35%;">2</span>
+      <span class="badge" style="left:74%; top:70%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.5：核セグメンテーションのパイプライン（A）、専門家の注釈と自動判定の重ね合わせ（B）、病変分類のAUC比較（C）</figcaption>
+    <p class="legend"><b>1</b> パイプライン（A）：ノイズ除去→コントラスト強調→閾値処理→核の種検出→watershedで核を1つずつに割る。膨張で核同士が離れるほど、この工程は楽になる　<b>2</b> 重ね合わせ（B）：緑＝専門医と自動が一致、赤＝自動の見落とし、青＝自動の過検出。膨張後の行では赤と青が目に見えて減る　<b>3</b> AUC（C）：膨張前（H&amp;E）と膨張後（DAPI）で同じ分類器を比べる。差が一番開いたのは、臨床で一番揉めるUDHとADHの区別</p>
+    <p class="legend">数字：画像 <span class="num">105</span> 枚（正常36／UDH 15／ADH 16／DCIS 38）、膨張係数 4.8（SD 0.3）。核検出は真陽性率 +11%、陽性的中率 +22%。UDH vs ADH のAUCは 0.71 → <span class="num">0.93</span>。前提として、早期乳腺病変の核異型診断は病理医間の一致率が約50%しかないことが先行研究で示されている。</p>
+  </figure>
+
+  <h2>解きほぐす②：Fig.5は、こう組み立てられている</h2>
+  <div class="strip4">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g fill="#8a7fb0"><ellipse cx="35" cy="40" rx="14" ry="18"/><ellipse cx="58" cy="45" rx="14" ry="18"/><ellipse cx="82" cy="38" rx="14" ry="18"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階1：密集した核の集団から始まる（膨張前は核同士が触れ合う）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g fill="#8a7fb0"><ellipse cx="28" cy="40" rx="12" ry="16"/><ellipse cx="60" cy="45" rx="12" ry="16"/><ellipse cx="92" cy="38" rx="12" ry="16"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階2：膨張すると核の間隔が開き、1つずつ数えられる距離になる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g fill="none" stroke="#2e6b30" stroke-width="2.5"><ellipse cx="28" cy="40" rx="12" ry="16"/><ellipse cx="60" cy="45" rx="12" ry="16"/><ellipse cx="92" cy="38" rx="12" ry="16"/></g><g fill="#7a4a9e"><ellipse cx="45" cy="60" rx="7" ry="9"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階3：輪郭を引いて核を切り分け、形・濃さ・質感を数値にする</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><line x1="12" y1="70" x2="108" y2="70" stroke="#222" stroke-width="2"/><circle cx="30" cy="62" r="5" fill="#bbb"/><circle cx="88" cy="30" r="10" fill="#5a4a7a"/><text x="12" y="86" font-size="9">0.71 → 0.93（UDH vs ADH）</text></svg>
+      <p><span class="tag tpl">自作図</span>段階4：数値で病変を分類し、AUCで膨張前と比べて完成（＝Fig.5C）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_e5_1.png" alt="緑・赤・青に塗り分けられた核の図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-1：緑＝専門家と自動の一致、赤＝見落とし、青＝過検出。赤と青の少なさが精度そのもの</figcaption></figure>
+    <figure><img src="assets/band_e5_2.png" alt="密集した核が境界線で1つずつに割れる図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-2：密集した核の集団が、白い境界線で1つずつに割れていく（watershed）</figcaption></figure>
+    <figure><img src="assets/band_e5_3.png" alt="坂の物差しと3つのマーカー" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-3：AUCの物差し。0.5＝偶然、1.0＝完璧。膨張前0.71と膨張後0.93の差は、この坂の上での距離</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <div class="formula">
+    <span class="f">おまけの実演：HER2のDNA FISHは、プローブの「大きさ」でつまずいた</span><br>
+    <small>従来のBACプローブは約220kbと大きすぎて、膨らんだ標本の中へ入っていけない。約150塩基の短いオリゴプローブ（SureFISH）なら拡散して入り、膨張後でもHER2増幅の有無が読めた（Fig.1L,M）。「膨らませる」方法にも、道具側の相性がある。</small>
+  </div>
+
+  <!-- 誤解チェック -->
+  <details>
+    <summary>誤解チェック（5件）</summary>
+    <ul>
+      <li><b>膨張＝顕微鏡のズーム、ではない。</b>ズームは像を大きくするだけだが、ExPathは標本そのものを物理的に大きくし、構造同士の距離そのものを引き離す。だから回折限界の内側にあった情報が外に出てくる。</li>
+      <li><b>プロファイルが平ら＝足突起の消失、とは限らない。</b>膨張前の正常像でもプロファイルは平らになり得る（解像度不足で山が潰れる）。平らさが病変を意味するのは、膨張後か電顕で読んだときだけ。</li>
+      <li><b>膨張後のスケールバーは実寸ではない。</b>図の 5μm は膨張後の世界での長さで、元の組織ではその約4.7分の1。原寸に戻して読む癖が要る。</li>
+      <li><b>ExPathが電顕を不要にする、と論文は言っていない。</b>著者ら自身が「大きな規模の研究なしには、電顕が不要になるかは分からない」と明記している。今回の腎の検証は検体6件の小さな試験である。</li>
+      <li><b>色は構造の名前ではない。</b>蛍光の色は「何を染めたか」（actinin-4、collagen IV、vimentin等）の印で、色そのものに解剖学的な意味はない。染めていないものは、この像には写らない。</li>
+      <li><b>膨らむと薄まる。</b>膨張で蛍光色素の濃度は下がり、タンパク質の多くは消化で失われる。弱い標的では増感の工夫が要る、と著者らは限界として挙げている。</li>
+    </ul>
+  </details>
+
+  <!-- クイズ -->
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 強固定のヒト組織が均一に膨らまなかったとき、著者らが変えたのは何の濃度？</p>
+    <p>→ 消化バッファーのEDTA（1mM → 25mM）。固定の強い組織ほど、ほぐし方を強める必要があった。</p>
+    <p><b>Q2.</b> 腎のブラインド試験で、膨張前は正答率65.7%だったのに膨張後は90%になった。この差が示すのは「観察者の腕」ではなく何？</p>
+    <p>→ 画像の中の情報量。同じ観察者・同じ判定基準でも、突起が分かれて写っているかどうかで結論が変わる。κも0.35→0.68に上がった。</p>
+    <p><b>Q3.</b> 乳腺で一番差が開いたのはどの病変の組み合わせで、AUCはいくつからいくつへ？</p>
+    <p>→ UDH vs ADH（通常型乳管過形成 vs 異型乳管過形成）で、0.71 → 0.93。病理医間の一致率が約50%とされる、臨床で一番揉める区別である。</p>
+  </details>
+
+  <!-- 数字の詳細 -->
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>方法：FFPE／H&amp;E染色済み／新鮮凍結の臨床標本を対象に、係留（AcX）→ゲル化→proteinase K消化→水で膨潤。膨張係数 約4〜5倍、実効解像度 約70nm、RMS長さ測定誤差は数%程度。</li>
+      <li>条件の調整：強固定組織ではEDTA 1mM→25mM。凍結標本ではAcX 0.1→0.03 mg/mL。H&amp;E標本はキシレンでカバースリップと封入剤を除去し、染色は処理中に抜ける。</li>
+      <li>自家蛍光：膨張後は標本の99%超が水。肺・乳腺で信号／背景比を測り、一部スペクトルチャネルで自家蛍光が約1桁低下。</li>
+      <li>8臓器TMA：乳腺・前立腺・肺・大腸・膵・腎・肝・卵巣の正常と癌で膨張を確認。平均膨張係数 4.7（SD 0.2）、ばらつき10%未満。</li>
+      <li>腎：足突起の幅 約200nm。ブラインド試験は観察者7人（病理医4＋非病理医3）、検体は正常3・MCD 2・FSGS 1、膨張前後各10画像。正答率 65.7%（SD 17%）→90%（SD 8%）、p=0.0088。Fleiss κ 0.35±0.13→0.68±0.14（95%信頼水準、臨床的許容閾値0.40）。</li>
+      <li>乳腺：画像105枚（正常36／UDH 15／ADH 16／DCIS 38）、膨張係数 4.8（SD 0.3）。セグメンテーション評価は31枚のサブセット（正常6／UDH 9／ADH 9／DCIS 7）。核検出の真陽性率 +11%、陽性的中率 +22%、Fスコア +16%。セグメンテーションのFスコア +14%、Cohen κ +77%、GCE −66%。UDH vs ADH のAUC 0.71→0.93。</li>
+      <li>HER2 FISH：BACプローブは約220kbで大きすぎるため、平均約150塩基のSureFISHオリゴプローブを使用。膨張後のDNA FISHとHER2タンパク質の免疫染色が両立した。</li>
+      <li>材料の出所：乳腺・腎の検体はBIDMCとBrigham and Women's Hospitalのアーカイブ（IRB承認あり）のほか、US Biomax・Abcamから購入した市販TMA等。未使用・匿名化されたアーカイブ検体の使用に個別同意は不要とされた。</li>
+      <li>限界（論文の明記）：電顕を不要にできるかは大規模研究なしには不明。膨張で蛍光は希釈される。タンパク質の多くは消化で失われ、膨張後に改めて染め直すことはできない。標準化と自動化が臨床導入の今後の課題。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語の翻訳（病理医の言葉で）</summary>
+    <ul>
+      <li>expansion microscopy ≒ 「標本を水で膨らませてから見る」顕微鏡。レンズではなく検体側を4〜5倍にする。</li>
+      <li>係留（anchoring） ≒ 抗体と蛍光ラベルをゲルの網に縫い付ける工程。膨らんでも位置が流れないための留め金。</li>
+      <li>機械的均質化（消化） ≒ 組織の抵抗を酵素でほぐし、どの方向にも同じだけ膨らむようにする工程。</li>
+      <li>foot process effacement ≒ 足突起が基底膜の上にシート状に伸びて連続して見える変化。MCDの電顕所見の核心。</li>
+      <li>セグメンテーション ≒ 核や細胞を1つずつ輪郭で切り分ける作業。膨張は「密集をほぐす」ことでこの作業を助ける。</li>
+      <li>AUC ≒ 分類の当たりやすさの物差し。0.5が偶然、1.0が完璧。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Zhao Y, Bucur O, Irshad H, et al. Nature Biotechnology 2017;35:757–764（著者原稿を PMC5548617 で確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。模式図・自作SVGは教材用に作成したもの。難解な図の解読法についてはChatGPT（Extra High）にも意見を聞き、読み順ツアーと誤解チェックの構成に反映した（事実と数字は原典で検証したものだけを掲載）。</p>
+
+</div>
+</body>
+</html>
