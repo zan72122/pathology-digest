@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第13回｜数えるだけでは足りなかった — 肺腺癌の予後は、免疫細胞の"並び方"に書いてあった</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#46617a; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #46617a; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#46617a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  @media (max-width:640px){ .strip{ grid-template-columns:repeat(5,1fr); gap:5px; } }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } }
+  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+  .strip3 figure { padding:6px; margin-bottom:0; }
+  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .strip4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
+  .strip4 figure { padding:6px; margin-bottom:0; }
+  .strip4 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .todo { border:2px dashed #8aa3b8 !important; background:#f1f5f8 !important; min-height:110px; display:flex; flex-direction:column; justify-content:center; }
+  .todo figcaption { text-align:center; color:#46617a; font-weight:700; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  .tplgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:640px){ .tplgrid{ grid-template-columns:1fr; } }
+  .tpl { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:8px; }
+  .tpl p { font-size:12.5px; text-align:center; margin-top:4px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#46617a; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #46617a; color:#46617a; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#46617a; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">病理・最新研究ダイジェスト 第13回</div>
+  <h1>数えるだけでは足りなかった<br>— 肺腺癌の予後は、免疫細胞の"並び方"に書いてあった</h1>
+  <p class="cite">Sorin M, Rezanejad M, Karimi E, et al. <i>Nature</i> 2023;614(7948):548–554（肺腺癌416例のイメージングマスサイトメトリー）</p>
+
+  <!-- 結論の模式図 -->
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">同じ「B細胞が多い」でも</text>
+      <g>
+        <circle cx="70" cy="80" r="13" fill="#4a6fa5"/><circle cx="105" cy="70" r="13" fill="#4a6fa5"/><circle cx="88" cy="105" r="13" fill="#4a6fa5"/>
+        <circle cx="140" cy="85" r="11" fill="#e9c46a"/><circle cx="165" cy="70" r="11" fill="#e9c46a"/>
+        <text x="35" y="150" font-size="12.5" fill="#2e6b30" font-weight="700">隣にCD4 T細胞 → 予後良好が残る</text>
+      </g>
+      <g>
+        <circle cx="390" cy="80" r="13" fill="#4a6fa5"/><circle cx="425" cy="70" r="13" fill="#4a6fa5"/><circle cx="408" cy="105" r="13" fill="#4a6fa5"/>
+        <circle cx="460" cy="85" r="11" fill="#b03a2e"/><circle cx="485" cy="70" r="11" fill="#b03a2e"/>
+        <text x="355" y="150" font-size="12.5" fill="#8a2a20" font-weight="700">隣にTregが混ざる → 良さが消える</text>
+      </g>
+      <text x="30" y="185" font-size="12" fill="#666">青丸＝B細胞、黄丸＝CD4ヘルパーT細胞、赤丸＝制御性T細胞（Treg）。大事なのは数ではなく、誰の隣にいるか</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：肺腺癌416例・164万細胞を「場所ごと」に測ると、B細胞が多い患者は長生きする。ただしB細胞の"近所"にTregが混ざると、その良さは消えた。細胞の数ではなく並び方が予後を分けていた</figcaption>
+  </figure>
+
+  <!-- 火の連鎖 -->
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>火種1（組織型の限界）</b>　肺腺癌の組織型（lepidic→solid）は予後を分ける日常の物差し。だが同じ組織型でも経過はばらつく。「顕微鏡で見える形」の先に何があるかは分からなかった</div>
+    <div class="step"><b>火種2（バラすと場所が消える）</b>　単一細胞RNA解析は細胞の種類を暴いたが、組織をバラバラにするため「誰が誰の隣にいるか」という情報は捨てられていた</div>
+    <div class="step"><b>借り物1（測り方）</b>　イメージングマスサイトメトリー（IMC）：抗体に蛍光ではなく金属同位体を付け、レーザーで組織を1μmずつ蒸発させて質量分析で数える。蛍光の重なり問題なしに35種を同時に見られる</div>
+    <div class="step"><b>借り物2（読み方）</b>　細胞ペアの「相互作用／回避」を置換検定で判定する方法と、各細胞の近傍10細胞の組成で「近傍（neighbourhood）」に分ける方法は、先行する乳癌・大腸癌の多重イメージング研究からの引用（本論文が方法の出典として引く）</div>
+    <div class="step"><b>借り物3（予測）</b>　画像認識の深層学習モデルResNet-50（ImageNetで事前学習済み）を転用し、IMC画像の特徴抽出に使った。自然画像で鍛えた目を、組織画像に貸した形</div>
+    <div class="step"><b>2023</b>　1996〜2020年のアーカイブ標本416例で測定し、2023年2月Natureに掲載。同じ号のすぐ隣（555–563頁）には、脳腫瘍を同じIMCで測った companion 論文（Karimiら）が並んだ</div>
+  </div>
+
+  <p class="legend" style="margin-top:20px;"><b>この回の読み順：病理医の診断の流れで、3つの難解な図をたどる</b></p>
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span>まず<b>Fig.1の細胞地図</b>で、35マーカーで何が見えるかをつかむ</div>
+    <div class="tourcard"><span class="tnum">2</span><b>Fig.2の相互作用ヒートマップ</b>で、「隣にいるか」を読む</div>
+    <div class="tourcard"><span class="tnum">3</span><b>Fig.3の近傍ヒートマップ</b>で、「近所の顔ぶれ」と生存の関係を見る</div>
+    <div class="tourcard"><span class="tnum">4</span>最後に<b>Fig.4の精度バブル</b>で、並び方が予測に使えるか確かめる</div>
+  </div>
+
+  <!-- Fig.1 -->
+  <h2>道具と材料：1mm²のコアを、164万個の点にする</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_imc.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+      <span class="badge" style="left:12%; top:12%;">1</span>
+      <span class="badge" style="left:45%; top:38%;">2</span>
+      <span class="badge" style="left:72%; top:55%;">3</span>
+      <span class="badge" style="left:20%; top:82%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：研究デザイン（a）、細胞種ごとのマーカー発現（b）、組織型ごとの細胞分布ウォーターフォール（c）、組織型ごとの染色像とセグメンテーション像（d）、細胞種の割合（e,f）、組織型ごとの免疫・骨髄系・リンパ系の割合（g–i）</figcaption>
+    <p class="legend"><b>1</b> 左上の流れ図：416人分のTMAコアをIMCで測り、生存と機械学習予測へつなぐ全体設計　<b>2</b> 中央のヒートマップ（b）：行＝細胞種、列＝マーカー。濃いマスが「その細胞の名札」　<b>3</b> 染色像と、その細胞を1つずつ色分けしたセグメンテーション像のペア（d）。ここが「数える」から「場所を測る」への切り替わり　<b>4</b> 組織型ごとの免疫細胞割合（g）：solid（充実型）が44.6%で最も高く、lepidic（置換型）32.7%が最も低い</p>
+    <p class="legend">数字：416人（lepidic <span class="num">40</span>／papillary 33／acinar 190／micropapillary 35／solid 118）、35種の金属標識抗体、検出細胞 <span class="num">1,644,178</span> 個。最多はマクロファージで全細胞の12.3%、免疫細胞の34.1%。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">576コア → 416人（解析対象）／1人＝1mm²・1コア・5μm切片</span><br>
+    <small>針生検より小さい面積から測っている。だからこそ「その1mm²が腫瘍全体を代表するか」が最後まで付きまとう（検証コホートで1腫瘍2コアを取り、予測の一致91.7%で答えた）。</small>
+  </div>
+
+  <!-- 間のコマ -->
+  <h2>論文が飛ばす間：TMAから質量分析まで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="ブロックから円柱のコアを抜き取り、格子の台に並べる手元" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A1：ブロックから円柱コアを抜き取り、格子状の台に並べる場面（TMA作製）</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="切片にピペットで紫の液体をかける場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A2：切片にピペットで抗体カクテルをかける場面</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="レーザーが組織表面を焼き煙が立つ断面図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A3：レーザーが組織表面を点々と焼き、プルームが立ち上がる断面</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="紫の微粒子が筒の中を飛ぶ模式図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A4：蒸発した微粒子が筒の中を飛んで検出器へ届く模式図</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="色の違うシートが重なり細胞地図になる図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A5：色の違うシートが何十枚も重なり、色とりどりの細胞地図になる図</figcaption></figure>
+  </div>
+  <p class="stripnote">始点＝論文にある（TMAコア）／間は論文にない／終点＝論文にある（35チャンネルの画像）</p>
+
+  <!-- 周辺のコマ -->
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="壁一面の組織写真を確認する研究者" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B1：壁一面の組織写真を1枚ずつ確認する研究者（抗体の検証作業）</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="実験室の棚と試薬の小瓶" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B2：明るい実験室の棚と試薬の小瓶。染色が安定しない抗体も混ざる現実</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="組織ブロックが並ぶ保管室" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B3：四角い組織ブロックが棚に並び続ける保管室（1996年からのアーカイブ）</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="細胞に緑の輪郭が引かれるモニター画面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B4：モニターの中で細胞1つ1つに緑の輪郭が引かれていく画面</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="夜のサーバールームで曲線を見守る研究者" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B5：夜のサーバールームで、上昇する曲線の画面を見守る研究者の後ろ姿</figcaption></figure>
+  </div>
+  <p class="stripnote">抗体35種は脾・扁桃・虫垂・胎盤・胸腺・正常肺・肺癌で事前に検証。染色が安定しなかった抗体（GM-CSFR、PD-1、PD-L1、B7-H3）は「結論に使わない」と論文が明記している。</p>
+
+  <div class="gossip"><b>検証済みの裏側</b>　追跡期間は1996年2月〜2020年7月。24年分のアーカイブブロックが材料だった。検証コホートでは抗体パネルの1枠（histone H3）が cleaved H3 に差し替わっていたため、そのマーカーは検証の予測から外してある——「全部そろってから測った」のではなく、現実の継ぎはぎがMethodsに正直に残っている。</div>
+
+  <!-- Fig.2 -->
+  <h2>難解な図①：「隣にいるか」を測る相互作用ヒートマップ（Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2_interaction.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+      <span class="badge" style="left:30%; top:14%;">1</span>
+      <span class="badge" style="left:62%; top:30%;">2</span>
+      <span class="badge" style="left:25%; top:68%;">3</span>
+      <span class="badge" style="left:70%; top:70%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：CD8 T細胞と臨床変数の関係（a）、細胞種×臨床変数のバブルプロット（b）、lepidicとsolidのセグメンテーション像（c）、組織型ごとの相互作用／回避ヒートマップ（d）</figcaption>
+    <p class="legend"><b>1</b> バブルプロット（b）：丸の大きさ＝有意さ、色＝どちらの群で多いか。マスト細胞の「予後良好」は非喫煙・早期・lepidicへの偏りの交絡だったと、ここで暴かれる　<b>2</b> B細胞だけは、どの臨床変数で割っても予後良好と結びついた（後のFig.3への伏線）　<b>3</b> セグメンテーション像（c）：lepidicでは癌細胞とCD8 T細胞が近づき合う　<b>4</b> ヒートマップ（d）：赤＝偶然より近くにいる（相互作用）、青＝偶然より遠ざかる（回避）。組織型ごとに赤青の模様が変わる</p>
+    <p class="legend">数字：相互作用の定義は「6ピクセル以内」。判定は標識をシャッフルする置換検定 <span class="num">1,000</span> 回、P&lt;0.01。高悪性度（solid・micropapillary）では好中球と内皮が癌細胞に近づき、低悪性度（lepidic・papillary）ではCD8/CD4 T細胞が癌細胞に近づく。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">頻度 ≠ 近さ：CD8 T細胞の「多さ」は進行と結びつかなかったが、「癌細胞の隣にいるか」は組織型で分かれた</span><br>
+    <small>数えるだけの解析では見えない差が、場所を測ると出てくる——この回全体の主張はここに尽きる。</small>
+  </div>
+
+  <h2>解きほぐす①：Fig.2dのヒートマップは、こう組み立てられている</h2>
+  <div class="strip4">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><circle cx="30" cy="30" r="8" fill="#b03a2e"/><circle cx="48" cy="26" r="8" fill="#b03a2e"/><circle cx="80" cy="30" r="8" fill="#4a6fa5"/><circle cx="60" cy="58" r="8" fill="#e9c46a"/><circle cx="90" cy="60" r="8" fill="#4a6fa5"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階1：色分けされた細胞の地図から始まる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><circle cx="30" cy="30" r="8" fill="#b03a2e"/><circle cx="48" cy="26" r="8" fill="#b03a2e"/><circle cx="80" cy="30" r="8" fill="#4a6fa5"/><circle cx="60" cy="58" r="8" fill="#e9c46a"/><circle cx="90" cy="60" r="8" fill="#4a6fa5"/><circle cx="39" cy="28" r="17" fill="none" stroke="#222" stroke-width="2"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階2：ペアごとに「6ピクセル以内」の近さを数える</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g opacity=".55"><circle cx="30" cy="30" r="8" fill="#999"/><circle cx="80" cy="26" r="8" fill="#999"/><circle cx="55" cy="55" r="8" fill="#999"/><circle cx="88" cy="58" r="8" fill="#999"/><circle cx="35" cy="62" r="8" fill="#999"/></g><text x="14" y="86" font-size="9">色をシャッフルして数え直す×1,000回</text></svg>
+      <p><span class="tag tpl">自作図</span>段階3：偶然でも起きる近さと比べる（置換検定）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><rect x="15" y="12" width="18" height="18" fill="#c0392b"/><rect x="37" y="12" width="18" height="18" fill="#dfe9f5"/><rect x="59" y="12" width="18" height="18" fill="#4a6fa5"/><rect x="15" y="34" width="18" height="18" fill="#dfe9f5"/><rect x="37" y="34" width="18" height="18" fill="#c0392b"/><rect x="59" y="34" width="18" height="18" fill="#dfe9f5"/><rect x="15" y="56" width="18" height="18" fill="#4a6fa5"/><rect x="37" y="56" width="18" height="18" fill="#dfe9f5"/><rect x="59" y="56" width="18" height="18" fill="#c0392b" stroke="#222" stroke-width="2"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階4：偶然より近ければ赤、遠ければ青にして完成（＝Fig.2d）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_e2_1.png" alt="白い格子の中の赤いマス" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E2-1：白い格子の中の赤いマス1つ（相互作用＝偶然より近くの印）</figcaption></figure>
+    <figure><img src="assets/band_e2_2.png" alt="白い格子の中の青いマス" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E2-2：白い格子の中の青いマス1つ（回避＝偶然より遠くの印）</figcaption></figure>
+    <figure><img src="assets/band_e2_3.png" alt="黒枠の中の赤と青の丸" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E2-3：黒枠の中の赤と青の丸のペア（論文が取り上げたペアの印の読み方）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <h2>「もし違えば」①：相互作用ヒートマップ（Fig.2d）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><g><rect x="15" y="10" width="16" height="16" fill="#c0392b"/><rect x="35" y="10" width="16" height="16" fill="#dfe9f5"/><rect x="55" y="10" width="16" height="16" fill="#4a6fa5"/><rect x="75" y="10" width="16" height="16" fill="#c0392b"/><rect x="95" y="10" width="16" height="16" fill="#dfe9f5"/><rect x="115" y="10" width="16" height="16" fill="#4a6fa5"/><rect x="15" y="30" width="16" height="16" fill="#dfe9f5"/><rect x="35" y="30" width="16" height="16" fill="#4a6fa5"/><rect x="55" y="30" width="16" height="16" fill="#c0392b"/><rect x="75" y="30" width="16" height="16" fill="#dfe9f5"/><rect x="95" y="30" width="16" height="16" fill="#c0392b"/><rect x="115" y="30" width="16" height="16" fill="#dfe9f5"/><rect x="15" y="50" width="16" height="16" fill="#4a6fa5"/><rect x="35" y="50" width="16" height="16" fill="#c0392b"/><rect x="55" y="50" width="16" height="16" fill="#dfe9f5"/><rect x="75" y="50" width="16" height="16" fill="#4a6fa5"/><rect x="95" y="50" width="16" height="16" fill="#dfe9f5"/><rect x="115" y="50" width="16" height="16" fill="#c0392b"/></g><text x="30" y="95" font-size="10">赤と青がまだらに散る</text></svg>
+      <p><span class="tag tpl">模式図</span>実データの形：ペアごとに赤（相互作用）と青（回避）がまだらに出て、組織型で模様が変わる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><g fill="#f2f2f2" stroke="#ddd"><rect x="15" y="10" width="16" height="16"/><rect x="35" y="10" width="16" height="16"/><rect x="55" y="10" width="16" height="16"/><rect x="75" y="10" width="16" height="16"/><rect x="95" y="10" width="16" height="16"/><rect x="115" y="10" width="16" height="16"/><rect x="15" y="30" width="16" height="16"/><rect x="35" y="30" width="16" height="16"/><rect x="55" y="30" width="16" height="16"/><rect x="75" y="30" width="16" height="16"/><rect x="95" y="30" width="16" height="16"/><rect x="115" y="30" width="16" height="16"/><rect x="15" y="50" width="16" height="16"/><rect x="35" y="50" width="16" height="16"/><rect x="55" y="50" width="16" height="16"/><rect x="75" y="50" width="16" height="16"/><rect x="95" y="50" width="16" height="16"/><rect x="115" y="50" width="16" height="16"/></g><text x="25" y="95" font-size="10">ほぼ全部が白</text></svg>
+      <p><span class="tag tpl">模式図</span>もし「並びは偶然の産物」なら：有意な赤も青もほぼ出ず、格子は白いままのはずだった</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><g><rect x="15" y="10" width="30" height="16" fill="#c0392b"/><rect x="55" y="10" width="30" height="16" fill="#c0392b"/><rect x="95" y="10" width="30" height="16" fill="#c0392b"/><rect x="135" y="10" width="30" height="16" fill="#c0392b"/><rect x="15" y="30" width="30" height="16" fill="#4a6fa5"/><rect x="55" y="30" width="30" height="16" fill="#4a6fa5"/><rect x="95" y="30" width="30" height="16" fill="#4a6fa5"/><rect x="135" y="30" width="30" height="16" fill="#4a6fa5"/><rect x="15" y="50" width="30" height="16" fill="#dfe9f5"/><rect x="55" y="50" width="30" height="16" fill="#dfe9f5"/><rect x="95" y="50" width="30" height="16" fill="#dfe9f5"/><rect x="135" y="50" width="30" height="16" fill="#dfe9f5"/></g><text x="25" y="95" font-size="10">どの列も同じ模様</text></svg>
+      <p><span class="tag tpl">模式図</span>もし「組織型で並びが変わらない」なら：5つの組織型の列は全部同じ模様になるはずだった</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c2_1.png" alt="赤と青のマスがまだらな格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-1：赤と青のマスがまだらに散り、所々に黒枠のある格子（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c2_2.png" alt="ほぼ白い格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-2：色のついたマスがほとんどない、ほぼ白い格子（並びが偶然の産物なら）</figcaption></figure>
+    <figure><img src="assets/band_c2_3.png" alt="どの列も同じ赤青の縞模様の格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-3：どの列も同じ赤青の縞模様が繰り返す格子（組織型で変わらないなら）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <!-- Fig.3 -->
+  <h2>難解な図②：「近所の顔ぶれ」で生存が分かれる（Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3_neighborhood.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+      <span class="badge" style="left:15%; top:18%;">1</span>
+      <span class="badge" style="left:48%; top:30%;">2</span>
+      <span class="badge" style="left:72%; top:55%;">3</span>
+      <span class="badge" style="left:30%; top:80%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：機能マーカーで分けた細胞状態と生存曲線（a–c）、30個の細胞近傍（CN）のヒートマップ（d）、B細胞近傍CN11とCN25の生存曲線（e）</figcaption>
+    <p class="legend"><b>1</b> t-SNEと生存曲線のペア（a–c）：Ki-67陽性の内皮が多いと予後不良、HIF1α陽性の好中球が多いと予後不良、pERK陽性のCD4 T細胞が多いと予後良好　<b>2</b> 近傍ヒートマップ（d）：行＝30の近傍、列＝細胞種。濃いマスが「その近所の主役」　<b>3</b> 生存曲線（e）：B細胞濃縮の近傍でも、Tregの少ないCN11・CN25だけが予後良好と結びつく　<b>4</b> 読み方の核心：同じ「B細胞が多い近所」でも、もう1つの材料（Tregの量）で結論が反転する</p>
+    <p class="legend">数字：近傍の定義は「各細胞の最も近い <span class="num">10</span> 細胞の顔ぶれ」。まず10種類の近傍（CN1腫瘍境界〜CN10血管ニッチ）に分け、B細胞濃縮のCN9は予後良好。近傍を30種類に細分するとB細胞濃縮は4つ（CN7・CN11・CN21・CN25）に割れ、Tregも濃いCN7・CN21では利益が消え、CN11（P=0.0389）とCN25（P=0.0034）では残った。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">B細胞高 × CD4高 vs B細胞高 × CD4低：差なし（P=0.644）／頻度の相関は R²=0.210 と低い</span><br>
+    <small>「両方多いから一緒にいる」のではない。量では説明できず、実際に近所で混ざっているかでしか説明できない、と著者らは確かめている。</small>
+  </div>
+
+  <h2>解きほぐす②：近傍（CN）は、こう組み立てられている</h2>
+  <div class="strip4">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><circle cx="60" cy="45" r="10" fill="#b03a2e"/><circle cx="35" cy="30" r="6" fill="#4a6fa5"/><circle cx="85" cy="30" r="6" fill="#e9c46a"/><circle cx="38" cy="62" r="6" fill="#7fb069"/><circle cx="84" cy="62" r="6" fill="#4a6fa5"/><circle cx="60" cy="18" r="6" fill="#999"/><circle cx="60" cy="72" r="6" fill="#999"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階1：細胞1つと、その周りの細胞を見る</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><rect x="15" y="20" width="55" height="12" fill="#4a6fa5"/><rect x="15" y="36" width="30" height="12" fill="#e9c46a"/><rect x="15" y="52" width="18" height="12" fill="#7fb069"/></g><text x="12" y="84" font-size="9">近傍10細胞の顔ぶれ＝1本の棒</text></svg>
+      <p><span class="tag tpl">自作図</span>段階2：近傍10細胞の顔ぶれを割合の棒にする</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><rect x="12" y="14" width="28" height="16" fill="#f7ecec" stroke="#b98a9a"/><rect x="46" y="14" width="28" height="16" fill="#f7ecec" stroke="#b98a9a"/><rect x="80" y="14" width="28" height="16" fill="#eef4ea" stroke="#7fb069"/><rect x="12" y="40" width="28" height="16" fill="#eef4ea" stroke="#7fb069"/><rect x="46" y="40" width="28" height="16" fill="#f7ecec" stroke="#b98a9a"/><rect x="80" y="40" width="28" height="16" fill="#eef4ea" stroke="#7fb069"/></g><text x="10" y="78" font-size="9">似た棒同士を集める</text></svg>
+      <p><span class="tag tpl">自作図</span>段階3：似た顔ぶれの近傍同士をグループに分ける</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><g><rect x="12" y="12" width="16" height="14" fill="#c0392b"/><rect x="32" y="12" width="16" height="14" fill="#dfe9f5"/><rect x="52" y="12" width="16" height="14" fill="#dfe9f5"/><rect x="72" y="12" width="16" height="14" fill="#e9c46a"/><rect x="12" y="30" width="16" height="14" fill="#dfe9f5"/><rect x="32" y="30" width="16" height="14" fill="#c0392b"/><rect x="52" y="30" width="16" height="14" fill="#b03a2e"/><rect x="72" y="30" width="16" height="14" fill="#dfe9f5"/><rect x="12" y="48" width="16" height="14" fill="#e9c46a"/><rect x="32" y="48" width="16" height="14" fill="#dfe9f5"/><rect x="52" y="48" width="16" height="14" fill="#dfe9f5"/><rect x="72" y="48" width="16" height="14" fill="#c0392b"/></g></svg>
+      <p><span class="tag tpl">自作図</span>段階4：グループごとの平均の顔ぶれを格子に並べて完成（＝Fig.3d）</p>
+    </div>
+  </div>
+  <div class="strip4">
+    <figure><img src="assets/band_e3_1.png" alt="中心の大きな丸を取り囲む小さな丸" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-1：中心の大きな丸を取り囲む小さな丸たち（近傍の概念図。描画の丸は9個で、論文の定義は近傍10細胞）</figcaption></figure>
+    <figure><img src="assets/band_e3_2.png" alt="格子の1行だけが濃い青の図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-2：格子の1行だけが濃い青で並ぶ図（1つの近傍の顔ぶれの行だけ）</figcaption></figure>
+    <figure><img src="assets/band_e3_3.png" alt="パステル色のボロノイ図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-3：パステル色に区画分けされた、ボロノイ図のような組織地図</figcaption></figure>
+    <figure><img src="assets/band_e3_4.png" alt="階段状の曲線が2本ある図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-4：階段状の曲線2本だけ（高く残る青と、早く下がる赤）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <h2>「もし違えば」②：近傍ヒートマップ（Fig.3d）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><g><rect x="15" y="10" width="16" height="14" fill="#c0392b"/><rect x="35" y="10" width="16" height="14" fill="#dfe9f5"/><rect x="55" y="10" width="16" height="14" fill="#b03a2e"/><rect x="75" y="10" width="16" height="14" fill="#dfe9f5"/><rect x="15" y="28" width="16" height="14" fill="#dfe9f5"/><rect x="35" y="28" width="16" height="14" fill="#c0392b"/><rect x="55" y="28" width="16" height="14" fill="#dfe9f5"/><rect x="75" y="28" width="16" height="14" fill="#e9c46a"/><rect x="15" y="46" width="16" height="14" fill="#e9c46a"/><rect x="35" y="46" width="16" height="14" fill="#dfe9f5"/><rect x="55" y="46" width="16" height="14" fill="#dfe9f5"/><rect x="75" y="46" width="16" height="14" fill="#c0392b"/></g><text x="25" y="90" font-size="10">行ごとに主役が違う</text></svg>
+      <p><span class="tag tpl">模式図</span>実データの形：近傍ごとに主役の細胞が違い、B細胞が主役の行が複数ある</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><g fill="#e8ddc8"><rect x="15" y="10" width="16" height="14"/><rect x="35" y="10" width="16" height="14"/><rect x="55" y="10" width="16" height="14"/><rect x="75" y="10" width="16" height="14"/><rect x="15" y="28" width="16" height="14"/><rect x="35" y="28" width="16" height="14"/><rect x="55" y="28" width="16" height="14"/><rect x="75" y="28" width="16" height="14"/><rect x="15" y="46" width="16" height="14"/><rect x="35" y="46" width="16" height="14"/><rect x="55" y="46" width="16" height="14"/><rect x="75" y="46" width="16" height="14"/></g><text x="25" y="90" font-size="10">どの行も同じ薄さ</text></svg>
+      <p><span class="tag tpl">模式図</span>もし「並びに構造がない」なら：どの近傍も顔ぶれが平均化され、格子は均一になるはずだった</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><path d="M20 15 H90 V30 H160" fill="none" stroke="#2e6b30" stroke-width="3"/><path d="M20 15 H60 V55 H160" fill="none" stroke="#2e6b30" stroke-width="3" opacity=".55"/><text x="25" y="90" font-size="10">Tregがいても曲線は離れたまま</text></svg>
+      <p><span class="tag tpl">模式図</span>もし「B細胞が単独で効く」なら：Tregが多い近傍でも生存曲線の開きは保たれたはずだった（実際は消えた）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c3_1.png" alt="特定の行だけ濃い紫の格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C3-1：特定の数行だけ濃い紫のマスが集まる格子（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c3_2.png" alt="均一に薄い格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C3-2：どのマスも同じ薄さで均一な格子（並びに構造がないなら）</figcaption></figure>
+    <figure><img src="assets/band_c3_3.png" alt="大きく離れた階段状の曲線2本" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C3-3：大きく離れて下がっていく階段状の曲線2本（B細胞が単独で効くなら）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <!-- Fig.4 -->
+  <h2>難解な図③：並び方で「進行」を当てる（Fig.4）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4_ml.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+      <span class="badge" style="left:14%; top:14%;">1</span>
+      <span class="badge" style="left:50%; top:32%;">2</span>
+      <span class="badge" style="left:78%; top:52%;">3</span>
+      <span class="badge" style="left:35%; top:82%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：深層学習の設計（a）、細胞頻度だけの予測（b）、系統マーカーの空間画像での予測（c）、全マーカーでの予測（d）、Stage Iの進行予測の精度比較（e）、検証コホートでの再現（f）、マーカーを絞る試み（g）</figcaption>
+    <p class="legend"><b>1</b> 設計（a）：自然画像で学習済みのResNet-50にIMCの各チャンネル画像を流し、特徴を取り出す　<b>2</b> バブルの大きさ＝ベースライン（多数派を当て続けるだけの精度）からの改善幅。頻度だけ（b）ではバブルはほぼ育たず、空間画像（c）で大きくなる　<b>3</b> 全マーカー（d）にしても（c）より伸びない＝情報の頭打ち　<b>4</b> Stage Iの進行予測（e）と検証（f）：別の60人でも精度が再現したかを見る場所</p>
+    <p class="legend">数字：Stage I（n=286）の進行予測は単一1mm²コアから <span class="num">95.9%</span>。検証コホート60人・120コアでは系統マーカー 94.2%、ベースラインは75.0%。同じ腫瘍の2コアで予測が一致したのは91.7%。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">臨床情報だけ ✕／細胞の頻度だけ ✕／マーカーの"並び" ○（95.9%）／マーカーを全部足しても上乗せなし</span><br>
+    <small>効いたのは情報の「量」ではなく「配置」。これはFig.2・Fig.3の結論と、予測の側からも一致する。</small>
+  </div>
+
+  <h2>解きほぐす③：Fig.4のバブル図は、こう組み立てられている</h2>
+  <div class="strip4">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><line x1="12" y1="62" x2="108" y2="62" stroke="#222" stroke-width="2"/><text x="10" y="80" font-size="9">横線＝ベースライン（当てずっぽうの上限）</text></svg>
+      <p><span class="tag tpl">自作図</span>段階1：まず「何も知らずに当てる」水準を引く</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><line x1="12" y1="62" x2="108" y2="62" stroke="#222" stroke-width="2"/><circle cx="40" cy="55" r="5" fill="#bbb"/><circle cx="75" cy="54" r="6" fill="#bbb"/><text x="14" y="80" font-size="9">頻度だけ：線のすぐ上</text></svg>
+      <p><span class="tag tpl">自作図</span>段階2：細胞の頻度だけ入れると、改善はわずか</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><line x1="12" y1="62" x2="108" y2="62" stroke="#222" stroke-width="2"/><circle cx="55" cy="38" r="16" fill="#4a6fa5"/><text x="10" y="80" font-size="9">空間画像：バブルが育つ</text></svg>
+      <p><span class="tag tpl">自作図</span>段階3：マーカーの空間画像を入れると大きく改善</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%"><line x1="12" y1="62" x2="108" y2="62" stroke="#222" stroke-width="2"/><circle cx="40" cy="40" r="15" fill="#4a6fa5"/><circle cx="82" cy="40" r="15" fill="#7fa3c4"/><text x="8" y="80" font-size="9">全マーカーでも同じ大きさ＝頭打ち</text></svg>
+      <p><span class="tag tpl">自作図</span>段階4：全マーカーと並べて頭打ちを確認し完成（＝Fig.4b–d）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_e4_1.png" alt="大きな青い丸と横線" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-1：大きな青い丸1つと、その下の横線（改善の大きさとベースライン）</figcaption></figure>
+    <figure><img src="assets/band_e4_2.png" alt="横線だけの図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-2：横線1本だけの図（ベースライン＝多数派を当て続ける水準）</figcaption></figure>
+    <figure><img src="assets/band_e4_3.png" alt="同じ組織像が2枚並ぶ図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-3：同じ組織像が2枚並び、同じ位置に青い印（2コアで同じ予測になるイメージ）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <h2>「もし違えば」③：予測精度バブル（Fig.4）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><line x1="15" y1="80" x2="185" y2="80" stroke="#222" stroke-width="2"/><circle cx="60" cy="70" r="6" fill="#bbb"/><circle cx="120" cy="42" r="20" fill="#4a6fa5"/><circle cx="165" cy="42" r="20" fill="#7fa3c4"/><text x="30" y="105" font-size="10">空間モデルだけ大きい</text></svg>
+      <p><span class="tag tpl">模式図</span>実データの形：頻度のバブルは小さく、空間画像のバブルだけが大きい</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><line x1="15" y1="80" x2="185" y2="80" stroke="#222" stroke-width="2"/><circle cx="60" cy="42" r="20" fill="#4a6fa5"/><circle cx="130" cy="42" r="20" fill="#4a6fa5"/><text x="30" y="105" font-size="10">頻度も同じ大きさ</text></svg>
+      <p><span class="tag tpl">模式図</span>もし「頻度で十分」なら：頻度モデルのバブルも空間モデルと同じ大きさになったはずだった</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%"><line x1="15" y1="80" x2="185" y2="80" stroke="#222" stroke-width="2"/><circle cx="60" cy="48" r="14" fill="#4a6fa5"/><circle cx="135" cy="38" r="24" fill="#4a6fa5"/><text x="25" y="105" font-size="10">足すほど大きくなる</text></svg>
+      <p><span class="tag tpl">模式図</span>もし「マーカーは多いほど良い」なら：全マーカーのバブルが系統マーカーよりさらに大きくなったはずだった（実際は頭打ち）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c4_1.png" alt="大きな青い丸1つと小さな灰色の丸" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C4-1：横線の上に大きな青い丸が1つと小さな灰色の丸が並ぶ図（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c4_2.png" alt="大きな青い丸が2つ並ぶ図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C4-2：大きな青い丸が2つ並ぶ図（頻度でも十分当たるなら）</figcaption></figure>
+    <figure><img src="assets/band_c4_3.png" alt="中くらいの丸とさらに大きな丸" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C4-3：中くらいの青い丸の右に、さらに大きな青い丸がある図（マーカーを足すほど良くなるなら）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <div class="formula">
+    <span class="f">実務に寄せる試み：近傍CN23由来の5マーカー（CD14・CD16・CD94・αSMA・CD117）で 90.8%、＋CD20 で 93.3%</span><br>
+    <small>35マーカーの研究装置を、そのまま日常検査にはできない。著者らは「効く並び方」から逆算して5〜6マーカーまで絞り、精度が大きく落ちないことを示した。単独で一番効いたのはCD20（B細胞）だった。</small>
+  </div>
+
+  <!-- 誤解チェック -->
+  <details>
+    <summary>誤解チェック（5件）</summary>
+    <ul>
+      <li><b>赤いマス＝細胞同士が話している証拠、ではない。</b>Fig.2dの赤は「偶然より近くにいる」統計的な近さで、実際の信号のやり取りを直接見たものではない。</li>
+      <li><b>近傍の数（10とか30）は自然の定数ではない。</b>近傍10細胞・近傍の種類数（10→30）は解析者が選ぶ物差し。B細胞の利益が「30に細分して初めてTregで反転する」と分かったのは、物差しを変えたからこそ見えたことでもある。</li>
+      <li><b>精度95.9%＝明日から使える検査、ではない。</b>単一施設のアーカイブ検体での後ろ向き検証で、ベースライン自体が75%ある不均衡な集団。著者らも臨床実装には低plex化と前向き検証が要るとしている。</li>
+      <li><b>「B細胞が多い＝良い」は単独では成り立たない。</b>近所にTregが混ざれば利益は消える。マーカー1つの陽性率で読む日常の癖への、論文からの警告でもある。</li>
+      <li><b>白いマス＝相互作用がない、ではない。</b>白は「統計的に有意でない」だけで、検出力が足りずに見えていない可能性も残る（ChatGPT意見聴取でも同じ誤解が筆頭に挙がった）。</li>
+      <li><b>PD-L1はこの研究の主役ではない。</b>PD-L1抗体は染色が安定せず、著者らは結論に使っていない。IMCの「35種同時」にも、使えない枠があった。</li>
+    </ul>
+  </details>
+
+  <!-- クイズ -->
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> B細胞が多い患者で予後良好の関係が消えるのは、B細胞の近所にどの細胞が多いとき？</p>
+    <p>→ 制御性T細胞（Treg）。B細胞濃縮近傍CN7・CN21では利益が消え、Tregの少ないCN11・CN25では残った。</p>
+    <p><b>Q2.</b> Stage Iの進行予測で、臨床情報だけ・細胞頻度だけでは当たらなかったのに、空間画像では95.9%当たった。この差が意味するのは？</p>
+    <p>→ 予測に効く情報は細胞の「量」ではなく「配置」。頻度ベクトルには位置情報が入っていない。</p>
+    <p><b>Q3.</b> マーカーを35種全部使うモデルが、系統マーカーだけのモデルより伸びなかったのはなぜ重要？</p>
+    <p>→ 「測れるだけ測る」が正解ではない証拠。少ないマーカーへの置き換え（実務化）にも希望が持てる結果になった。</p>
+  </details>
+
+  <!-- 数字の詳細 -->
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>コホート：416人（lepidic 40／papillary 33／acinar 190／micropapillary 35／solid 118）、追跡は1996年2月〜2020年7月。当初の576コアから選択。</li>
+      <li>測定：35-plex金属標識抗体、Hyperion、解像度 約1μm、アブレーション200Hz。検出 1,644,178細胞、免疫14集団＋腫瘍細胞＋内皮細胞。</li>
+      <li>頻度：マクロファージ 全細胞の12.3%・免疫細胞の34.1%。免疫浸潤 solid 44.6%、micropapillary 37.0%、acinar 39.7%、papillary 32.8%、lepidic 32.7%。</li>
+      <li>相互作用：6ピクセル以内、置換1,000回、P&lt;0.01。高悪性度で好中球・内皮×癌細胞の相互作用増、低悪性度でCD8/CD4×癌細胞の相互作用増。</li>
+      <li>細胞状態：Ki-67+内皮→予後不良、HIF1α+好中球→予後不良、pERK+CD4 T細胞→予後良好。</li>
+      <li>近傍：近傍10細胞で10 CN（CN1腫瘍境界、CN2未定義、CN3汎免疫ホットスポット1、CN4リンパ系濃縮、CN5腫瘍コア、CN6マクロファージ濃縮、CN7好中球濃縮、CN8汎免疫ホットスポット2、CN9 B細胞濃縮、CN10血管ニッチ）。tCN=30でB細胞濃縮はCN7・CN11・CN21・CN25、CN11 P=0.0389、CN25 P=0.0034。B高×CD4高 vs B高×CD4低 P=0.644、頻度相関 R²=0.210。</li>
+      <li>深層学習：ResNet-50転移学習、5分割交差検証。Stage I（n=286）進行予測 95.9%（単一1mm²コア）。検証60人・120コアで系統マーカー94.2%・全マーカー93.3%・ベースライン75.0%、2コア間一致91.7%。</li>
+      <li>マーカー絞り込み：単独最強はCD20。CN23由来5マーカー（CD14・CD16・CD94・αSMA・CD117）で90.8%、＋CD20で93.3%（precision・recallとも95.6%）。</li>
+      <li>使わなかったもの：染色が安定しなかった GM-CSFR・PD-1・PD-L1・B7-H3 は結論に使わないと明記。検証コホートでは histone H3 の代わりに cleaved H3（176Yb）を染色し、そのマーカーは検証から除外。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語の翻訳（病理医の言葉で）</summary>
+    <ul>
+      <li>IMCの1チャンネル ≒ 免疫染色1項目分のスライド。35チャンネル ≒ 35項目を同じ1枚で重ねたもの。</li>
+      <li>セグメンテーション ≒ 細胞1つ1つに輪郭を引いて数える作業の自動化。</li>
+      <li>相互作用（赤） ≒ 「偶然の配置では説明できない近さ」。回避（青）はその逆。</li>
+      <li>細胞近傍（CN） ≒ 「その細胞が住んでいる町内会の顔ぶれ」で細胞を分類し直したもの。</li>
+      <li>ベースライン ≒ 「全員を多数派と答える」だけでも当たる割合。予測の物差しはここからの上乗せ。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Sorin M, et al. Nature 2023;614:548–554（CC BY、PMC9931585）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。模式図・自作SVGは教材用に作成したもの。</p>
+
+</div>
+</body>
+</html>
