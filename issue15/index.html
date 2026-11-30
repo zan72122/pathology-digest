@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第15回｜形態ではなく「メチル化の指紋」で脳腫瘍を分ける — 2,801検体の地図と、12%の診断変更</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+  .strip3 figure { padding:6px; margin-bottom:0; }
+  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .strip4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
+  .strip4 figure { padding:6px; margin-bottom:0; }
+  .strip4 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  .tplgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:640px){ .tplgrid{ grid-template-columns:1fr; } }
+  .tpl { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:8px; }
+  .tpl p { font-size:12.5px; text-align:center; margin-top:4px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">病理・最新研究ダイジェスト 第15回</div>
+  <h1>形態ではなく「メチル化の指紋」で脳腫瘍を分ける<br>— 2,801検体の地図と、12%の診断変更</h1>
+  <p class="cite">Capper D, Jones DTW, Sill M, et al. <i>Nature</i> 2018;555(7697):469–474（DNA methylation-based classification of central nervous system tumours）</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">問いは1つ：似たもの同士は、近くに集まるか</text>
+      <g fill="#7fb069"><circle cx="90" cy="90" r="7"/><circle cx="115" cy="80" r="7"/><circle cx="105" cy="108" r="7"/><circle cx="135" cy="95" r="7"/></g>
+      <g fill="#457b9d"><circle cx="300" cy="85" r="7"/><circle cx="325" cy="100" r="7"/><circle cx="285" cy="108" r="7"/><circle cx="315" cy="70" r="7"/></g>
+      <g fill="#c0392b"><circle cx="510" cy="92" r="7"/><circle cx="535" cy="80" r="7"/><circle cx="495" cy="110" r="7"/><circle cx="525" cy="108" r="7"/></g>
+      <text x="40" y="150" font-size="12.5">2,801検体をメチル化パターンで並べると、91クラスが「島」になった</text>
+      <text x="40" y="172" font-size="12" fill="#666">新しい検体は、どの島に落ちるかで分ける。どの島にも落ちなければ「該当なし」と言う</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：脳腫瘍の診断を、顕微鏡の形態ではなくDNAメチル化パターン全体で行う分類器を作った。前向き1,104例では、組織診断と食い違った139例のうち129例（全体の12%）で診断がメチル化側へ変わり、その71%でWHOグレードまで変わった</figcaption>
+  </figure>
+
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>火種（脳腫瘍は、見た目で揉める）</b>　CNS腫瘍は約100実体。びまん性グリオーマ・上衣腫・PNET等で組織診断の観察者間ばらつきが繰り返し報告され、単一遺伝子検査（MGMT・1p/19q・EGFR等）の標準化も難しかった</div>
+    <div class="step"><b>借り物の原理（メチローム＝出自の記憶）</b>　がんのメチル化パターンは、後天的に獲得した変化と「起源細胞」の特徴の合成である。だから原発不明癌の出自推定にも使えたし、小さく質の悪い材料でも頑健で再現性が高いことが示されていた</div>
+    <div class="step"><b>単一実体での先行研究</b>　髄芽腫やPNET等、従来「1つの病気」と思われていた実体をメチル化で亜分類する仕事が積み上がっていた。ただし対象は1実体ずつだった</div>
+    <div class="step"><b>壁（全実体を1つの物差しに載せる）</b>　年齢も組織も違う全CNS腫瘍を、同じ参照集団・同じ分類器に載せるには、最低8例/群の参照検体を91クラス分集め、クラスの切り方自体を教師なしクラスタリングで決め直す必要があった</div>
+    <div class="step"><b>2018</b>　ハイデルベルクを中心とする大規模共同研究が、参照2,801検体・91クラス・ランダムフォレスト分類器を Nature に発表し、分類器を無料Webツールとして公開した。診断を「当てにいく」だけでなく「該当なし」を許す設計にしたのが新しい</div>
+  </div>
+
+  <p class="legend" style="margin-top:20px;"><b>この回の読み順：全体 → 部分 → 全体</b></p>
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span>まず<b>Fig.1</b>全体を30秒ぼんやり見る。「点の雲が、色ごとに島になっているか」だけを見る</div>
+    <div class="tourcard"><span class="tnum">2</span>次に<b>1色だけ</b>を見る。その色の点は1か所に集まるか、散らばるか</div>
+    <div class="tourcard"><span class="tnum">3</span><b>Fig.2</b>では対角線だけを目で追う。対角線以外は「間違い」の置き場である</div>
+    <div class="tourcard"><span class="tnum">4</span>対角線の外の濃い点が、<b>8つの近縁ファミリーの枠の中か外か</b>を見る</div>
+    <div class="tourcard"><span class="tnum">5</span><b>Fig.3・Fig.4</b>で、前向き検証と「診断が変わる」現場の集計を読む</div>
+    <div class="tourcard"><span class="tnum">6</span><b>Fig.5</b>で、どの島にも落ちない点（no match）が新しい実体の種になる様子を見る</div>
+  </div>
+
+  <h2>難解な図①：2,801検体の「島の地図」（Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_tsne.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+      <span class="badge" style="left:12%; top:14%;">1</span>
+      <span class="badge" style="left:55%; top:40%;">2</span>
+      <span class="badge" style="left:78%; top:72%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：参照コホートの成立。a＝82腫瘍クラス＋9対照クラスの色分け一覧（組織系統ごとに色の系統が決まっている）、b＝2,801検体の t-SNE 図（点1つ＝1検体、色＝クラス）</figcaption>
+    <p class="legend"><b>1</b> 一覧表（a）：91行が「答えのカタログ」。カテゴリ1＝WHO単一実体と一致（29クラス）、2＝WHO実体の亜群（29）、3＝グレードを完全には再現しない（8）、4＝WHO実体の境界とずれる（11）、5＝WHO未収載（5）　<b>2</b> t-SNE（b）：似たメチル化パターン同士が近くに置かれる。同じ色が島になることが、この図の主張のすべて　<b>3</b> 灰色系＝対照組織（非腫瘍性の脳の7領域）。腫瘍だけでなく「正常の島」もカタログに入っている</p>
+    <p class="legend">数字：参照は <span class="num">2,801</span> 検体・<span class="num">91</span> クラス。もとの組織病理学的実体は76＋バリアント7。炎症・反応性の微小環境が強い腫瘍47例も、あえて別の姿として参照に含めた。t-SNEの安定性は、参照を90%に落として500回繰り返す検証で確認され、クラス内の相関は平均0.982だった（拡張図）。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">t-SNEの軸に、単位はない</span><br>
+    <small>横軸・縦軸は測定値ではない。「近い点同士は似ている」は読めるが、遠く離れた島同士の距離を定量的に比べてはいけない。この回の第一の落とし穴。</small>
+  </div>
+
+  <h2>論文が飛ばす間：ブロックからレポートまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="パラフィンブロックが並ぶ場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A1：金属トレイに並ぶパラフィン包埋ブロック。分類はここから始まる</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="組織片からDNAを抽出する場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A2：ピンセットでつまんだ組織片がチューブへ。DNA抽出の場面（腫瘍含有率70%以上の領域が選ばれた）</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="DNAにメチル基の玉が付く模式" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A3：二重らせんに金色のメチル基の玉が付いたり外れたりする模式。読むのはこの模様全体</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="マイクロアレイチップに試薬を載せる場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A4：格子状のウェルが並ぶアレイチップに、ピペットで試薬が載る場面（450kアレイ）</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="蛍光スキャナがチップを読み取る場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A5：蛍光スキャナがチップを読み取り、色の格子がデータになる場面</figcaption></figure>
+  </div>
+  <p class="stripnote">始点＝論文にある（FFPE・凍結の検体）／間は論文にない／終点＝論文にある（IDATデータと分類レポート）</p>
+
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="意見が分かれる病理医の会議" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B1：顕微鏡と脳腫瘍標本を囲んで意見が分かれる病理医たち。この「揉め」を減らすのが分類器の目的</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="蛍光スキャナ内部の断面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B2：スキャナ内部で格子状チップがカラフルな光で読み取られる断面</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="決定木の森と投票の模式" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B3：決定木の森と投票箱。10,000本の木の多数決が raw score になる</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="該当欄が空欄のレポート" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B4：該当欄が空欄のままのレポート用紙。「該当なし」も、この分類器では正式な答えである</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="病院を結ぶネットワークの地図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B5：病院が点と線で結ばれた地図。公開後14か月で15施設超・4,500例超がアップロードされた</figcaption></figure>
+  </div>
+  <p class="stripnote">分類器は無料Webツール（molecularneuropathology.org）として公開され、コピー数プロファイルとMGMTプロモーター状態も同じデータから併せて返される。</p>
+
+  <div class="gossip"><b>検証済みの泥臭さ</b>　参照コホート作りは「集めて並べる」だけではなかった。組織実体ごとに教師なしクラスタリングを繰り返し、(i) 1実体の中に複数のメチル化クラスがある場合と、(ii) 組織像がばらばらでもメチル化では1クラスになる場合を拾い続ける往復作業で、91クラスの切り方自体を作った。さらに腫瘍の微小環境に引っ張られる姿も消さず、炎症・反応性の強い47例を別クラスとして参照に残している。</div>
+
+  <h2>解きほぐす①：Fig.1は、こう組み立てられている</h2>
+  <div class="strip4">
+    <div class="tpl"><svg viewBox="0 0 120 90" width="100%"><g fill="#999"><circle cx="30" cy="40" r="4"/><circle cx="55" cy="30" r="4"/><circle cx="80" cy="45" r="4"/><circle cx="45" cy="60" r="4"/><circle cx="95" cy="65" r="4"/></g></svg><p><span class="tag tpl">自作図</span>段階1：まず点だけ。1点＝1検体、2,801点</p></div>
+    <div class="tpl"><svg viewBox="0 0 120 90" width="100%"><g fill="#457b9d"><circle cx="30" cy="40" r="4"/><circle cx="38" cy="34" r="4"/></g><g fill="#c0392b"><circle cx="82" cy="52" r="4"/><circle cx="90" cy="46" r="4"/></g><g fill="#bbb"><circle cx="55" cy="70" r="4"/></g></svg><p><span class="tag tpl">自作図</span>段階2：色を付ける。1色＝1クラス、91色</p></div>
+    <div class="tpl"><svg viewBox="0 0 120 90" width="100%"><ellipse cx="32" cy="38" rx="20" ry="14" fill="none" stroke="#457b9d" stroke-width="2.5"/><ellipse cx="86" cy="52" rx="20" ry="14" fill="none" stroke="#c0392b" stroke-width="2.5"/></svg><p><span class="tag tpl">自作図</span>段階3：同じ色が集まる場所を「島」と読む</p></div>
+    <div class="tpl"><svg viewBox="0 0 120 90" width="100%"><rect x="10" y="14" width="42" height="58" fill="#eef3f6"/><g fill="#457b9d"><circle cx="24" cy="30" r="3"/><circle cx="32" cy="38" r="3"/></g><rect x="66" y="14" width="42" height="58" fill="#fff"/><text x="70" y="34" font-size="9">表の1行</text><text x="70" y="50" font-size="9">＝図の1色</text></svg><p><span class="tag tpl">自作図</span>段階4：左の一覧表の1行と色を対応させて完成（＝Fig.1）</p></div>
+  </div>
+  <div class="strip4">
+    <figure><img src="assets/band_e1_1.png" alt="1色だけ濃く残った散布図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-1：灰色の中に青い集まりだけが濃く残る。1クラスだけを抜き出すと、その島の形が見える</figcaption></figure>
+    <figure><img src="assets/band_e1_2.png" alt="色の帯だけが並ぶ凡例" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-2：色の帯だけが並ぶ凡例。色は系統の目印であって、色の近さ＝クラスの近さではない</figcaption></figure>
+    <figure><img src="assets/band_e1_3.png" alt="灰色の点だけの雲" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-3：灰色の点だけの雲。対照組織（正常脳）も、腫瘍と同じ地図の上に島を作る</figcaption></figure>
+    <figure><img src="assets/band_e1_4.png" alt="雲の辺縁に浮かぶ2つの点" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-4：大きな雲の辺縁から離れて寄り添う2つの青い点。どの島にも属さない点の置き場</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <h2>「もし違えば」①：島の地図（Fig.1）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c1_1.png" alt="色ごとに島になった散布図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-1：色ごとに別々の島に集まる（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c1_2.png" alt="色が混ざり合った散布図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-2：色が全体に混ざり合い島が消える（起源細胞の記憶がなかったら。メチル化で分ける根拠自体が消える）</figcaption></figure>
+    <figure><img src="assets/band_c1_3.png" alt="格子の区画に割れた散布図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-3：格子の区画ごとに点が割れる（施設ごとのバッチ効果が支配していたら。論文は拡張図で交絡因子を潰した）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <h2>難解な図②：間違いは「対角線の外」にだけある（Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2_classifier.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+      <span class="badge" style="left:14%; top:16%;">1</span>
+      <span class="badge" style="left:52%; top:44%;">2</span>
+      <span class="badge" style="left:76%; top:70%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：分類器の開発と交差検証。a＝分類の流れ（プローブ選択→ランダムフォレスト→raw score→較正して calibrated score）、b＝91×91の交差検証ヒートマップ（黒枠＝8つの近縁クラスファミリー）</figcaption>
+    <p class="legend"><b>1</b> 流れ図（a）：10,000本の決定木の投票が raw score。それを多項ロジスティック回帰で「確率らしく」直したものが calibrated score で、クラス間の比較は較正後にしかできない　<b>2</b> 対角線：行と列が同じクラス＝正解。濃い対角線がこの図の主役　<b>3</b> 黒枠（MCF）：組織・生物学的に近縁なクラスの集まり。誤分類の大部分はこの枠の中で起き、枠でまとめると臨床的に意味のある誤りは大きく減る</p>
+    <p class="legend">数字：交差検証のエラー率は raw <span class="num">4.89%</span> → 較正後 <span class="num">4.28%</span>、AUC 0.99、感度0.989・特異度0.999。8ファミリーにまとめるとエラーは <span class="num">1.14%</span> まで下がった。一致と呼ぶ閾値は calibrated score <span class="num">≥0.9</span>（ROC解析で決定）。</p>
+  </figure>
+
+  <h2>解きほぐす②：Fig.2は、こう組み立てられている</h2>
+  <div class="strip4">
+    <div class="tpl"><svg viewBox="0 0 120 90" width="100%"><g fill="#dfe7ec"><rect x="15" y="15" width="90" height="60"/></g><g fill="#fff"><rect x="23" y="23" width="10" height="10"/><rect x="55" y="47" width="10" height="10"/><rect x="87" y="63" width="10" height="10"/></g></svg><p><span class="tag tpl">自作図</span>段階1：91行×91列の格子。行＝本当のクラス、列＝予測されたクラス</p></div>
+    <div class="tpl"><svg viewBox="0 0 120 90" width="100%"><rect x="15" y="15" width="90" height="60" fill="#eef3f6"/><line x1="15" y1="15" x2="105" y2="75" stroke="#34556b" stroke-width="4"/></svg><p><span class="tag tpl">自作図</span>段階2：対角線だけを見る。ここが濃い＝正しく分けられている</p></div>
+    <div class="tpl"><svg viewBox="0 0 120 90" width="100%"><rect x="15" y="15" width="90" height="60" fill="#eef3f6"/><line x1="15" y1="15" x2="105" y2="75" stroke="#34556b" stroke-width="3"/><rect x="30" y="26" width="22" height="18" fill="none" stroke="#c0392b" stroke-width="2.5"/><circle cx="41" cy="35" r="3" fill="#c0392b"/></svg><p><span class="tag tpl">自作図</span>段階3：対角線の外の濃い点を探し、近縁ファミリーの枠の中か外かを見る</p></div>
+    <div class="tpl"><svg viewBox="0 0 120 90" width="100%"><line x1="12" y1="70" x2="108" y2="70" stroke="#222" stroke-width="2"/><text x="12" y="40" font-size="10">閾値 0.9</text><line x1="12" y1="46" x2="108" y2="46" stroke="#c0392b" stroke-width="2" stroke-dasharray="4 3"/></svg><p><span class="tag tpl">自作図</span>段階4：calibrated score ≥0.9 を「一致」の線引きにして完成（＝Fig.2の使い方）</p></div>
+  </div>
+
+  <h2>「もし違えば」②：ヒートマップ（Fig.2）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c2_1.png" alt="対角線だけが濃いヒートマップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-1：対角線だけが濃く光る（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c2_2.png" alt="全体が均一に薄いヒートマップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-2：対角線も含めて全体が均一に薄い（分類器がランダムだったら）</figcaption></figure>
+    <figure><img src="assets/band_c2_3.png" alt="対角線の近くにだけ色が集まるヒートマップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-3：対角線の近くのブロックにだけ薄い色（間違いが近縁クラス内だけだったら。実データの誤りの大部分はこちら側）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <h2>現場の集計：1,155例に当ててみた（Fig.3・Fig.4）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3_implementation.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+      <span class="badge" style="left:14%; top:18%;">1</span>
+      <span class="badge" style="left:58%; top:50%;">2</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：前向きコホート1,155例での実装。病理診断（2016年版WHO）とメチル化分類を盲検で比べ、一致／新診断／誤誘導／該当なしに仕分けた</figcaption>
+    <p class="legend"><b>1</b> 材料の関門：51例（4%）は腫瘍細胞量不足や材料少量で測定自体ができなかった　<b>2</b> 結果の内訳：測定できた1,104例中、977例（88%）が ≥0.9 でいずれかのクラスに一致。838例（76%）は病理診断と一致し、171例には組織だけでは得られない分子亜群が付いた</p>
+  </figure>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4_reassessment.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+      <span class="badge" style="left:14%; top:12%;">1</span>
+      <span class="badge" style="left:52%; top:40%;">2</span>
+      <span class="badge" style="left:78%; top:78%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：不一致139例の再評価。左＝当初の病理診断、中＝メチル化クラス、右＝再評価後の統合診断。赤＝グレード格上げ、青＝格下げ</figcaption>
+    <p class="legend"><b>1</b> 再評価ではコピー数・標的シークエンス・融合解析まで追加して裏を取りに行った　<b>2</b> 129例で診断がメチル化側へ変更（全体の12%）。IDH野生型の星細胞腫がIDH野生型膠芽腫へ変わる例が目立った　<b>3</b> 92例（変更例の71%）でWHOグレードが動き、格上げ53例・格下げ39例と双方向。解決できず組織診断を維持したのは10例（1%未満）だけだった</p>
+    <p class="legend">外部検証：先行導入した外部5施設でも401例中50例（12%）が新診断になり、施設別では6〜25%と、症例の顔ぶれで幅があった。</p>
+  </figure>
+
+  <h2>難解な図③：どの島にも落ちない点（Fig.5）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig5_newentity.jpg" alt="論文Fig.5" loading="lazy" decoding="async">
+      <span class="badge" style="left:14%; top:16%;">1</span>
+      <span class="badge" style="left:50%; top:38%;">2</span>
+      <span class="badge" style="left:76%; top:70%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.5：新規実体の発見。a＝参照（灰色）＋前向きコホート（色付き）の合同t-SNE、b＝辺縁で寄り添う2例の組織像、c＝2例に共通する染色体6q24.2の高レベル増幅</figcaption>
+    <p class="legend"><b>1</b> 緑（一致838例）と青（新診断129例）は参照の島に重なる。黒（該当なし127例）と赤（誤誘導10例）は島の辺縁や外側に落ちることが多い　<b>2</b> 拡大部で寄り添う2例は、どちらも小児女性で原始神経外胚葉様の組織像。3人の病理医が独立に見ても同じ所見だった　<b>3</b> 2例だけが共有する6q24.2増幅の共通領域には蛋白コード遺伝子が5個しかない（LTV1・ZC2HC1B・PLAGL1・SF3B5・STX11）。参照にも前向きにも他の例には無かった</p>
+    <p class="legend">数字：該当なしは <span class="num">127/1,104</span>（12%）。「無理にどこかへ入れる」設計だったら、この2例の集まりは見えなかった。</p>
+  </figure>
+
+  <div class="strip3" id="e5strip">
+    <figure><img src="assets/band_e5_1.png" alt="灰色の点だけの雲" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-1：灰色の点だけの雲（参照コホートだけ）</figcaption></figure>
+    <figure><img src="assets/band_e5_2.png" alt="灰色の雲に青い点が重なる図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-2：灰色の雲に青い点が重なる（新診断の検体は参照の島の中に落ちる）</figcaption></figure>
+    <figure><img src="assets/band_e5_3.png" alt="1か所だけ盛り上がったコピー数グラフ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-3：帯の上に1か所だけ山が立つ（6q24.2増幅だけの抽出）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <div class="formula">
+    <span class="f">おまけ：同じデータから、コピー数とMGMTも返ってくる</span><br>
+    <small>メチル化アレイのデータは、分類だけでなくコピー数プロファイルとMGMTプロモーター状態の算出にも使える。著者らは「複数の単一遺伝子検査を置き換え得る」と位置づけた。施設間検証では、DNA抽出から独立に行った2施設で53例中2例（4%）だけ一施設のスコアが0.9をわずかに割り、他は同一分類だった。</small>
+  </div>
+
+  <details>
+    <summary>誤解チェック（6件）</summary>
+    <ul>
+      <li><b>t-SNEの島同士の距離は、定量的な物差しではない。</b>「近い点は似ている」は読めるが、遠い島同士の距離の比に意味はない。軸にも単位はない。</li>
+      <li><b>色が似ている＝クラスが近い、ではない。</b>色は区別のための記号で、系統ごとに色の系統は割り当てられているが、色の近さ自体が生物学的な近さを示すわけではない。近さは位置で読む。</li>
+      <li><b>点が多いクラス＝重要なクラス、ではない。</b>点の数は、そのクラスの参照検体数である。</li>
+      <li><b>ヒートマップは「濃い＝良い」ではない。</b>対角線が濃いのは正解だが、対角線の外が濃いのは誤分類。場所で意味が逆になる。</li>
+      <li><b>白いセルは「情報なし」ではない。</b>対角線の外の白は「その組み合わせの間違いがほぼ無い」という強い情報である。</li>
+      <li><b>「該当なし」は分類器の失敗とは限らない。</b>スコアが0.9に届かないこと自体が、「典型例ではない・未記載クラスの可能性がある」という診断情報になる。著者らもこの点を利点として挙げている。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 参照コホートの91クラスは、WHOの実体とそのまま1対1だった？</p>
+    <p>→ 違う。WHO単一実体と一致したのは29クラスだけで、亜群29、グレードを再現しない8、境界がずれる11、WHO未収載5、という内訳だった。</p>
+    <p><b>Q2.</b> 交差検証のエラー4.28%が、8つの近縁ファミリーにまとめると1.14%まで下がるのはなぜ？</p>
+    <p>→ 誤分類の大部分が、組織・生物学的に近縁なクラス同士の間で起きていたから。ファミリー内の取り違えを「臨床的に意味のある誤り」から外すと、残る誤りは大きく減る。</p>
+    <p><b>Q3.</b> 前向き1,104例で、診断変更は全体の何%で、グレード変更は変更例の何%？</p>
+    <p>→ 診断変更は129例＝全体の12%。そのうち92例＝71%でWHOグレードが変わり、格上げ53例・格下げ39例と双方向だった。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>参照コホート：2,801検体、82腫瘍クラス＋9対照クラス＝91クラス。76組織病理学的実体＋7バリアント、最低8例/群、腫瘍含有率≥70%の領域を選択。炎症・反応性の微小環境が強い腫瘍47例、非腫瘍性CNS 7領域72例を含む。</li>
+      <li>カテゴリ内訳：1＝29、2＝29、3＝8、4＝11、5＝5（腫瘍82クラスについて）。</li>
+      <li>分類器：ランダムフォレスト（決定木10,000本）。較正は多項ロジスティック回帰。交差検証エラー raw 4.89%／較正後4.28%、AUC 0.99、感度0.989・特異度0.999。8ファミリー集約でエラー1.14%。</li>
+      <li>閾値：calibrated score ≥0.9（ROC解析）。亜クラスはファミリー合計≥0.9かつ個別≥0.5。</li>
+      <li>前向き検証：1,155例中51例（4%）が材料不適。1,104例中977例（88%）が≥0.9で一致、838例（76%）は病理診断と一致、171例に分子亜群が追加。不一致139例の再評価で129例（12%）が新診断、うち92例（71%）でグレード変更（格上げ53・格下げ39）、未解決10例（&lt;1%）。成人は71%、小児29%、組織実体は64種。</li>
+      <li>外部5施設：401例中50例（12%）が新診断、施設別6〜25%。</li>
+      <li>該当なし：127/1,104（12%）。例示2例は小児女性・原始神経外胚葉様組織像・6q24.2増幅共有（共通領域 chr6:144,149,293–144,649,987、蛋白コード遺伝子5個）。</li>
+      <li>頑健性：施設間53例で2例（4%）だけ一施設で0.9をわずかに下回る。EPICアレイ16例・全ゲノムバイサルファイト50例でも最高スコアのクラスは450kと同一。</li>
+      <li>公開：無料Web分類器（molecularneuropathology.org）。公開後14か月（2016年12月開始）で15施設超・4,500例超のアップロード。コピー数とMGMT状態も同一データから生成。</li>
+      <li>限界（論文の明記）：カテゴリ3は組織より予後予測が頑健か追加データが必要。カテゴリ4は直交的検査と臨床文脈での批判的検討が必要。カテゴリ5はデータが限られる。前向きコホートは紹介例に偏り、日常診療の分布とは一致しない。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語の翻訳（病理医の言葉で）</summary>
+    <ul>
+      <li>メチル化クラス ≒ メチル化パターンの模様で決めた「組分け」。WHO実体と重なる部分も、ずれる部分もある。</li>
+      <li>calibrated score ≒ 分類器の投票数を、クラス間で比べられる確率の顔に直したもの。0.9が「一致」と言うための線。</li>
+      <li>methylation class family（MCF） ≒ 近縁クラスの「親族グループ」。この中での取り違えは、臨床的な重みが違うとして別集計された。</li>
+      <li>t-SNE ≒ 似たもの同士が近くなるように高次元の模様を平面に広げる方法。地図であって、定規ではない。</li>
+      <li>no match ≒ 「どの組にも入れない」という正式な回答。無理に入れないことで、新しい組の存在が見えてくる。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Capper D, Jones DTW, Sill M, et al. Nature 2018;555:469–474（著者原稿を PMC6093218 で確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。模式図・自作SVGは教材用に作成したもの。難解な図の解読法についてはChatGPT（Extra High）にも意見を聞き、全体→部分→全体の読み順・対角線だけを見る段階・誤解チェックの構成に反映した（事実と数字は原典で検証したものだけを掲載）。</p>
+
+</div>
+</body>
+</html>
