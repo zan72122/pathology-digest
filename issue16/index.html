@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第16回｜「類内膜か、漿液性か」の二択が崩れた日 — 変異の「桁」で分ける子宮内膜癌の4群</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+  .strip3 figure { padding:6px; margin-bottom:0; }
+  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .strip4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
+  .strip4 figure { padding:6px; margin-bottom:0; }
+  .strip4 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  .tplgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:640px){ .tplgrid{ grid-template-columns:1fr; } }
+  .tpl { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:8px; }
+  .tpl p { font-size:12.5px; text-align:center; margin-top:4px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第16回</div>
+  <h1>「類内膜か、漿液性か」の二択が崩れた日<br>— 変異の「桁」で分ける子宮内膜癌の4群</h1>
+  <p class="cite">The Cancer Genome Atlas Research Network. <i>Nature</i> 2013;497(7447):67–73（Integrated genomic characterization of endometrial carcinoma）</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">物差しは2本：変異の多さ（桁）と、コピー数の荒れ具合</text>
+      <rect x="40" y="60" width="120" height="80" fill="#8e44ad"/><text x="58" y="105" font-size="13" fill="#fff">POLE 超変異</text>
+      <rect x="180" y="60" width="120" height="80" fill="#2e86ab"/><text x="200" y="105" font-size="13" fill="#fff">MSI 高変異</text>
+      <rect x="320" y="60" width="120" height="80" fill="#7fb069"/><text x="340" y="105" font-size="13" fill="#fff">コピー数 低</text>
+      <rect x="460" y="60" width="140" height="80" fill="#c0392b"/><text x="478" y="105" font-size="13" fill="#fff">コピー数 高</text>
+      <text x="40" y="168" font-size="12.5">373例を6つのプラットフォームで測ると、組織型の二型分類ではなく、この4群が立った</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：変異頻度は群ごとに桁が違う（POLE 232／MSI 18／コピー数低 2.9／コピー数高 2.3、いずれも×10⁻⁶/Mb）。そして高グレード類内膜の約25%は、形態ではなく分子の顔つきが漿液性癌そっくりだった</figcaption>
+  </figure>
+
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>1. 二型分類の時代</b>　類内膜＝エストロゲン依存・予後良好（type I）、漿液性＝高齢・予後不良（type II）。治療も、類内膜は放射線、漿液性は化学療法と分かれていた。だから亜型の取り違えは、そのまま治療の取り違えになる。</div>
+    <div class="step"><b>2. 個別遺伝子の蓄積</b>　PTEN変異は類内膜の早期事件、MSIは類内膜の約1/3、TP53は漿液性——と1遺伝子ずつの知識はあった。だが測るのはいつも1プラットフォームだけで、検体の顔ぶれもバラバラだった。</div>
+    <div class="step"><b>3. 困っていたのは病理医同士の不一致</b>　高グレード腫瘍の亜型判定は、専門病理医の間でも一致率が低いことが知られていた（論文が明記）。形態だけでは割れない症例が、現場に溜まっていた。</div>
+    <div class="step"><b>4. TCGAの物量作戦</b>　373例を集め、コピー数・変異・発現・蛋白・miRNA・メチル化の6プラットフォームを独立センターで並走させた。「どの物差しでも同じ4群が見えるか」を確かめる設計。</div>
+    <div class="step"><b>5. 予想外の塔</b>　変異頻度を並べると、左端にだけ桁違いの群が立った。全例にPOLEの校正（エクソヌクレアーゼ）ドメイン変異があり、しかも予後は一番良かった。「変異が多い＝悪い」が崩れた瞬間。</div>
+  </div>
+
+  <h2>難解な図①：染色体が「縞模様」になる群（Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_scna.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+      <span class="badge" style="left:16%; top:20%;">1</span>
+      <span class="badge" style="left:55%; top:45%;">2</span>
+      <span class="badge" style="left:80%; top:12%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：363例のコピー数変化（SCNA）で階層クラスタリング。横軸＝検体、縦軸＝染色体位置。赤＝増幅、青＝欠失。下段は無増悪生存の曲線</figcaption>
+    <p class="legend"><b>1</b> 左側の3クラスタは97%が類内膜。とくにクラスタ1は広範なコピー数変化がほぼ無く（ゲノム変化は平均0.5%未満）、ほぼ「白紙」に見える　<b>2</b> クラスタ2と3の違いは1q増幅（クラスタ3は100%、クラスタ2は33%）。クラスタ3は無増悪生存が悪い（P=0.003）　<b>3</b> 右端のクラスタ4だけが赤青の縞で埋まる。漿液性の94%と、類内膜の12%（グレード3では24%）がここに入った</p>
+    <p class="legend">読み方のコツ：この図は「色の濃さ」ではなく「縞が出ている面積」で読む。白いままの検体は、コピー数の物差しでは静かだということ。</p>
+  </figure>
+
+  <h2>論文が飛ばす間：摘出標本から6プラットフォーム統合まで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="摘出された子宮標本" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A1：摘出された子宮が切り出し台に載る</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="凍結組織から腫瘍部を選ぶ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A2：凍結組織から腫瘍の濃い部分を選び取る</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="DNAとRNAの抽出" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A3：同じ検体からDNAとRNAを共抽出する</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="アレイとシークエンサの並走" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A4：アレイとシークエンサーへ検体が分かれて並走する</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="データ統合の会議" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A5：6種のデータが1枚の図に統合される会議</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>論文が始点と終点しか見せない工程の間を埋めたもの。373例の腫瘍と正常のペアが集められ、解析は独立したセンターでプラットフォームごとに走った</p>
+
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="組織型で揉めるカンファレンス" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B1：高グレードの組織型を巡って揉めるカンファレンス</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="アレイスキャナの内部" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B2：レーザーでチップを読むスキャナの内部</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="雨量計の対比" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B3：雨量計で例える変異頻度の桁違い（右端だけ溢れる）</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="スライドを見直す病理医" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B4：分子結果を受けて、もう一度スライドを見直す</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="多施設から集まる検体" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B5：各地の病院から中央ラボへ検体が集まる物流</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>論文の外側にある現場の風景。実際に、分子解析の結果を受けて組織像を再レビューし、漿液性とされていた1例がグレード3類内膜へ変更された</p>
+
+  <h2>難解な図②：左端にだけ立つ「変異の塔」（Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2_mutation.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+      <span class="badge" style="left:10%; top:16%;">1</span>
+      <span class="badge" style="left:38%; top:40%;">2</span>
+      <span class="badge" style="left:66%; top:62%;">3</span>
+      <span class="badge" style="left:88%; top:30%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：変異スペクトル。上段＝検体ごとの変異頻度、中段＝塩基置換のパターン、下段＝4群の決め方と遺伝子ごとの変異頻度、右に生存曲線</figcaption>
+    <p class="legend"><b>1</b> 量の層：棒1本＝1検体。左端のPOLE群だけが <span class="num">232×10⁻⁶/Mb</span> と桁違いに高い　<b>2</b> 質の層：POLE群ではC→A転換が突出する。「間違いの数」だけでなく「間違い方の癖」まで違う　<b>3</b> 決め方の層：置換の頻度と型、MSIの有無、コピー数クラスタの3条件を重ねて4群に分けた　<b>4</b> 結果の層：POLE群の無増悪生存が最良で、コピー数高群が最悪。変異の多さと予後の悪さは、ここでは逆向き</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>全体を30秒眺める</b><br>「左端だけ塔が高い」「色の偏りがある」——まず印象を言葉にする。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>群の境目を確認</b><br>縦の区切りで4群の範囲を押さえる。群の幅＝検体数で、POLEは少数派（17例）。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>上段＝量を読む</b><br>棒の高さを群ごとに比べる。POLE 232、MSI 18、残りは2〜3（×10⁻⁶/Mb）。</div>
+    <div class="tourcard"><span class="tnum">4</span><b>中段＝質を読む</b><br>色の割合を見る。POLEではC→A転換が目立つ＝校正の失敗の指紋。</div>
+    <div class="tourcard"><span class="tnum">5</span><b>下段＝遺伝子を読む</b><br>群ごとに壊れる遺伝子が違うかを確認する（TP53はコピー数高、CTNNB1はコピー数低で52%）。</div>
+    <div class="tourcard"><span class="tnum">6</span><b>生存曲線で締める</b><br>「変異が多い群が一番予後が良い」という逆転を、自分の読みと照合する。</div>
+  </div>
+
+  <h2>解きほぐす：Fig.2を要素に分ける</h2>
+  <div class="strip4">
+    <figure><img src="assets/band_e1_1.png" alt="紫の高い棒だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-1：高い棒だけを抜くと、紫の柱が画面いっぱいに立つ（量だけ）</figcaption></figure>
+    <figure><img src="assets/band_e1_2.png" alt="置換パターンの帯だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-2：置換パターンの帯だけ（1色が大半を占める＝質の偏り）</figcaption></figure>
+    <figure><img src="assets/band_e1_3.png" alt="4群の境界だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-3：境界線だけ（検体の列を4群に割る線）</figcaption></figure>
+    <figure><img src="assets/band_e1_4.png" alt="生存曲線の分離だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-4：生存曲線だけ（上に残る線と、最速で落ちる線）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>Fig.2の要素を1つずつ抜き出した教材図。量→質→境界→結果の順に戻すと、元の図が読める</p>
+
+  <div class="formula">
+    <span class="f">変異頻度の階段：232 ≫ 18 ≫ 2.9 ≒ 2.3（×10⁻⁶/Mb）</span><br>
+    <small>POLE群とMSI群は「変異の量」で決まる。残る2群は量では分かれず、「コピー数の荒れ具合」で分かれる。つまり4群は、2本の物差しを順番に当てた結果である。</small>
+  </div>
+
+  <h2>「もし違えば」①：変異の塔（Fig.2）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c1_1.png" alt="左端に塔が立つ実データ型" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-1：実データ型。左端の塔だけが突出し、他は地を這う</figcaption></figure>
+    <figure><img src="assets/band_c1_2.png" alt="全て低い均一なバー" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-2：もしPOLEの校正が正常なら。塔は消え、全検体が低く均一になる</figcaption></figure>
+    <figure><img src="assets/band_c1_3.png" alt="中程度の山が1つ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-3：もし変異源がMSIだけなら。中程度の山が1つ残るだけになる</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成した対照図（実データの改変ではない）。塔の存在自体が「校正の壊れた群がいる」という証拠になる</p>
+
+  <h2>「もし違えば」②：コピー数の縞（Fig.1）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c2_1.png" alt="右側だけ縞が密な実データ型" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-1：実データ型。縞は右側のブロックにだけ密に集まる</figcaption></figure>
+    <figure><img src="assets/band_c2_2.png" alt="縞が全体に散る図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-2：もしコピー数が組織型と無関係なら。縞は全体に薄く散る</figcaption></figure>
+    <figure><img src="assets/band_c2_3.png" alt="右端の細い帯だけに縞" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-3：もし漿液性だけが荒れるなら。類内膜側は真っ白で、縞は右端の細い帯だけ</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>実際はC2-3ではなくC2-1だった——類内膜の一部が漿液性側のブロックに入ったことが、この論文の核心</p>
+
+  <h2>裏付けの層：発現と蛋白でも同じ4群か（Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3_expression.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+      <span class="badge" style="left:16%; top:20%;">1</span>
+      <span class="badge" style="left:55%; top:55%;">2</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：約1,500遺伝子の発現ヒートマップ（上）と、蛋白発現（RPPA、下）を統合4群で並べ直したもの</figcaption>
+    <p class="legend"><b>1</b> mRNAの教師なしクラスタは「mitotic／hormonal／immunoreactive」の3つで、統合4群と強く相関した（P&lt;0.0001）。コピー数高群の約85%はmitotic側　<b>2</b> 蛋白では、コピー数高群でTP53蛋白が高く、他群で変異の多いPTENとARID1Aは蛋白が低下——「変異の種類（活性化か不活化か）」が蛋白の向きと一致した</p>
+  </figure>
+  <div class="strip3">
+    <figure><img src="assets/band_e3_1.png" alt="赤く燃える発現ブロック" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-1：細胞周期のブロックだけが赤く燃える（mitotic側の抽出）</figcaption></figure>
+    <figure><img src="assets/band_e3_2.png" alt="1行だけ光るヒートマップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-2：ホルモン受容体の行だけが光る（コピー数低群のPGR高発現）</figcaption></figure>
+    <figure><img src="assets/band_e3_3.png" alt="高い行と低い行の対比" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-3：蛋白の2行対比（高い行＝TP53、消える行＝PTENの向き）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>Fig.3の要素抽出。発現でも蛋白でも、4群の顔つきは崩れなかった</p>
+
+  <h2>経路の層と、隣の癌との比較（Fig.4・Fig.5）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4_pathway.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+      <span class="badge" style="left:18%; top:30%;">1</span>
+      <span class="badge" style="left:60%; top:55%;">2</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：経路レベルの相互排他。a＝RTK/RAS/βカテニン経路、b＝PI(3)K経路、c＝PARADIGMによる経路活性のヒートマップ</figcaption>
+    <p class="legend"><b>1</b> コピー数低群ではCTNNB1・KRAS・SOX17の変異が強く相互排他的——WNT経路を点火する「別の入口」が並んでいる　<b>2</b> PIK3CAとPIK3R1は相互排他傾向だが、PTENとはMSI群とコピー数低群で共存する（他の癌と違う癖）。類内膜の93%にPI(3)K/AKT経路の標的候補となる変異があった</p>
+  </figure>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig5_serouslike.jpg" alt="論文Fig.5" loading="lazy" decoding="async">
+      <span class="badge" style="left:18%; top:22%;">1</span>
+      <span class="badge" style="left:58%; top:60%;">2</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.5：子宮漿液性癌と、卵巣の高グレード漿液性癌・基底様乳癌とのゲノム比較</figcaption>
+    <p class="legend"><b>1</b> コピー数変化のパターンは3癌種で似ており、教師なしクラスタでも近縁と判定された　<b>2</b> TP53変異は子宮漿液性91%・卵巣96%・基底様84%と共通して高い一方、FBXW7・PPP2R1A・PIK3CAは子宮漿液性でより高頻度。ERBB2増幅は漿液性／漿液性様の25%に蛋白過剰を伴い、治療標的の候補になった</p>
+  </figure>
+
+  <div class="gossip"><b>再分類の実例：</b>漿液性と診断されていた1例は、TP53変異がなく、コピー数変化も乏しく、KRAS変異と高い変異率を持っていた。組織像を再レビューするとグレード3類内膜と判断され、診断が書き換わった。「分子が形態を正した」具体例として論文が挙げた症例である。</div>
+
+  <details>
+    <summary>誤解チェック（5件）</summary>
+    <ul>
+      <li><b>変異が多い＝予後が悪い、ではない。</b>POLE群は変異頻度が桁違いに高いのに、無増悪生存は4群で最良だった。量は「壊れ方」の情報であって、悪性度そのものではない。</li>
+      <li><b>Fig.2の塔は「検体数が多いから高い」ではない。</b>棒1本が1検体。高さは1検体あたりの変異頻度で、群の幅が検体数（POLEは17例と少数派）。</li>
+      <li><b>左から右は進行順・重症度順ではない。</b>並びは分子の物差しで並べ替えた順で、時間の軸ではない。</li>
+      <li><b>TP53変異＝漿液性、とは言い切れない。</b>類内膜のTP53変異例の半数（10/20）ではPTEN変異が共存したが、漿液性では1/39だけだった。組み合わせに発生の経路の違いが残る。</li>
+      <li><b>4群は形態分類の「言い換え」ではない。</b>コピー数クラスタ4には漿液性の94%と類内膜の12%が混在した。形態の境界と分子の境界は、意図的にずれている。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 変異頻度が一番高い群と、無増悪生存が一番良い群は、同じか違うか？</p>
+    <p>→ 同じ。どちらもPOLE群（232×10⁻⁶/Mb）。変異の多さと予後は、この論文では逆向きに動いた。</p>
+    <p><b>Q2.</b> コピー数低群で、MSI群よりも変異頻度が高かった唯一の遺伝子は？</p>
+    <p>→ CTNNB1（52%）。WNT/βカテニン経路の点火が、この群の顔である。</p>
+    <p><b>Q3.</b> 漿液性とされた検体のうち、コピー数クラスタ4に入らなかったのは何%？</p>
+    <p>→ 50/53が入ったので、入らなかったのは約6%。逆に類内膜の12%がクラスタ4に入り、そちらが臨床的な問題になった。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>コホート：373例（類内膜307、漿液性53＋混合13）。中央フォロー32か月（1–195）、再発21%、死亡11%。6プラットフォームを独立センターで解析。MSIは類内膜40%・漿液性2%。</li>
+      <li>コピー数：363例で4クラスタ。クラスタ1はゲノム変化平均0.5%未満、非同義変異率の中央値7.2×10⁻⁶ vs 他1.7×10⁻⁶/Mb（P&lt;0.001）。1q増幅はクラスタ3で100%、クラスタ2で33%。</li>
+      <li>クラスタ4：漿液性50/53（94%）、混合8/13（62%）、類内膜36/289（12%、グレード3の24%、グレード1/2の5%）。TP53変異90%、MSI 6%、PTEN変異11%（他の類内膜84%）。増幅はMYC・ERBB2・CCNE1に加え新規にFGFR3・SOX17。</li>
+      <li>エクソーム：248ペア。変異頻度はPOLE 232、MSI 18、コピー数低2.9、コピー数高2.3（×10⁻⁶/Mb）。</li>
+      <li>POLE群：17例（7%）、全例エクソヌクレアーゼドメイン変異、ホットスポットPro286Arg／Val411Leuが13/17（76%）。群内の変異頻度はPTEN 94%、FBXW7 82%、PIK3CA 71%、PIK3R1 65%、KRAS 53%。</li>
+      <li>MSI群：RPL22フレームシフト36.9%（ほぼMSI限定）。ARID5B変異はMSI 23.1%、MSS類内膜5.6%、漿液性様0%。</li>
+      <li>コピー数低群：CTNNB1変異52%。コピー数高群：FBXW7 22%、PPP2R1A 22%。TP53変異は漿液性&gt;90% vs 類内膜亜型11.4%。</li>
+      <li>発現・蛋白：mRNA 333例、蛋白293例、miRNA 367例、メチル化373例。mRNA 3クラスタと統合4群の相関P&lt;0.0001、コピー数高の約85%がmitotic。メチル化のCIMP様クラスタはMLH1過メチル化によるMSI群と対応。</li>
+      <li>経路：類内膜の93%にPI(3)K/AKT標的候補の変異。ERBB2増幅＋蛋白過剰は漿液性／漿液性様の25%、DiscussionではERBB2増幅27%・PIK3CA変異42%（子宮漿液性）。</li>
+      <li>他癌比較：TP53変異は子宮漿液性91%、卵巣高グレード漿液性96%、基底様乳癌84%。PTEN変異はそれぞれ2%、1%、1%。</li>
+      <li>低深度全ゲノム：106例で転座を検索し、BCLファミリーの転座が最も頻回（5/106）。</li>
+      <li>著者らの提案：コピー数高の類内膜には、放射線ではなく漿液性に準じた化学療法を前向き試験で検証すべき、と明記。あくまで提案であり、この論文自体は治療介入試験ではない。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語の翻訳（病理医の言葉で）</summary>
+    <ul>
+      <li>POLE超変異 ≒ ポリメラーゼの校正が壊れて、写し間違いが桁違いに溜まった群。間違いが多いのに予後は良い、という逆転が売り。</li>
+      <li>SCNA（コピー数変化） ≒ 染色体の腕単位で増えたり消えたりする荒れ具合。点変異とは別の物差し。</li>
+      <li>相互排他 ≒ 2つの変異が同じ腫瘍に一緒に来ないこと。同じ経路の「別の入口」である可能性を示す。</li>
+      <li>漿液性様（serous-like） ≒ 組織は類内膜と読んだが、分子の顔つきは漿液性癌の組に入るもの。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：The Cancer Genome Atlas Research Network. Nature 2013;497:67–73（DOI 10.1038/nature12113、Nature掲載全文で数字を確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。模式図・自作SVGは教材用。難解な図の解読法についてはChatGPT（Extra High）にも意見を聞き、量→質→遺伝子の3層分解、読み順ツアー、誤解チェックの構成に反映した（事実と数字は原典で検証したものだけを掲載）。</p>
+</div>
+</body>
+</html>
