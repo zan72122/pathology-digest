@@ -12,34 +12,30 @@
   h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
   .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
   h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  h2.cmp { border-left-color:#6b4a2e; }
   figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
   figure img { width:100%; height:auto; display:block; border-radius:4px; }
   figcaption { font-size: 13.5px; margin-top: 8px; }
   .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
   .tag.gen { background:#2e5f6b; }
   .tag.tpl { background:#7a4a6b; }
+  .tag.cmp { background:#6b4a2e; }
   .figwrap { position:relative; }
   .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
   .legend { font-size:13.5px; margin: 6px 2px 0; }
   .legend b { color:#c0392b; }
+  .corr { background:#f7efe4; border:1px solid #e0cdaa; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:12px; }
+  .corr b { color:#6b4a2e; }
+  .corr ul { margin:6px 0 2px 18px; }
   .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
   .formula .f { font-size:17px; font-weight:700; color:#fff; }
   .formula small { color:#b9bec9; }
-  .chain { display:grid; gap:8px; }
-  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
-  .step b { color:#b03a2e; }
   .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
   .gossip b { color:#8a5a2e; }
   .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
   .strip figure { padding:6px; margin-bottom:0; }
   .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
   @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
-  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
-  .strip3 figure { padding:6px; margin-bottom:0; }
-  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
-  .strip4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
-  .strip4 figure { padding:6px; margin-bottom:0; }
-  .strip4 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
   .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
   details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
   details summary { font-weight:700; cursor:pointer; color:#34556b; }
@@ -57,7 +53,7 @@
 
 <body>
 <div class="wrap">
-  <div class="kicker">病理・最新研究ダイジェスト 第18回</div>
+  <div class="kicker">病理・最新研究ダイジェスト 第18回（改訂版）</div>
   <h1>「何がいるか分からない」まま、全部読む<br>— 髄液メタゲノムNGSが拾った13件、見逃した26件</h1>
   <p class="cite">Wilson MR, et al. <i>N Engl J Med</i> 2019;380(24):2327–2340（Clinical Metagenomic Sequencing for Diagnosis of Meningitis and Encephalitis）</p>
 
@@ -71,15 +67,6 @@
     </svg>
     <figcaption><span class="tag tpl">模式図</span>結論：髄液のDNAとRNAを仮説なしに全部読むメタゲノムNGSは、通常検査が見逃した感染症を13件拾った。だが26件は見逃した。勝ち負けではなく、得意・不得意の地図が描けたことが成果だった</figcaption>
   </figure>
-
-  <h2>火の連鎖：誰が火を付けたか</h2>
-  <div class="chain">
-    <div class="step"><b>1. 診断は「当てに行く」逐次型だった</b>　従来の感染症診断は、臨床像から鑑別を立て、病原体ごとに培養・PCR・抗原・抗体を1つずつ注文する流れ。だが髄膜脳炎では原因が分からないまま終わる例が約半数あり、希少な病原体にはそもそも検査が存在しないこともある。</div>
-    <div class="step"><b>2. 検体そのものが乏しい</b>　髄液は腰椎穿刺でしか取れず、量も限られる。「あれもこれも」と検査を足すほど検体が枯れる。1回の検査でウイルス・細菌・真菌・寄生虫まで広く探せる方法が要る理由は、ここにある。</div>
-    <div class="step"><b>3. でも証拠は症例報告止まりだった</b>　メタゲノムNGSが原因不明例を救った報告は、単一症例や小規模な後ろ向きシリーズばかり。「本当に通常検査より得るものがあるのか」は未検証のままだった。</div>
-    <div class="step"><b>4. 前向き・多施設で「並走」させた</b>　PDAID研究は8施設・1年間、登録時点で原因不明の204例に、通常検査と並行してNGSを行い、結果を電子カルテへ返して実際の治療判断に使わせた。陽性は全て別の確認検査で裏取りする設計。</div>
-    <div class="step"><b>5. 「見逃し」の理由まで分解した</b>　見逃した26件を著者らは3種類に分けた。血清学的検査でしか分からないもの、髄液以外の検体でしか分からないもの、髄液中の病原体量が少なすぎたもの——検査の限界を「どこで負けたか」まで言語化したのが、この論文の背骨。</div>
-  </div>
 
   <h2>研究の全体像（Fig.1）</h2>
   <figure>
@@ -132,35 +119,61 @@
     <div class="tourcard"><span class="tnum">6</span><b>効果（D・E）で締める</b><br>「役に立った感想」と「治療が実際に変わったか」は別々に数えられている。</div>
   </div>
 
-  <h2>解きほぐす：58感染症の重なりを要素に分ける</h2>
-  <div class="strip4">
-    <figure><img src="assets/band_e1_1.png" alt="重なりだけがピンクのベン図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-1：重なりだけがピンク。両方の検査で診断できた19件</figcaption></figure>
-    <figure><img src="assets/band_e1_2.png" alt="左の三日月だけが青いベン図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-2：左の三日月だけが青い。通常検査のみで診断できた26件＝NGSの見逃し</figcaption></figure>
-    <figure><img src="assets/band_e1_3.png" alt="右の三日月だけが緑のベン図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-3：右の三日月だけが緑。NGSのみで診断できた13件＝上乗せ分</figcaption></figure>
-    <figure><img src="assets/band_e1_4.png" alt="3色に分かれたベン図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-4：全体像。青＝通常のみ、紫＝重なり、緑＝NGSのみ</figcaption></figure>
-  </div>
-  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>左の円＝通常検査、右の円＝メタゲノムNGSとして要素抽出したもの。重ね直すと、主結果は「どちらが勝ったか」ではなく重なりの形そのものだと分かる</p>
-
   <div class="formula">
     <span class="f">58感染症 ＝ 両方 19 ＋ 通常のみ 26 ＋ NGSのみ 13</span><br>
-    <small>直接検出だけに限れば、NGSの32件は通常検査の27件を上回った。だが血清学や髄液以外の検体まで含めた通常検査の網には、NGSには原理的に届かない魚がいた。</small>
+    <small>直接検出だけに限れば、NGSの32件は通常検査の27件を上回った。だが血清学や髄液以外の検体まで含めた通常検査の網には、NGSには原理的に届かない魚がいた。この「重なり」の読み方を、次に実在する別論文の同じ形式の図で確かめる。</small>
   </div>
 
-  <h2>「もし違えば」①：診断の内訳（Fig.2A）</h2>
-  <div class="strip3">
-    <figure><img src="assets/band_c1_1.png" alt="半分ピンクの円グラフ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-1：実データ型。円の半分がピンク、半分が灰色（診断がついたのは約半数）</figcaption></figure>
-    <figure><img src="assets/band_c1_2.png" alt="全面ピンクの円グラフ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-2：もし検査が完璧なら。円全体がピンク一色になり、原因不明は消える世界</figcaption></figure>
-    <figure><img src="assets/band_c1_3.png" alt="ほぼ灰色の円グラフ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-3：もしNGSが何も足さないなら。ピンクは小さな切片だけになるはずだった</figcaption></figure>
+  <h2 class="cmp">対照①：同じ形式・同じ検査室・7年後（Benoit 2024, Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_benoit_fig3.jpg" alt="Benoit et al. 2024 Fig.3" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.3（Benoit et al.）：a＝4つの検査法（NGS・髄液直接検出・髄液以外の直接検出・血清学）の重なりを示すベン図、b＝NGSのみ／NGSが最初に診断した感染症の内訳、c＝検査法ごとの検出数、d＝各検査法の2×2表と感度</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Wilson Fig.2との対応</b>
+    <ul>
+      <li><b>形式は同じ。</b>Wilsonは58感染症を「両方19／通常のみ26／NGSのみ13」に割った。Benoitのaは、その重なりを4検査に広げてベン図にしたもの。cの積み上げ棒は「どの検査が何件拾ったか」、dの2×2表は「感度で並べるとどうなるか」を示す。読む順序はWilsonと同じでよい。</li>
+      <li><b>一致する点。</b>同じUCSFの検査室が同じ検査を7年回した4,828検体の記録。NGSのみで診断できた割合は220感染症中48件（21.8%）で、Wilsonの13件（22%）とほぼ同じ。感度もNGS 63.1%が4検査中最も高い。</li>
+      <li><b>ずれる点。</b>分母の桁が違う（204例の前向き研究→1,053例の臨床記録のある部分集団）。そして感度の物差しでは、NGSは「髄液の直接検出に限れば86%」まで上がる一方、全経路の通常検査を相手にすると63.1%まで下がる。相手の取り方で数字が動くことが、実物の2×2表で見える。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Benoit P, Brazer N, de Lorenzi-Tognon M, et al. Seven-year performance of a clinical metagenomic next-generation sequencing test for diagnosis of central nervous system infections. <i>Nat Med</i> 2024;30(12):3522–3533. DOI: 10.1038/s41591-024-03275-1（PMC11645279、CC BY 4.0）</p>
   </div>
-  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成した対照図（実データの改変ではない）。実際はC1-2でもC1-3でもなく、「半分届いて、半分届かない」C1-1だった</p>
 
-  <h2>「もし違えば」②：宿主背景（Fig.2B）</h2>
-  <div class="strip3">
-    <figure><img src="assets/band_c2_1.png" alt="右上がりの棒と増える点" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-1：実データ型。棒が右へ行くほど高くなり、暗い点（背景）も増える</figcaption></figure>
-    <figure><img src="assets/band_c2_2.png" alt="平坦な棒と均等な点" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-2：もし背景が細胞数と無関係なら。棒は平坦で、点は均等に散る</figcaption></figure>
-    <figure><img src="assets/band_c2_3.png" alt="右下がりの棒と消える点" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-3：もし逆の関係なら。棒は右へ低くなり、点は消えていく</figcaption></figure>
+  <h2 class="cmp">対照②：負けた側だけを数えた図（Benoit 2024, Fig.4）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_benoit_fig4.jpg" alt="Benoit et al. 2024 Fig.4" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.4（Benoit et al.）：NGSが陰性だったのに他の検査が陽性だった感染症の内訳。a＝髄液直接検出に負けた26件、b＝血清学に負けた43件、c＝髄液以外の検体に負けた24件</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Wilson Fig.2との対応</b>
+    <ul>
+      <li><b>形式は同じ「見逃しの分解」。</b>Wilsonは見逃し26件を文章で3分類した（血清学のみ11／髄液以外の検体7／病原体量が低い8）。Benoitはそれを「どの検査に負けたか」ごとの円グラフにし、敗因（宿主背景が高い38.5%、病原体量が低い29.2%、治療後、閾値未満で未報告）まで色分けした。</li>
+      <li><b>ずれる点＝ここでは通常検査が勝つ。</b>aで最大の相手はクリプトコックス（26件中7件）で、抗原検査がNGSを上回った。真菌全体でも、髄液直接検出の方がNGSより多く拾っている（対照①のc・d）。bの血清学に負けた43件は、Wilsonの11件が7年分ではここまで膨らむことの証拠でもある。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Benoit et al. <i>Nat Med</i> 2024;30(12):3522–3533. DOI: 10.1038/s41591-024-03275-1（PMC11645279、CC BY 4.0）</p>
   </div>
-  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>実際はC2-1。髄液細胞数が200/µLを超えるあたりから宿主背景が高い検体が増え、感度が落ちる。だから背景の高い検体の「陰性」は、そのまま信じない</p>
+
+  <h2 class="cmp">対照③：違う結論 — 一致しなかった研究（Hensley 2025, Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_hensley_fig1.jpg" alt="Hensley et al. 2025 Fig.1" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.1（Hensley et al.）：A・B＝通常検査（CMT）との一致・不一致を病態群ごとに積み上げた棒グラフ（A＝16Sシークエンス、B＝Nanoporeメタゲノム）、C・D＝追加で病原体が見つかったかを1マス1人で示すワッフル図</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Wilson Fig.2との対応と、結論の違い</b>
+    <ul>
+      <li><b>形式は同じ文法。</b>「通常検査と一致したか（重なり）」＋「シークエンスだけが追加で見つけたか（上乗せ）」を数える点はWilsonと同じ。棒の緑＝一致、黄色＝不一致。ワッフル図の紫＝追加検出あり。</li>
+      <li><b>結論は逆に近い。</b>対象は髄液ではなく気管支肺胞洗浄液（血液悪性腫瘍の肺合併症30例）。Nanoporeメタゲノムが通常検査の陽性を再現できた割合（陽性一致率）は6.7%しかなく、真菌では通常検査陽性の症例を1件も捉えられなかった（Bの真菌の棒に緑がほぼない）。著者らは「従来の報告と矛盾し、有意な一致は示されなかった」「検証済みの診断検査の水準にはまだ達していない」と結論した。追加検出は多かったが、それが感染か定着（colonization）かは決められない、という留保つきである。</li>
+      <li><b>読み方の注意。</b>検体も方法も違うので、「NGS一般が弱い」という図ではない。「条件が変われば、重なりの形はここまで崩れる」ことを示す対照として読む。Wilsonの13件の上乗せが「検査室・検体・運用が噛み合った条件での姿」だと分かる。</li>
+      <li><b>臨床効果の軸でも。</b>血漿cell-free DNAのメタゲノムNGSを5施設82件で検証したHogan et al.（<i>Clin Infect Dis</i> 2021）では、結果が治療に良い影響を与えたのは7.3%で、86.6%は影響なしと判定された。Wilson Fig.2D・Eの「62%が推論に良い影響」とは重心が逆である（こちらは図ではなく文章での引用）。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Hensley MK, Sayed K, Haidar G, et al. Rapid Metagenomic Sequencing of Bronchoalveolar Lavage Fluid for Diagnosis of Infection in Patients With Hematologic Malignancies and Pulmonary Complications. <i>CHEST Pulmonary</i> 2025;3(4):100173. DOI: 10.1016/j.chpulm.2025.100173（PMC12875665）。Hogan CA, Yang S, Garner OB, et al. <i>Clin Infect Dis</i> 2021;72(2):239–245. DOI: 10.1093/cid/ciaa035</p>
+  </div>
 
   <h2>難解な図②：「検出の次」を全部やるFig.3</h2>
   <figure>
@@ -172,12 +185,23 @@
     <figcaption><span class="tag">論文の図</span>Fig.3：追加のメタゲノムNGS解析。A＝HIV-1の薬剤耐性予測、B＝エンテロウイルスの型判定、C＝ウイルスの縦断追跡、D＝16S全長による種同定、E＝耐性遺伝子、F＝報告閾値未満の病原体リード</figcaption>
     <p class="legend"><b>1</b> 曲線の層（A・B）：緑の線＝リファレンスゲノムのどこがどれだけ読めたか（カバレッジ）、紫の線＝どれだけ一致したか（同一性）。HIV-1ではゲノム全体が組み上がり、抗ウイルス薬への耐性予測まで進めた　<b>2</b> 位置づけの層（D）：16S rRNA遺伝子の全長を組み立てて系統樹に置くと、近縁で区別が難しい <i>S. mitis</i> と <i>S. pneumoniae</i> を分けられた。「何かいる」から「正確に誰か」への一歩</p>
   </figure>
-  <div class="strip3">
-    <figure><img src="assets/band_e3_1.png" alt="緑のカバレッジ曲線だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-1：要素抽出。空白のバーの上に、緑のなだらかなカバレッジ曲線だけが残る</figcaption></figure>
-    <figure><img src="assets/band_e3_2.png" alt="紫の同一性曲線だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-2：要素抽出。プロットの上部付近を、紫の同一性曲線だけが漂う</figcaption></figure>
-    <figure><img src="assets/band_e3_3.png" alt="系統樹だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-3：要素抽出。色付きの先端を持つ系統樹だけが残る</figcaption></figure>
+
+  <h2 class="cmp">対照④：同じ2本の曲線の実物（Miller 2019, Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_miller_fig2.jpg" alt="Miller et al. 2019 Fig.2" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.2（Miller et al.）：SURPI+の表示画面（SURPIviz）。A＝結果サマリー、B＝リード数のヒートマップ、C＝カバレッジ（緑）と同一性（紫）のプロット、D＝臨床結果報告書。題材は髄膜脳炎の1例から検出されたエンテロウイルス</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Wilson Fig.3との対応</b>
+    <ul>
+      <li><b>形式は同一。</b>Wilson Fig.3の緑（カバレッジ）と紫（同一性）の2本線は、SURPI+の標準出力そのもの。Millerは同じUCSFの検査室による、この検査の検証論文で、Cがその実物である。横軸＝ウイルスゲノムの位置（この例ではエコーウイルス3型の全長7,428塩基）、左軸＝マップされたリード数、右軸＝一致率。</li>
+      <li><b>「本物がいる」形が分かる。</b>この症例ではゲノムのほぼ全域にリードが乗り（8,146リードを組み立て）、同一性の線も高く保たれる。Wilson Fig.3AのHIV耐性予測もBの型判定も、この「どこが・どれだけ・どれだけ一致して読めたか」が土台になっている。</li>
+      <li><b>ずれる点。</b>Millerの図は「検出できた1例」の画面であり、Wilson Fig.3Fのように閾値未満で報告されなかったリードはここには出てこない。線がまばらで同一性が沈む形は、量が足りない・混入を疑う形として、実物の対極にある。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Miller S, Naccache SN, Samayoa E, et al. Laboratory validation of a clinical metagenomic sequencing assay for pathogen detection in cerebrospinal fluid. <i>Genome Res</i> 2019;29(5):831–842. DOI: 10.1101/gr.238170.118（PMC6499319、CC BY-NC 4.0）</p>
   </div>
-  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>Fig.3の要素抽出。曲線は「信じられるか・何者か」、系統樹は「どこに属するか」を答える部品だと分けて読む</p>
 
   <div class="gossip"><b>「閾値」が隠した6件と、混入した3件：</b>NGSが見逃した「病原体量が低い」8件のうち、細菌・真菌の6病原体はリード自体は検出されていた。だが環境菌の混入と区別するため事前に決めた報告閾値に届かず、「陽性」として報告されなかった。逆に、報告された側にも不一致検証で偽陽性と分かった3件（pantoea、黄色ブドウ球菌、B群レンサ球菌）があり、環境や常在菌の混入が原因だった。広く読む検査は、「拾いすぎ」と「捨てすぎ」の綱引きそのものでもある。</div>
 
@@ -185,10 +209,10 @@
     <summary>誤解チェック（5件）</summary>
     <ul>
       <li><b>「検出＝診断」ではない。</b>臨床像と合わない付随的なウイルス検出が19件あった。配列が見つかることと、それが今回の病気の原因であることは別である。</li>
-      <li><b>NGSは通常検査の「上位互換」ではない。</b>血清学的検査でしか分からない感染症（West Nileウイルス等）や、脳生検など髄液以外の検体でしか分からない感染症は、髄液を読むNGSには原理的に届かない。</li>
+      <li><b>NGSは通常検査の「上位互換」ではない。</b>血清学的検査でしか分からない感染症（West Nileウイルス等）や、脳生検など髄液以外の検体でしか分からない感染症は、髄液を読むNGSには原理的に届かない。対照②のとおり、7年分のデータでも血清学に負けた43件が残る。</li>
       <li><b>「陰性」は検体の条件で割り引く。</b>宿主背景が高い（細胞数が多い）検体では感度が下がる。背景の高い陰性は「いない」ではなく「聞こえなかったかもしれない」。</li>
       <li><b>カバレッジが高い＝病原性が高い、ではない。</b>カバレッジと同一性は同定の信頼性の物差しであって、その微生物が病気を起こした証拠ではない。</li>
-      <li><b>「役に立った」と「治療が変わった」は別々に数える。</b>NGSのみ診断13件で、臨床的推論に好影響は8件、治療を実際にガイドしたのは7件。感想と行動変容はFig.2でも別パネルになっている。</li>
+      <li><b>「役に立った」と「治療が変わった」は別々に数える。</b>NGSのみ診断13件で、臨床的推論に好影響は8件、治療を実際にガイドしたのは7件。感想と行動変容はFig.2でも別パネルになっている。対照③のHoganの数字（良い影響7.3%）と並べると、この軸の振れ幅が見える。</li>
     </ul>
   </details>
 
@@ -216,6 +240,7 @@
       <li>宿主背景：髄液細胞数200/µL超で高背景の検体が増える。高背景は内部スパイク対照のリードが閾値に達しないことで定義され、感度低下と結び付く。</li>
       <li>検体のタイミング：髄液採取は入院後中央値3日。72例（35.3%）は2回目以降の腰穿（中央値8日目）の検体のみで、経験的抗菌薬投与後・凍結融解の影響を著者らが限界として明記。登録の42.6%は医師紹介で、診断困難例への偏りの可能性も明記。</li>
       <li>追加解析：HIV-1全ゲノム組立てからの薬剤耐性予測、エンテロウイルスの型判定（コクサッキーウイルスB5）、MWポリオーマウイルスの縦断追跡（3か月後の再入院時には0〜12リード）、16S全長組立てによるS. mitisの種同定、耐性遺伝子検出、閾値未満リード（M. bovis、アストロウイルスMLB2）。</li>
+      <li>対照論文の数字：Benoit 2024＝4,828検体、陽性697検体（14.4%）。臨床記録のある1,053例では220感染症のうち48件（21.8%）がNGSのみ、19件がNGSが最初。感度はNGS 63.1%、髄液直接検出45.9%、血清学28.8%、髄液以外の直接検出15.0%。Hensley 2025＝BAL 30例、通常検査の陽性率53%、Nanoporeの陽性一致率6.7%・陰性一致率87.5%、16Sの陽性一致率66.7%。Hogan 2021＝血漿cfDNA 82件、陽性率61.0%、良い影響7.3%、影響なし86.6%。</li>
     </ul>
   </details>
 
@@ -238,7 +263,7 @@
     <span>次は全く別の分野で視野を広げて</span>
   </div>
 
-  <p class="src">出典：Wilson MR, et al. N Engl J Med 2019;380:2327–2340（DOI 10.1056/NEJMoa1803396、PMC6764751の全文で数字を確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。模式図・自作SVGは教材用。難解な図の解読法についてはChatGPT（Extra High）にも意見を聞き、「何を数えたか／何と比べたか／何が変わったか」の3軸への分解、読み順、対照図と誤解チェックの構成に反映した（事実と数字は原典で検証したものだけを掲載）。</p>
+  <p class="src">出典：Wilson MR, et al. N Engl J Med 2019;380:2327–2340（DOI 10.1056/NEJMoa1803396、PMC6764751の全文で数字を確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。改訂版について：初版にあった生成模式図による図の「対照」「要素抽出」と「火の連鎖」の節は、読者の評価を受けて削除した。改訂版の図の解読は、実在する別論文の実物の図（Benoit et al. Nat Med 2024、Hensley et al. CHEST Pulmonary 2025、Miller et al. Genome Res 2019、いずれもPMC公開・ライセンス明記のもの）を、元の図と同じ形式のまま並べ、対応関係を文章で示す方法に置き換えた。工程の場面を描く生成画像（帯A・B）は、図の説明ではなく作業風景の補完として残した。事実と数字は各原典で検証したものだけを掲載している。</p>
 </div>
 </body>
 </html>
