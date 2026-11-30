@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第17回｜1回の生検は、腫瘍の「半分」しか見ていなかった — 腎癌を分けると見えた枝分かれ進化</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+  .strip3 figure { padding:6px; margin-bottom:0; }
+  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .strip4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
+  .strip4 figure { padding:6px; margin-bottom:0; }
+  .strip4 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第17回</div>
+  <h1>1回の生検は、腫瘍の「半分」しか見ていなかった<br>— 腎癌を何か所にも分けると見えた、枝分かれ進化</h1>
+  <p class="cite">Gerlinger M, et al. <i>N Engl J Med</i> 2012;366(10):883–892（Intratumor Heterogeneity and Branched Evolution Revealed by Multiregion Sequencing）</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">同じ腫瘍でも、取る場所で「見える変異」が違う</text>
+      <rect x="40" y="60" width="170" height="80" fill="#34556b"/><text x="62" y="96" font-size="13" fill="#fff">全領域に共通 40</text><text x="62" y="118" font-size="12" fill="#fff">＝幹の変異</text>
+      <rect x="230" y="60" width="170" height="80" fill="#2e86ab"/><text x="252" y="96" font-size="13" fill="#fff">一部で共有 59</text><text x="252" y="118" font-size="12" fill="#fff">＝枝の変異</text>
+      <rect x="420" y="60" width="170" height="80" fill="#c0392b"/><text x="442" y="96" font-size="13" fill="#fff">1か所だけ 29</text><text x="442" y="118" font-size="12" fill="#fff">＝葉の変異</text>
+      <text x="40" y="168" font-size="12.5">症例1の128変異の内訳。単一生検で見えるのは平均70変異＝全体の約55%だけだった</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：腎癌を場所ごとに分けてエクソームを読むと、全変異の63〜69%は「全か所には無い」変異だった。腫瘍は1本の鎖ではなく、幹から枝分かれして育っていた</figcaption>
+  </figure>
+
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>1. 「腫瘍ごとに違う」は知られていた</b>　大規模シークエンスで、患者ごとの腫瘍の違い（腫瘍間 heterogeneity）は分かってきた。だが臨床は、1回の生検がその患者の腫瘍全体を代表する前提で回っていた。</div>
+    <div class="step"><b>2. 原発 vs 転移の比較はあった</b>　原発巣と転移巣、再発巣を比べた研究は「同じ腫瘍でも場所で違う」兆しを見せていた。けれど原発巣の内部を、空間的に系統立てて次世代シークエンスで測った研究はなかった。</div>
+    <div class="step"><b>3. 検体が揃う試験があった</b>　転移性腎癌のE-PREDICT試験は、エベロリムス6週→休薬→腎摘→転移巣切除という流れで、治療前生検・腎摘標本の多領域・転移巣が同じ患者から揃う。著者らはこの設計に目を付けた。</div>
+    <div class="step"><b>4. 「見逃し」を先に潰した</b>　「場所で違う」は、単に読みが浅くて見逃しただけかもしれない。そこで2領域を超深度（中央262／255リード）で読み直し、偽陰性率が1.4%（2/141）しかないことを示してから、不均一性を主張した。泥臭いが、これが論文の背骨。</div>
+    <div class="step"><b>5. 木は直線ではなかった</b>　系統樹を組むと、一方の枝が転移へ、他方が原発の各領域へ分かれた。しかも枝は治療前から既にあった——エベロリムス治療が作った差ではなかった。</div>
+  </div>
+
+  <h2>難解な図①：1枚に4つの情報が詰まったFig.2（症例1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2_phylogeny.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+      <span class="badge" style="left:14%; top:10%;">1</span>
+      <span class="badge" style="left:52%; top:38%;">2</span>
+      <span class="badge" style="left:82%; top:55%;">3</span>
+      <span class="badge" style="left:50%; top:86%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：症例1の遺伝的腫瘍内不均一性と系統関係。A＝採取部位マップ、B＝変異の有無ヒートマップ、C＝系統樹、D＝倍数性プロファイル</figcaption>
+    <p class="legend"><b>1</b> 空間の層（A）：腎摘標本の原発9領域（R1–R9）、腎周囲脂肪の転移M1、胸壁転移の2領域M2a/M2b。「どこから取ったか」が全ての土台　<b>2</b> 分布の層（B）：非同義点変異101＋indel 32の有無を領域ごとに並べた表。灰色＝変異あり、濃青＝なし。上部の色帯が「全領域共通／一部共有／転移共有／その場所だけ」の分類　<b>3</b> 時間の層（C）：系統樹。枝の長さは非同義変異の数に比例する。幹から2つの大きな枝に分かれ、R4の中には転移系と原発系の2つのサブクローンが同居した　<b>4</b> 量の層（D）：倍数性。原発の多くは二倍体だが、R4は四倍体、胸壁転移M2bには亜四倍体の集団が2つあった</p>
+    <p class="legend">読み方のコツ：この図は「空間（A）→分布（B）→分類帯（B上部）→系統樹（C）→量（D）」の順に読む。いきなり系統樹から入ると迷子になる。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>全体を眺める</b><br>パネルが4つあることだけ確認する。細部はまだ見ない。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>地図（A）を読む</b><br>R＝原発の領域、M＝転移。「どこから取ったか」を押さえる。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>有無表（B）を読む</b><br>行＝変異、列＝領域。灰色と濃青のまだら具合を眺める。</div>
+    <div class="tourcard"><span class="tnum">4</span><b>分類帯を読む</b><br>全領域共通はどれだけの幅か。ここが「幹」の太さになる。</div>
+    <div class="tourcard"><span class="tnum">5</span><b>系統樹（C）をなぞる</b><br>幹→2大枝→細枝。枝の長さ＝変異の数。R4の二重性に注目。</div>
+    <div class="tourcard"><span class="tnum">6</span><b>量（D）で締める</b><br>点変異とは別に、ゲノムの「量」も場所で違うことを確認する。</div>
+  </div>
+
+  <h2>論文が飛ばす間：腎摘標本から系統樹まで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="摘出された腎腫瘍標本" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A1：摘出された腎臓と大きな腫瘍がトレイに載る</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="腫瘍を格子状に切り分ける" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A2：腫瘍を格子状に切り分け、場所ごとにチューブへ</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="顕微鏡で腫瘍含有率を確認" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A3：顕微鏡とモニタで組織の腫瘍含有を確認する</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="シークエンサーへ検体を投入" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A4：色分けされた多数のチューブがシークエンサーへ</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="系統樹を見ながら議論" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A5：枝分かれした系統樹の画面を見ながら議論する</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>論文が始点と終点しか見せない工程の間を埋めたもの。症例1では治療前生検2件・原発9領域・転移3領域と生殖細胞系列DNAが読まれた（中央カバレッジ74リード）</p>
+
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="生検コア1本と病理医" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B1：トレイの上の生検コアは1本だけ。全体を代表できるのか</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="腫瘍断面に採取位置の印" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B2：腫瘍の断面に採取位置を丸印で付ける手元</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="サンガー波形を比べる" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B3：2画面のサンガー波形を並べて検証する</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="間質の多い組織像" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B4：間質が大半で腫瘍の巣がまばらな組織（除外される検体の姿）</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="手術室から運ばれる標本" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B5：手術室から標本容器がカートで運ばれてくる</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>論文の外側にある現場の風景。実際、症例2の治療前コア生検は腫瘍細胞が5%未満で除外され、別の3領域も間質混入のため解析から外れた。「取れた場所」と「使えた検体」の差が、この研究の前提にある</p>
+
+  <h2>解きほぐす：系統樹を要素に分ける</h2>
+  <div class="strip4">
+    <figure><img src="assets/band_e1_1.png" alt="幹だけ強調した系統樹" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-1：幹だけが濃い（全領域共通の変異＝最初に起きた事件）</figcaption></figure>
+    <figure><img src="assets/band_e1_2.png" alt="枝だけ強調した系統樹" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-2：中間の枝だけが濃い（一部の領域で共有される変異）</figcaption></figure>
+    <figure><img src="assets/band_e1_3.png" alt="葉の先だけ強調した系統樹" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-3：末端の点だけが濃い（その場所だけの private 変異）</figcaption></figure>
+    <figure><img src="assets/band_e1_4.png" alt="分岐点から2色に分かれる図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-4：1つの分岐点から青と赤の2系統が分かれる（R4の二重サブクローンのイメージ）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>Fig.2Cの要素抽出。幹→枝→葉の順に重ね直すと、系統樹は「いつ起きた変異か」の並びとして読める</p>
+
+  <div class="formula">
+    <span class="f">128変異 ＝ 幹 40 ＋ 枝 59 ＋ 葉 29</span><br>
+    <small>全か所に有る変異（幹）は全体の約3割だけ。残り7割は、取る場所を変えると出たり消えたりする。だから単一生検の平均70変異（約55%）は、腫瘍の「半分」しか写していない。</small>
+  </div>
+
+  <h2>「もし違えば」①：変異の有無表（Fig.2B）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c1_1.png" alt="まだらなヒートマップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-1：実データ型。灰色と濃青がまだらに入り混じる</figcaption></figure>
+    <figure><img src="assets/band_c1_2.png" alt="全面灰色のヒートマップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-2：もし腫瘍が均一なら。全セルが同じ色になり、生検1回で済む世界</figcaption></figure>
+    <figure><img src="assets/band_c1_3.png" alt="階段状のパターン" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-3：もし進化が直線なら。有無が階段状に規則正しく並ぶはず（生成図では濃青側が階段状に広がる形になった）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成した対照図（実データの改変ではない）。実際はC1-2でもC1-3でもなく、まだらなC1-1だったことが出発点</p>
+
+  <h2>「もし違えば」②：系統樹（Fig.2C）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c2_1.png" alt="枝分かれする木" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-1：実データ型。太い幹から大きな枝が分かれ、細枝が広がる</figcaption></figure>
+    <figure><img src="assets/band_c2_2.png" alt="1本の直線" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-2：もし直線進化なら。分岐のない1本の線になる</figcaption></figure>
+    <figure><img src="assets/band_c2_3.png" alt="別々の2本の木" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-3：もし転移が原発と無関係なら。根から別々の2本の木になる</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>実際はC2-1。転移は「別の木」ではなく、幹を共有した一方の枝の先にあった</p>
+
+  <h2>試験と治療の時間軸（Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_timeline.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：4症例の生検と治療のタイムライン。緑＝エベロリムス投与期間、点線＝生検の時点</figcaption>
+    <p class="legend">治療前生検→6週投与→1週休薬→腎摘、という順序が「不均一性は治療前からあったか」を判定できる根拠になった。症例1では治療前サンプルの変異の大半（原発71中67、胸壁転移66中64）が治療後サンプルにも残っていた。</p>
+  </figure>
+
+  <h2>遺伝子型が表現型に届くか（Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3_genotype_phenotype.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+      <span class="badge" style="left:16%; top:20%;">1</span>
+      <span class="badge" style="left:55%; top:55%;">2</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：症例1の遺伝子型と表現型の対応。A＝リン酸化S6・4EBPの免疫染色、B＝変異型mTORを入れた細胞の免疫ブロット、C＝予後シグネチャによるクラスタリング</figcaption>
+    <p class="legend"><b>1</b> mTOR変異（L2431P）のある領域だけ、リン酸化S6とリン酸化4EBPの染色が上がった。変異の有無が、そのまま染色の有無になった　<b>2</b> 110遺伝子の予後シグネチャ（ccA＝良好／ccB＝不良）で分けると、転移巣とR4はccA寄り、他の原発領域はccB寄りに分かれた。同じ腫瘍から「予後良好」と「予後不良」の両方の答えが出る</p>
+  </figure>
+  <div class="strip3">
+    <figure><img src="assets/band_e3_1.png" alt="茶色に染まる側と染まらない側" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-1：免疫染色の抽出。左半分は茶色に強陽性、右半分は陰性（mTOR変異の有無と対応する染色差のイメージ）</figcaption></figure>
+    <figure><img src="assets/band_e3_2.png" alt="赤いブロックのヒートマップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-2：赤の濃いブロックが偏って現れる発現パターンの抽出</figcaption></figure>
+    <figure><img src="assets/band_e3_3.png" alt="青いブロックのヒートマップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-3：青の濃いブロックが別の場所に現れる発現パターンの抽出</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>Fig.3の要素抽出。不均一性はDNAの中だけの話ではなく、染色と発現シグネチャにまで届いていた</p>
+
+  <h2>もう1例で同じことが起きるか（Fig.4・症例2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4_patient2.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+      <span class="badge" style="left:18%; top:30%;">1</span>
+      <span class="badge" style="left:62%; top:50%;">2</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：症例2の変異分布ヒートマップ（A）と系統樹（B）</figcaption>
+    <p class="legend"><b>1</b> 体細胞変異は119個。全領域共通は腎摘検体で37%、肝転移まで含めると31%——症例1とほぼ同じ比率だった　<b>2</b> 系統樹は再び枝分かれ型。偶然ではなく、再現するパターンであることがここで立つ</p>
+  </figure>
+
+  <div class="gossip"><b>収斂進化という「同じ答えへの別ルート」：</b>症例1では、ヒストン修飾酵素SETD2が場所ごとに3種類の違う変異で壊れていた（転移＝ミスセンス、R4＝スプライス部位変異、他の領域＝2塩基のフレームシフト）。結果としてH3K36トリメチル染色はどの領域でも低下した。遺伝子型はバラバラでも、表現型は同じ場所に収束する——「違う変異だから別の話」とは限らない。KDM5Cでも、症例2のSETD2とPTENでも、同じ遺伝子への独立した複数の打撃が見つかっている。</div>
+
+  <details>
+    <summary>誤解チェック（5件）</summary>
+    <ul>
+      <li><b>系統樹の枝の長さは「時間」ではない。</b>枝の長さは、その区間で溜まった非同義変異の数に比例する。時計ではなく、変異の歩数である。</li>
+      <li><b>private変異＝重要でない変異、ではない。</b>1か所にしか無い変異でも、その場所の薬剤抵抗性や染色の差（mTOR変異とリン酸化S6）を決めていた。</li>
+      <li><b>「場所で違う」は読み落としではない。</b>超深度で読み直しても偽陰性率は1.4%だけで、サンガー検証でも42変異中37（88%）が同定された領域でのみ確認された。</li>
+      <li><b>転移は原発の「コピー」ではない。</b>幹の変異は共有するが、転移側には転移側の枝の変異がある。R4のように、転移系クローンが原発の中に残っている場所もあった。</li>
+      <li><b>予後シグネチャは腫瘍に1つの答えを出さない。</b>ccA（良好）とccB（不良）のシグネチャが同じ腫瘍の別領域に同居した。1領域の発現検査で予後を断定すると、取る場所で結論が反転し得る。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 症例1で、ドライバー遺伝子のうち全領域に変異があったのはどれか？</p>
+    <p>→ VHLだけ。SETD2・KDM5C・MTORはどれも領域ごとに有無や種類が違った。</p>
+    <p><b>Q2.</b> 単一生検で見える変異は、腫瘍全体の変異のおよそ何割か？</p>
+    <p>→ 約55%（平均70変異）。全領域共通の変異は約31〜34%にすぎない。</p>
+    <p><b>Q3.</b> 4腫瘍30検体で、アレル不均衡プロファイルが他の検体と同一だった検体はいくつか？</p>
+    <p>→ 4検体だけ（症例3のR1・R3・R4・R9）。26/30はそれぞれ違うプロファイルを持ち、全腫瘍・全領域で共通だった染色体異常は3pだけだった。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>対象：転移性腎細胞癌4例（E-PREDICT試験）。エベロリムス6週→1週休薬→腎摘、その後も投与継続。CTでは投与中に原発・胸壁転移とも寸法変化なし（症例1）。</li>
+      <li>症例1：淡明細胞癌、肺転移＋胸壁転移。VHLに2bp欠失。多領域エクソームの中央カバレッジ74リード。非同義点変異101＋indel 32。R6・R7は通過した変異が1個のみで除外。</li>
+      <li>検証：サンガーで42変異中37（88%）が同定領域で特異的に検証。超深度（R4中央262、R9中央255リード）で偽陰性率は2/141（1.4%）。</li>
+      <li>分類：検証不成立の5変異を除く128変異＝全領域共通40、一部共有59（原発共有31＋転移共有28）、単一領域のみ29。</li>
+      <li>単一生検：平均70変異＝全体の約55%。全領域共通は腎摘検体で34%、治療前・転移巣まで含めると31%。症例2では腎摘で37%、転移を含むと31%。総括として63〜69%の体細胞変異が全領域では検出されない。</li>
+      <li>治療の影響：治療前サンプルの変異は原発71中67、胸壁転移66中64が治療後にも存在。投与前後で非同義変異数は増えていない → 不均一性は治療前から存在。</li>
+      <li>倍数性・アレル不均衡：4腫瘍30検体中26が相違するアレル不均衡プロファイル。倍数性の不均一性は4腫瘍中2つ。全腫瘍で共通のアレル不均衡は3pのみ。症例1ではM2bに亜四倍体集団が2つ、R4は四倍体。</li>
+      <li>収斂進化：SETD2に3種類の異なる変異（転移＝ミスセンス、R4＝スプライス部位、他領域＝2bpフレームシフト）。もう一方のSETD2アレルは3p欠失で全領域共通に喪失。KDM5Cも領域ごとに異なる破壊的変異。</li>
+      <li>mTOR：L2431PはR4以外の全原発領域に存在し、その領域でリン酸化S6・4EBP染色が増加。変異型mTORをCaki1細胞に入れると血清飢餓でもリン酸化S6が持続。ただしin vitroのエベロリムス感受性は変わらなかった。</li>
+      <li>予後シグネチャ：110遺伝子（ccA/ccB）。転移巣とR4はccA寄り、他の原発領域はccB寄り。</li>
+      <li>症例2：VHLに1bp欠失。治療前コア生検は腫瘍細胞5%未満で除外。R2・R5・R8は間質混入（変異リード比が低い）で除外。中央カバレッジ61リード、体細胞変異119個。ランダムに選んだ15変異中14が検証（検証率95%）。SETD2とPTENにそれぞれ独立した2種類の変異。</li>
+      <li>症例4：SETD2フレームシフトを共有する7領域ではH3K36トリメチル染色が消失し、SETD2野生型の1領域では強く染まった。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語の翻訳（病理医の言葉で）</summary>
+    <ul>
+      <li>ubiquitous変異 ≒ 幹の変異。どのブロックを切っても出てくる、腫瘍の「生い立ち」に近い事件。</li>
+      <li>private変異 ≒ その場所だけの変異。ブロックを変えると消える。生検の採取部位依存性の正体。</li>
+      <li>収斂進化 ≒ 違う変異で同じ機能を壊しに来ること。遺伝子型は違っても、染色で見える表現型は同じになる。</li>
+      <li>多領域シークエンス ≒ 1腫瘍を「何か所の別検体」として扱い直す方法。切り分けと採取位置の記録が解析の半分を決める。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Gerlinger M, et al. N Engl J Med 2012;366:883–892（DOI 10.1056/NEJMoa1113205、PMC4878653の全文で数字を確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。模式図・自作SVGは教材用。難解な図の解読法についてはChatGPT（Extra High）にも意見を聞き、空間→分布→分類→系統樹→量の読み順、因数分解と誤解チェックの構成に反映した（事実と数字は原典で検証したものだけを掲載）。</p>
+</div>
+</body>
+</html>
