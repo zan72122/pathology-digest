@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第18回｜「何がいるか分からない」まま、全部読む — 髄液メタゲノムNGSが拾った13件、見逃した26件</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+  .strip3 figure { padding:6px; margin-bottom:0; }
+  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .strip4 { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:6px; }
+  .strip4 figure { padding:6px; margin-bottom:0; }
+  .strip4 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第18回</div>
+  <h1>「何がいるか分からない」まま、全部読む<br>— 髄液メタゲノムNGSが拾った13件、見逃した26件</h1>
+  <p class="cite">Wilson MR, et al. <i>N Engl J Med</i> 2019;380(24):2327–2340（Clinical Metagenomic Sequencing for Diagnosis of Meningitis and Encephalitis）</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">58の感染症は、3つの場所に分かれた</text>
+      <rect x="40" y="60" width="170" height="80" fill="#34556b"/><text x="62" y="96" font-size="13" fill="#fff">両方で診断 19</text><text x="62" y="118" font-size="12" fill="#fff">＝重なり</text>
+      <rect x="230" y="60" width="170" height="80" fill="#2e86ab"/><text x="252" y="96" font-size="13" fill="#fff">通常検査のみ 26</text><text x="252" y="118" font-size="12" fill="#fff">＝NGSの見逃し</text>
+      <rect x="420" y="60" width="170" height="80" fill="#c0392b"/><text x="442" y="96" font-size="13" fill="#fff">NGSのみ 13</text><text x="442" y="118" font-size="12" fill="#fff">＝上乗せ分</text>
+      <text x="40" y="168" font-size="12.5">204例の前向き研究。置き換えではなく「組み合わせ」が最も診断に届いた</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：髄液のDNAとRNAを仮説なしに全部読むメタゲノムNGSは、通常検査が見逃した感染症を13件拾った。だが26件は見逃した。勝ち負けではなく、得意・不得意の地図が描けたことが成果だった</figcaption>
+  </figure>
+
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>1. 診断は「当てに行く」逐次型だった</b>　従来の感染症診断は、臨床像から鑑別を立て、病原体ごとに培養・PCR・抗原・抗体を1つずつ注文する流れ。だが髄膜脳炎では原因が分からないまま終わる例が約半数あり、希少な病原体にはそもそも検査が存在しないこともある。</div>
+    <div class="step"><b>2. 検体そのものが乏しい</b>　髄液は腰椎穿刺でしか取れず、量も限られる。「あれもこれも」と検査を足すほど検体が枯れる。1回の検査でウイルス・細菌・真菌・寄生虫まで広く探せる方法が要る理由は、ここにある。</div>
+    <div class="step"><b>3. でも証拠は症例報告止まりだった</b>　メタゲノムNGSが原因不明例を救った報告は、単一症例や小規模な後ろ向きシリーズばかり。「本当に通常検査より得るものがあるのか」は未検証のままだった。</div>
+    <div class="step"><b>4. 前向き・多施設で「並走」させた</b>　PDAID研究は8施設・1年間、登録時点で原因不明の204例に、通常検査と並行してNGSを行い、結果を電子カルテへ返して実際の治療判断に使わせた。陽性は全て別の確認検査で裏取りする設計。</div>
+    <div class="step"><b>5. 「見逃し」の理由まで分解した</b>　見逃した26件を著者らは3種類に分けた。血清学的検査でしか分からないもの、髄液以外の検体でしか分からないもの、髄液中の病原体量が少なすぎたもの——検査の限界を「どこで負けたか」まで言語化したのが、この論文の背骨。</div>
+  </div>
+
+  <h2>研究の全体像（Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_overview.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：研究の概要。A＝患者の流れ（スクリーニング482→適格285→登録214→完了204）、B＝8つの参加施設、C＝髄液が届いてから結果がカルテに返るまでの検査プロトコル</figcaption>
+    <p class="legend">パネルCがこの研究の心臓部：核酸抽出→DNA／RNAライブラリ→シークエンス→SURPI+解析→検査室長の確認→電子カルテへ報告。抽出開始から解析完了まで平均90時間かかった。「速い検査」ではなく「広い検査」であることが、所要時間に表れている。</p>
+  </figure>
+
+  <h2>論文が飛ばす間：髄液チューブからカルテまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="髄液チューブを手に取る" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A1：臨床微生物検査室に髄液のチューブが届く</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="DNAとRNAを取り出す" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A2：ピペットで核酸を取り出す。右の円はDNA（二重らせん）とRNA（一本鎖）</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="ライブラリ調製のチューブラック" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A3：ラックに並ぶ多数の小チューブでライブラリを調製する</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="大型シークエンサー" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A4：フローセルをセットした大型シークエンサー。各ライブラリ500万〜1000万リード読まれた</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="分類結果の画面を確認する" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A5：積み上げ棒グラフと円グラフの分類結果を、白衣の検査室長が確認する（SURPI+の画面のイメージ）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>論文が始点と終点しか見せない工程の間を埋めたもの。検体は週1回バッチ処理され、DNAとRNAの両方からライブラリが作られた</p>
+
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="少量のチューブと長い依頼の列" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B1：小さいチューブ1本の横に、検査依頼の紙が長く連なる。検体量と聞きたいことの板挟み</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="長い鑑別リストを見る臨床医" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B2：空白の行が延々と続くリストの板の前で、臨床医が頭を抱える</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="バッチ待ちの検体トレイ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B3：カレンダーの格子と砂時計の横で、検体トレイが週1バッチの順番を待つ</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="無菌フードでの操作" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B4：無菌フードの中でピペットを操作する手袋の手。混入は偽陽性の入り口になる</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="チャートを囲む3人の医師" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B5：カラフルなチャートの画面を囲んで議論する3人の医師（シークエンスボードのイメージ。生成図では対面の会議として描かれた）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>論文の外側にある現場の風景。結果は週1回の「臨床微生物シークエンスボード」の電話会議で、追加解析の結果とともに臨床側へ伝えられた</p>
+
+  <h2>難解な図①：5つの小図が詰まったFig.2</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2_results.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+      <span class="badge" style="left:20%; top:10%;">1</span>
+      <span class="badge" style="left:56%; top:44%;">2</span>
+      <span class="badge" style="left:26%; top:82%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：メタゲノムNGSの結果と臨床効果。A＝診断カテゴリの内訳、B＝髄液細胞数と宿主背景の関係、C＝ボードで議論された追加解析、D＝臨床医のフィードバック、E＝臨床効果</figcaption>
+    <p class="legend"><b>1</b> 到達の層（A）：204例中103例（50.5%）に何らかの診断がついた。感染症は57例・58感染症（27.9%）、次いで自己免疫8.3%。残り約半数は最後まで原因不明のまま　<b>2</b> 条件の層（B）：内部対照のリードで測った「宿主背景」は、髄液細胞数が増えるほど高くなりやすい。細胞数が多い検体ほど、病原体の声が宿主の声に埋もれる　<b>3</b> 効果の層（D・E）：NGSだけで診断できた13件について、臨床医の62%が「推論に良い影響があった」と答え、7件では実際に治療がガイドされた</p>
+    <p class="legend">読み方のコツ：「何を数えたか（A）→何と比べたか（B・C）→何が変わったか（D・E）」の3つの問いに分解すると、この図は5枚の小さい図の寄せ集めとして読める。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>全体を眺める</b><br>パネルがA〜Eの5つあることだけ確認する。細部はまだ見ない。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>分母を押さえる（A）</b><br>204例のうち診断がついたのは半分。感染症の輪（ピンク）の大きさを見る。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>重なりを読む</b><br>58感染症＝両方19＋通常のみ26＋NGSのみ13。この3分割が論文の主結果。</div>
+    <div class="tourcard"><span class="tnum">4</span><b>条件を読む（B）</b><br>細胞数が多いほど宿主背景が上がる。「陰性でも割り引く場面」を知る。</div>
+    <div class="tourcard"><span class="tnum">5</span><b>追加解析（C）を眺める</b><br>耐性予測・型判定・種同定など、「検出の次」に行われた仕事の一覧。</div>
+    <div class="tourcard"><span class="tnum">6</span><b>効果（D・E）で締める</b><br>「役に立った感想」と「治療が実際に変わったか」は別々に数えられている。</div>
+  </div>
+
+  <h2>解きほぐす：58感染症の重なりを要素に分ける</h2>
+  <div class="strip4">
+    <figure><img src="assets/band_e1_1.png" alt="重なりだけがピンクのベン図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-1：重なりだけがピンク。両方の検査で診断できた19件</figcaption></figure>
+    <figure><img src="assets/band_e1_2.png" alt="左の三日月だけが青いベン図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-2：左の三日月だけが青い。通常検査のみで診断できた26件＝NGSの見逃し</figcaption></figure>
+    <figure><img src="assets/band_e1_3.png" alt="右の三日月だけが緑のベン図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-3：右の三日月だけが緑。NGSのみで診断できた13件＝上乗せ分</figcaption></figure>
+    <figure><img src="assets/band_e1_4.png" alt="3色に分かれたベン図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-4：全体像。青＝通常のみ、紫＝重なり、緑＝NGSのみ</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>左の円＝通常検査、右の円＝メタゲノムNGSとして要素抽出したもの。重ね直すと、主結果は「どちらが勝ったか」ではなく重なりの形そのものだと分かる</p>
+
+  <div class="formula">
+    <span class="f">58感染症 ＝ 両方 19 ＋ 通常のみ 26 ＋ NGSのみ 13</span><br>
+    <small>直接検出だけに限れば、NGSの32件は通常検査の27件を上回った。だが血清学や髄液以外の検体まで含めた通常検査の網には、NGSには原理的に届かない魚がいた。</small>
+  </div>
+
+  <h2>「もし違えば」①：診断の内訳（Fig.2A）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c1_1.png" alt="半分ピンクの円グラフ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-1：実データ型。円の半分がピンク、半分が灰色（診断がついたのは約半数）</figcaption></figure>
+    <figure><img src="assets/band_c1_2.png" alt="全面ピンクの円グラフ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-2：もし検査が完璧なら。円全体がピンク一色になり、原因不明は消える世界</figcaption></figure>
+    <figure><img src="assets/band_c1_3.png" alt="ほぼ灰色の円グラフ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-3：もしNGSが何も足さないなら。ピンクは小さな切片だけになるはずだった</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>読み方教材として生成した対照図（実データの改変ではない）。実際はC1-2でもC1-3でもなく、「半分届いて、半分届かない」C1-1だった</p>
+
+  <h2>「もし違えば」②：宿主背景（Fig.2B）</h2>
+  <div class="strip3">
+    <figure><img src="assets/band_c2_1.png" alt="右上がりの棒と増える点" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-1：実データ型。棒が右へ行くほど高くなり、暗い点（背景）も増える</figcaption></figure>
+    <figure><img src="assets/band_c2_2.png" alt="平坦な棒と均等な点" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-2：もし背景が細胞数と無関係なら。棒は平坦で、点は均等に散る</figcaption></figure>
+    <figure><img src="assets/band_c2_3.png" alt="右下がりの棒と消える点" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C2-3：もし逆の関係なら。棒は右へ低くなり、点は消えていく</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>実際はC2-1。髄液細胞数が200/µLを超えるあたりから宿主背景が高い検体が増え、感度が落ちる。だから背景の高い検体の「陰性」は、そのまま信じない</p>
+
+  <h2>難解な図②：「検出の次」を全部やるFig.3</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3_supplementary.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+      <span class="badge" style="left:18%; top:16%;">1</span>
+      <span class="badge" style="left:60%; top:52%;">2</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：追加のメタゲノムNGS解析。A＝HIV-1の薬剤耐性予測、B＝エンテロウイルスの型判定、C＝ウイルスの縦断追跡、D＝16S全長による種同定、E＝耐性遺伝子、F＝報告閾値未満の病原体リード</figcaption>
+    <p class="legend"><b>1</b> 曲線の層（A・B）：緑の線＝リファレンスゲノムのどこがどれだけ読めたか（カバレッジ）、紫の線＝どれだけ一致したか（同一性）。HIV-1ではゲノム全体が組み上がり、抗ウイルス薬への耐性予測まで進めた　<b>2</b> 位置づけの層（D）：16S rRNA遺伝子の全長を組み立てて系統樹に置くと、近縁で区別が難しい <i>S. mitis</i> と <i>S. pneumoniae</i> を分けられた。「何かいる」から「正確に誰か」への一歩</p>
+  </figure>
+  <div class="strip3">
+    <figure><img src="assets/band_e3_1.png" alt="緑のカバレッジ曲線だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-1：要素抽出。空白のバーの上に、緑のなだらかなカバレッジ曲線だけが残る</figcaption></figure>
+    <figure><img src="assets/band_e3_2.png" alt="紫の同一性曲線だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-2：要素抽出。プロットの上部付近を、紫の同一性曲線だけが漂う</figcaption></figure>
+    <figure><img src="assets/band_e3_3.png" alt="系統樹だけ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-3：要素抽出。色付きの先端を持つ系統樹だけが残る</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>Fig.3の要素抽出。曲線は「信じられるか・何者か」、系統樹は「どこに属するか」を答える部品だと分けて読む</p>
+
+  <div class="gossip"><b>「閾値」が隠した6件と、混入した3件：</b>NGSが見逃した「病原体量が低い」8件のうち、細菌・真菌の6病原体はリード自体は検出されていた。だが環境菌の混入と区別するため事前に決めた報告閾値に届かず、「陽性」として報告されなかった。逆に、報告された側にも不一致検証で偽陽性と分かった3件（pantoea、黄色ブドウ球菌、B群レンサ球菌）があり、環境や常在菌の混入が原因だった。広く読む検査は、「拾いすぎ」と「捨てすぎ」の綱引きそのものでもある。</div>
+
+  <details>
+    <summary>誤解チェック（5件）</summary>
+    <ul>
+      <li><b>「検出＝診断」ではない。</b>臨床像と合わない付随的なウイルス検出が19件あった。配列が見つかることと、それが今回の病気の原因であることは別である。</li>
+      <li><b>NGSは通常検査の「上位互換」ではない。</b>血清学的検査でしか分からない感染症（West Nileウイルス等）や、脳生検など髄液以外の検体でしか分からない感染症は、髄液を読むNGSには原理的に届かない。</li>
+      <li><b>「陰性」は検体の条件で割り引く。</b>宿主背景が高い（細胞数が多い）検体では感度が下がる。背景の高い陰性は「いない」ではなく「聞こえなかったかもしれない」。</li>
+      <li><b>カバレッジが高い＝病原性が高い、ではない。</b>カバレッジと同一性は同定の信頼性の物差しであって、その微生物が病気を起こした証拠ではない。</li>
+      <li><b>「役に立った」と「治療が変わった」は別々に数える。</b>NGSのみ診断13件で、臨床的推論に好影響は8件、治療を実際にガイドしたのは7件。感想と行動変容はFig.2でも別パネルになっている。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 204例のうち、最後まで何の診断もつかなかったのはおよそ何割か？</p>
+    <p>→ 約半分。診断がついたのは103例（50.5%）で、NGSを足しても原因不明は半分残った。</p>
+    <p><b>Q2.</b> NGSが見逃した26件のうち、最も多いカテゴリーはどれか？</p>
+    <p>→ 血清学的検査のみで診断された11件。次いで髄液以外の検体で診断された7件、病原体量が低く陰性だった8件。</p>
+    <p><b>Q3.</b> 抽出開始から解析完了までの平均所要時間は？</p>
+    <p>→ 90時間。週1バッチ処理の検査であり、「速さ」ではなく「広さ」が売りの検査だった。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>対象：8施設・1年間の前向き研究（PDAID）。スクリーニング482例→適格285→登録214→完了204。平均年齢39.6歳、男性55.9%、18歳以下46例（22.5%）。</li>
+      <li>病型：髄膜炎のみ70例（34.3%）、脳炎130例（63.7%）、脊髄炎4例（2.0%）。免疫不全83例（40.7%）。ICU入室99例（48.5%）、30日死亡23例（11.3%）、平均在院27.9日（中央値17日）。</li>
+      <li>検査法：UCSFのCLIA認証臨床微生物検査室で週1バッチ。DNA・RNA両ライブラリを各500万〜1000万リード、single-end 140bp、Illumina HiSeq rapid-runで配列決定。解析はSURPI+。陽性は全て直交する確認検査で検証。平均所要時間90時間（抽出開始→解析完了）。</li>
+      <li>診断到達：204例中103例（50.5%）に診断。感染症57例・58感染症（27.9%）、自己免疫8.3%。</li>
+      <li>58感染症の内訳：両方19（33%）、通常検査のみ26（45%）、NGSのみ13（22%）。直接検出のみの比較ではNGS 32件 vs 通常検査27件。</li>
+      <li>NGSのみ13件の例：セントルイス脳炎ウイルス、E型肝炎ウイルス、B群レンサ球菌は臨床側が候補に挙げていなかった。通常検査が陰性だったノカルジア、カンジダ・トロピカリス、クレブシエラ（旧Enterobacter）aerogenes、S. mitis、E. faecalis等も含む。13件中8件で臨床的推論に好影響、7件で治療をガイド。</li>
+      <li>見逃し26件：血清学的のみ11（West Nile 4、VZV 3、神経梅毒2を含む）、髄液以外の検体7、髄液中の病原体量が低く陰性8（結核菌、M. bovis、クリプトコックス、P. acnes、フソバクテリウム、黄色ブドウ球菌、CMV、HSV-2）。低量で見逃した細菌・真菌6病原体は全てリード自体は検出されていたが報告閾値未満。</li>
+      <li>偽陽性3件（pantoea、S. aureus、S. agalactiae）は環境・常在菌の混入。付随的ウイルス検出19件。</li>
+      <li>宿主背景：髄液細胞数200/µL超で高背景の検体が増える。高背景は内部スパイク対照のリードが閾値に達しないことで定義され、感度低下と結び付く。</li>
+      <li>検体のタイミング：髄液採取は入院後中央値3日。72例（35.3%）は2回目以降の腰穿（中央値8日目）の検体のみで、経験的抗菌薬投与後・凍結融解の影響を著者らが限界として明記。登録の42.6%は医師紹介で、診断困難例への偏りの可能性も明記。</li>
+      <li>追加解析：HIV-1全ゲノム組立てからの薬剤耐性予測、エンテロウイルスの型判定（コクサッキーウイルスB5）、MWポリオーマウイルスの縦断追跡（3か月後の再入院時には0〜12リード）、16S全長組立てによるS. mitisの種同定、耐性遺伝子検出、閾値未満リード（M. bovis、アストロウイルスMLB2）。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語の翻訳（病理医の言葉で）</summary>
+    <ul>
+      <li>メタゲノムNGS ≒ 「狙いを定めない全検体シークエンス」。形態で言えば、特殊染色を1つずつ当てるのではなく、まず無染色で全体を走査してから当たりを付ける順序に近い。</li>
+      <li>宿主背景 ≒ 切片で言えば「背景の非特異染色」。主役の信号がどれだけ埋もれているかの指標で、高い検体の陰性は割り引く。</li>
+      <li>報告閾値 ≒ 判定ライン。「リードがゼロ」と「陽性と報告できる量」は別で、その間に落ちた病原体が実際にあった。</li>
+      <li>直交する確認検査 ≒ 別原理の裏取り。形態と免疫染色で同じ結論に届くか確かめる作法と同じ。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Wilson MR, et al. N Engl J Med 2019;380:2327–2340（DOI 10.1056/NEJMoa1803396、PMC6764751の全文で数字を確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。模式図・自作SVGは教材用。難解な図の解読法についてはChatGPT（Extra High）にも意見を聞き、「何を数えたか／何と比べたか／何が変わったか」の3軸への分解、読み順、対照図と誤解チェックの構成に反映した（事実と数字は原典で検証したものだけを掲載）。</p>
+</div>
+</body>
+</html>
