@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第9回｜腫瘍の中の「リンパ節」が消えていく姿 — TLSのライフサイクル</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#8a6d1a; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #8a6d1a; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#6b5b2e; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:640px){ .row{ grid-template-columns:1fr; } }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:#efe9da; border:1px solid #d8cfb4; border-radius:999px; padding:6px 12px; font-size:13px; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  @media (max-width:640px){ .strip{ grid-template-columns:repeat(5,1fr); gap:5px; } }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  .tplgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  @media (max-width:640px){ .tplgrid{ grid-template-columns:1fr; } }
+  .tpl { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:8px; }
+  .tpl p { font-size:12.5px; text-align:center; margin-top:4px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #8a6d1a; color:#8a6d1a; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">病理・最新研究ダイジェスト 第9回</div>
+  <h1>腫瘍の中にできた「リンパ節もどき」は、<br>腫瘍が消えると形を変えて残る</h1>
+  <p class="cite">Shu DH, et al. <i>Nature Immunology</i> 2024;25:2110–2123（肝細胞癌・術前免疫療法）</p>
+
+  <!-- 結論の模式図 -->
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig7_summary.jpg" alt="成熟TLSと退縮TLSの模式図">
+      <span class="badge" style="left:44%; top:6%;">1</span>
+      <span class="badge" style="left:44%; top:56%;">2</span>
+      <span class="badge" style="left:88%; top:60%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>論文Fig.7の要約図（英語の略語は下の番号で読む）</figcaption>
+    <p class="legend"><b>1</b> 成熟TLS＝胚中心（B細胞の学校）＋T細胞ゾーンを持つ「腫瘍内のリンパ節」　<b>2</b> 退縮TLS＝腫瘍が消えた跡地で胚中心が崩れ、T細胞ゾーンだけ残る（本論文の新発見）　<b>3</b> メモリーT細胞が残る</p>
+  </figure>
+
+  <!-- 火の連鎖 -->
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>〜2019</b>　TLS（三級リンパ様構造）は慢性炎症でできる「異所のリンパ組織」として知られるだけだった</div>
+    <div class="step"><b>2020年1月15日</b>　Nature同じ号に競合3チーム（スウェーデン／MDアンダーソン／パリ）の論文が同時掲載。「B細胞とTLSが免疫療法の効き目を左右する」で一気に火が付く</div>
+    <div class="step"><b>その後</b>　Yarchoanらが肝細胞癌で初の術前免疫療法試験（NCT03299946）。切除標本で「効いた人にTLSが多い」</div>
+    <div class="step"><b>2024</b>　筆頭著者Shu（当時フェロー）が、腫瘍が消えた跡地を丹念に見て「退縮していくTLS」を発見（大学公式発表で確認）</div>
+  </div>
+
+  <!-- 証拠1: CD20像 -->
+  <h2>まず「数える」所見：TLS密度</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1a_cd20.jpg" alt="CD20染色像">
+      <span class="badge" style="left:16%; top:10%;">1</span>
+      <span class="badge" style="left:80%; top:38%;">2</span>
+      <span class="badge" style="left:26%; top:66%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1a：CD20染色（茶色＝B細胞の集まり＝TLS）</figcaption>
+    <p class="legend"><b>1</b> TLSの拡大像　<b>2</b> 赤線＝腫瘍と正常肝の境界。境界から200μm以内は「腫瘍周囲」、内側は「腫瘍内」と定義　<b>3</b> 腫瘍内のTLS（矢印）</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">TLS密度 ＝ CD20陽性の集積（直径150μm超）の数 ÷ 腫瘍面積（個/mm²）</span><br>
+    <small>この「密度」だけが効き目と結びついた。CD3・CD8・CD20等の単独染色の細胞密度は、治療群と未治療群で有意差なし。</small>
+  </div>
+
+  <div class="row">
+    <figure>
+      <img src="assets/fig1b_bar.jpg" alt="TLSの場所の割合">
+      <figcaption><span class="tag">論文の図</span>Fig.1b：治療後はTLSの72.9%が腫瘍内へ（未治療54%、P=0.0002）</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/fig1c_box.jpg" alt="奏効群ごとのTLS密度">
+      <figcaption><span class="tag">論文の図</span>Fig.1c：密度が高いのは効いた群（MPR/pCR）だけ（右端）</figcaption>
+    </figure>
+  </div>
+
+  <div class="formula">
+    <span class="f">病理学的奏効 ＝ 残存生腫瘍（RVT）の割合で判定：0–10%＝MPR／10–90%＝部分奏効／90%超＝無効</span><br>
+    <small>結果：MPR/pCR 8人（42%）／部分奏効 8人（42%）／無効 3人（16%）。治療群 n=19、未治療の対照 n=52。</small>
+  </div>
+
+  <!-- 証拠2: 生存曲線 + テンプレート -->
+  <h2>生存曲線の読み方：実データと「もし違えば」</h2>
+  <figure>
+    <img src="assets/fig1d_rfs.jpg" alt="無再発生存曲線">
+    <figcaption><span class="tag">論文の図</span>Fig.1d：無再発生存（RFS）。紫＝TLS密度の上位1/3、下段の数字＝その時点で残っている人数</figcaption>
+    <p class="legend">30か月時点で再発なし <span class="num">100%</span> 対 <span class="num">38.5%</span>（中央値：上位群は未到達 対 7.1か月、P=0.012）</p>
+  </figure>
+
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%"><line x1="25" y1="10" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/><polyline points="25,18 195,18" fill="none" stroke="#6c3483" stroke-width="3"/><polyline points="25,18 55,18 55,55 85,55 85,78 195,78" fill="none" stroke="#117a65" stroke-width="3"/></svg>
+      <p><span class="tag tpl">模式図</span>実データの形：上位群は下がらない</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%"><line x1="25" y1="10" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/><polyline points="25,18 70,40 115,62 160,84 195,95" fill="none" stroke="#6c3483" stroke-width="3"/><polyline points="25,18 75,44 120,66 165,86 195,98" fill="none" stroke="#117a65" stroke-width="3" stroke-dasharray="5 3"/></svg>
+      <p><span class="tag tpl">模式図</span>もし「関係なし」なら：2本が重なって下がる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%"><line x1="25" y1="10" x2="25" y2="105" stroke="#999"/><line x1="25" y1="105" x2="195" y2="105" stroke="#999"/><polyline points="25,18 55,18 55,50 85,50 85,80 195,80" fill="none" stroke="#117a65" stroke-width="3"/><polyline points="25,18 195,18" fill="none" stroke="#6c3483" stroke-width="3" stroke-dasharray="5 3" transform="translate(0,62)"/></svg>
+      <p><span class="tag tpl">模式図</span>もし「逆の関係」なら：密度が高い方が先に下がる</p>
+    </div>
+  </div>
+
+  <figure style="margin-top:12px;">
+    <img src="assets/fig1e_os.jpg" alt="全生存曲線">
+    <figcaption><span class="tag">論文の図</span>Fig.1e：全生存（OS）は差がつかなかった（P=0.13）＝「効かなかった結果」も論文に載っている</figcaption>
+  </figure>
+
+  <!-- 証拠3: 成熟 vs 退縮 -->
+  <h2>新発見：退縮していくTLS</h2>
+  <div class="row">
+    <figure>
+      <img src="assets/fig2a_he.jpg" alt="HE像">
+      <figcaption><span class="tag">論文の図</span>Fig.2a：上＝残存腫瘍（青矢印が成熟TLS）、下＝退縮床（赤矢印が退縮TLS）</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/fig2a_serial.jpg" alt="連続切片の二重染色">
+      <figcaption><span class="tag">論文の図</span>Fig.2a拡大：上段＝成熟型（CD21陽性の胚中心が茶色く残る）、下段＝退縮型（B細胞が輪状に散る）</figcaption>
+    </figure>
+  </div>
+  <p class="legend" style="margin-bottom:12px;">退縮型が見つかったのは19人中7人（MPR 5人＋pCR 2人）＝「腫瘍が消えた人」にだけ現れる形。</p>
+
+  <!-- 証拠4: 治療前生検 -->
+  <h2>治療前の生検では見つけにくい</h2>
+  <div class="row">
+    <figure>
+      <img src="assets/fig1f_biopsy.jpg" alt="治療前生検">
+      <figcaption><span class="tag">論文の図</span>Fig.1f：治療前生検（上からHE／CD20／CXCL13）</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/fig1h_table.jpg" alt="生検検出と奏効の関連">
+      <figcaption><span class="tag">論文の図</span>Fig.1h：HEでの検出は奏効と無関係（P=0.4667）、CD20+CXCL13の集積は関連あり（P=0.0047）</figcaption>
+      <p class="legend">HEでTLSが見つかったのは16例中2例（12.5%）だけ。CD20+CXCL13なら13例中6例（46.2%）。</p>
+    </figure>
+  </div>
+
+  <!-- 借り物の手法 -->
+  <h2>借り物の手法：イメージングマスサイトメトリー</h2>
+  <figure>
+    <img src="assets/fig2b_workflow.jpg" alt="IMCのワークフロー">
+    <figcaption><span class="tag">論文の図</span>Fig.2b：金属標識抗体38種で1枚の切片を細胞単位に分解。9人・TLS 38個（成熟20＋退縮18）を解析</figcaption>
+  </figure>
+
+  <!-- 泥臭さ -->
+  <h2>泥臭いところ</h2>
+  <div class="chips">
+    <span class="chip">治療群は n=19 と小さい</span>
+    <span class="chip">「治療前の姿」の対照は、未治療の別患者52例で代用</span>
+    <span class="chip">RNA解析は14例→品質不良2例が脱落し12例</span>
+    <span class="chip">単独染色の細胞数は全部「有意差なし」</span>
+    <span class="chip">OSは差がつかず（P=0.13）</span>
+    <span class="chip">退縮型が「切り方の偶然」でないことを連続切片でわざわざ確認</span>
+  </div>
+
+  <!-- 間のコマ（ChatGPT生成） -->
+  <h2>間のコマ</h2>
+  <div class="strip">
+    <figure><img src="assets/gap-tls-a1.jpg" alt="点滴治療と腫瘍に集まる免疫細胞" loading="lazy" decoding="async"><figcaption><b>A1</b> 点滴の免疫療法で、肝臓の腫瘍に免疫細胞が集まってくる</figcaption></figure>
+    <figure><img src="assets/gap-tls-a2.jpg" alt="手術で切除され病理室へ届く標本" loading="lazy" decoding="async"><figcaption><b>A2</b> 手術で切除され、標本は病理室へ届く</figcaption></figure>
+    <figure><img src="assets/gap-tls-a3.jpg" alt="顕微鏡でTLSを数える病理医" loading="lazy" decoding="async"><figcaption><b>A3</b> 病理医が顕微鏡でリンパ球の集まり（TLS）を数える</figcaption></figure>
+    <figure><img src="assets/gap-tls-a4.jpg" alt="中心が崩れ輪だけ残る退縮TLS" loading="lazy" decoding="async"><figcaption><b>A4</b> 腫瘍が消えた跡地：中心が崩れ、リンパ球の輪だけ残る</figcaption></figure>
+    <figure><img src="assets/gap-tls-a5.jpg" alt="元気に外来へ通う患者" loading="lazy" decoding="async"><figcaption><b>A5</b> 再発なく、元気に外来へ通う患者</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）</span>始点＝論文にある／間は論文にない／終点＝論文にある</p>
+
+  <!-- 周辺のコマ（ChatGPT生成） -->
+  <h2>周辺のコマ</h2>
+  <div class="strip">
+    <figure><img src="assets/gap-tls-b1.jpg" alt="IMC装置の内部でレーザーが切片を削る" loading="lazy" decoding="async"><figcaption><b>B1</b> IMC装置の内部：レーザーが組織切片を少しずつ削る</figcaption></figure>
+    <figure><img src="assets/gap-tls-b2.jpg" alt="冷蔵庫に並ぶ金属標識抗体のバイアル" loading="lazy" decoding="async"><figcaption><b>B2</b> 金属標識抗体のバイアルは、冷蔵庫で温度管理</figcaption></figure>
+    <figure><img src="assets/gap-tls-b3.jpg" alt="連続切片を切って並べる技師" loading="lazy" decoding="async"><figcaption><b>B3</b> 技師が連続切片を何十枚も切って並べる</figcaption></figure>
+    <figure><img src="assets/gap-tls-b4.jpg" alt="色分けされた細胞マップの解析画面" loading="lazy" decoding="async"><figcaption><b>B4</b> 解析画面：細胞1個ずつが色分けされてマップになる</figcaption></figure>
+    <figure><img src="assets/gap-tls-b5.jpg" alt="夜の研究室で疲れた研究者" loading="lazy" decoding="async"><figcaption><b>B5</b> 夜の研究室で、解析に疲れ果てた研究者</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）</span>製品・機械・方法の「周辺」＝卓越した読者が頭の中で補う画像</p>
+
+  <!-- フィードバック -->
+  <h2>この回はどうだった？</h2>
+  <div class="fb">
+    <span>実務に届いた</span><span>既に知っていた</span><span>実務と遠い</span><span>図の注釈が足りない</span><span>次は別の臓器で</span>
+  </div>
+
+  <p class="src">出典：Shu DH, et al. Nat Immunol. 2024 Nov;25(11):2110–2123. doi:10.1038/s41590-024-01992-w（PMC12042221）／火付け役：Helmink BA, et al. Nature. 2020;577:549–555、Petitprez F, et al. Nature. 2020;577:556–560、Cabrita R, et al. Nature. 2020;577:561–565（いずれも2020年1月15日公開）／試験登録 NCT03299946。模式図は原典の数字の形をなぞったもので、データそのものではない。</p>
+
+</div>
+</body>
+</html>
