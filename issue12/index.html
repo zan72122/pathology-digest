@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第12回｜抗TNFが効かない理由は、組織の"住民表"に書いてあった — 潰瘍性大腸炎の大腸を36万細胞に分解する</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#5b6e46; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #5b6e46; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#5b6e46; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.prev { background:#8a5a2e; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:#efe9da; border:1px solid #d8cfb4; border-radius:999px; padding:6px 12px; font-size:13px; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  @media (max-width:640px){ .strip{ grid-template-columns:repeat(5,1fr); gap:5px; } }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } }
+  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+  .strip3 figure { padding:6px; margin-bottom:0; }
+  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .todo { border:2px dashed #9db38a !important; background:#f6f8f1 !important; min-height:120px; display:flex; flex-direction:column; justify-content:center; }
+  .todo figcaption { text-align:center; color:#5b6e46; font-weight:700; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  .tplgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:640px){ .tplgrid{ grid-template-columns:1fr; } }
+  .tpl { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:8px; }
+  .tpl p { font-size:12.5px; text-align:center; margin-top:4px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#5b6e46; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #5b6e46; color:#5b6e46; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#5b6e46; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  details p { margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">病理・最新研究ダイジェスト 第12回</div>
+  <h1>抗TNFが効かない理由は、組織の"住民表"に書いてあった<br>— 潰瘍性大腸炎の大腸を36万細胞に分解する</h1>
+  <p class="cite">Smillie CS, Biton M, Ordovas-Montañes J, et al. <i>Cell</i> 2019;178(3):714–730.e22（大腸生検の単一細胞アトラス）</p>
+
+  <!-- 結論の模式図 -->
+  <figure>
+    <svg viewBox="0 0 640 210" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">健常な大腸粘膜</text>
+      <text x="380" y="26" font-size="14" font-weight="700">潰瘍性大腸炎（炎症部）</text>
+      <g stroke="#b98a9a" fill="#f7ecec" stroke-width="2">
+        <path d="M40 50 v90 M75 50 v90 M110 50 v90 M145 50 v90 M180 50 v90" stroke-linecap="round"/>
+        <path d="M390 50 v60 M425 50 v80 M460 50 v55 M495 50 v85 M530 50 v60 M565 50 v75" stroke-linecap="round"/>
+      </g>
+      <g>
+        <circle cx="57" cy="160" r="6" fill="#7fb069"/><circle cx="92" cy="168" r="6" fill="#4a6fa5"/><circle cx="127" cy="160" r="6" fill="#e9c46a"/><circle cx="162" cy="168" r="6" fill="#7fb069"/>
+        <circle cx="407" cy="160" r="6" fill="#7fb069"/><circle cx="442" cy="170" r="6" fill="#4a6fa5"/><circle cx="545" cy="165" r="6" fill="#e76f51"/><circle cx="580" cy="158" r="6" fill="#4a6fa5"/>
+      </g>
+      <g>
+        <polygon points="490,140 496,154 511,155 499,164 503,179 490,170 477,179 481,164 469,155 484,154" fill="#b03a2e"/>
+        <line x1="490" y1="155" x2="442" y2="166" stroke="#b03a2e" stroke-width="1.6"/>
+        <line x1="490" y1="155" x2="545" y2="161" stroke="#b03a2e" stroke-width="1.6"/>
+        <line x1="490" y1="155" x2="580" y2="154" stroke="#b03a2e" stroke-width="1.6"/>
+        <line x1="490" y1="155" x2="407" y2="156" stroke="#b03a2e" stroke-width="1.6" stroke-dasharray="4 3"/>
+      </g>
+      <text x="430" y="200" font-size="12.5" fill="#8a2a20" font-weight="700">星形＝炎症性線維芽細胞（IAF）。炎症で189倍に増え、会話の中心になる</text>
+      <text x="30" y="200" font-size="12" fill="#666">左：陰窩が整い、細胞同士の会話はまばら</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：大腸生検を36万個の細胞にバラして「住民表」を作ると、健康な粘膜にはほぼいない線維芽細胞（IAF）が炎症で爆発的に増え、抗TNFが効かない患者の組織にあらかじめ多いことが分かった</figcaption>
+  </figure>
+
+  <!-- 火の連鎖 -->
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>火種1（薬の限界）</b>　抗TNF抗体はIBD治療の革命だったが、患者の約30%は最初から効かず、多くが途中で効かなくなる（本論文が引くRutgeertsら2004）。「なぜ効かないのか」に、組織像は答えられなかった</div>
+    <div class="step"><b>火種2（遺伝子の住所不明）</b>　2015年のGWAS（Liuら）でIBDのリスク座位は151か所・候補遺伝子346個まで増えた。だが「どの遺伝子が、どの細胞で悪さをしているか」は誰にも分からなかった</div>
+    <div class="step"><b>火種3（犯人の影だけ見えた）</b>　2017年、Westらが「OSMというサイトカインが多い患者ほど抗TNFが効かない」と示す。しかしOSMを出す細胞も、受ける細胞も不明のままだった</div>
+    <div class="step"><b>借り物（方法）</b>　2017年、Haberらがマウス小腸の単一細胞アトラスをNatureに出し、「組織をバラして住民表を作る」やり方を実証。Haberは本論文の共著者でもあり、方法がそのままヒトの大腸に持ち込まれた</div>
+    <div class="step"><b>火付け役（組織づくり）</b>　2016–17年に国際プロジェクト「ヒト細胞アトラス（Human Cell Atlas）」が発足し、責任著者Regevが創設共同議長に。本研究はその旗艦として、Broad研究所のKlarman Cell Observatoryで進められた</div>
+    <div class="step"><b>2018→2019</b>　2018年10月にプレプリント（11.5万細胞の発見セットのみ）→ 検証セット25万細胞を追加して36.7万細胞にし、2019年7月Cellに掲載。その5週間後、別チーム（Mount Sinai）がクローン病版のアトラスを同じCellに出し、「細胞モジュールが抗TNF抵抗性と結びつく」という同じ結論に独立に到達した</div>
+  </div>
+
+
+  <!-- 読む順番ツアー（全体） -->
+  <p class="legend" style="margin-top:20px;"><b>この回の読み順：病理医の診断の流れで、4つの図をたどる</b></p>
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span>まず<b>Fig.1の地図（住民表）</b>で、どんな細胞がいるかの全体像をつかむ</div>
+    <div class="tourcard"><span class="tnum">2</span>次に<b>Fig.7のGWAS「容疑者リスト」</b>で、リスク遺伝子がどの細胞にいるかを当てる</div>
+    <div class="tourcard"><span class="tnum">3</span><b>Fig.5の抵抗性ドットプロット</b>で、抗TNFが効かない組織の正体を見る</div>
+    <div class="tourcard"><span class="tnum">4</span>最後に<b>Fig.6の会話ネットワーク</b>で、細胞同士の会話の組み替えを読む</div>
+  </div>
+
+  <!-- Fig.1 -->
+  <h2>道具と材料：2.4mm²の生検を、36万個の点にする</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_atlas.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+      <span class="badge" style="left:15%; top:35%;">1</span>
+      <span class="badge" style="left:71%; top:31%;">2</span>
+      <span class="badge" style="left:79%; top:59%;">3</span>
+      <span class="badge" style="left:9%; top:87%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：研究デザイン（A）、炎症署名（B）、細胞の全数調査＝t-SNE地図（C）、マーカー遺伝子ヒートマップ（D）、検体ごとの再現性（E）、上皮の分化軌道（F）、新しい細胞種のドットプロット（G,I）と組織での裏取り写真（H）</figcaption>
+    <p class="legend"><b>1</b> t-SNEの点の雲：1点＝1細胞、色＝51の小集団。まず「島」の数と色の多さを見る　<b>2</b> マーカー遺伝子ヒートマップ：行＝細胞種、列＝遺伝子。濃いマスが「その細胞の名札」　<b>3</b> 各小集団が健常（青）・非炎症（緑）・炎症（赤）のどの検体から来たか。ほぼ全集団が全状態から出ている＝作り方の再現性の証明　<b>4</b> 最後は顕微鏡で裏取り：BEST4+腸細胞とRSPO3+線維芽細胞を、組織の中で光らせて探す（smFISH＋免疫染色）</p>
+    <p class="legend">数字：18人のUC患者＋12人の健常者から <span class="num">68</span> 生検、合計 <span class="num">366,650</span> 細胞。51の小集団の内訳は上皮15・線維芽細胞8・内皮4・グリア1・骨髄系7・B細胞4・T細胞10・ILC1・NK1。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">366,650細胞 ＝ 115,517（発見セット：17人・34生検）＋ 251,133（検証セット：13人・34生検）</span><br>
+    <small>最初から36万個を測ったのではない。まず半分で「住民表」の下書きを作り、別の患者でもう一度作って、同じ51集団が出るか確かめた。1生検あたり平均 約5,400細胞。</small>
+  </div>
+
+  <!-- 読む順番ツアー -->
+  <p class="legend" style="margin-top:20px;"><b>難解な図の読み方：Fig.1は「地図→名札→由来」の順に読む</b></p>
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span>t-SNE地図（C）で<b>島の数</b>を見る（51の小集団がある、が全体像）</div>
+    <div class="tourcard"><span class="tnum">2</span>ヒートマップ（D）で<b>島の名札</b>を確認する（どの遺伝子がどの島でだけ光るか）</div>
+    <div class="tourcard"><span class="tnum">3</span>積み上げ棒（E）で<b>由来</b>を見る（島が特定の患者だけのものではないか）</div>
+  </div>
+
+  <!-- Fig.1 因数分解 -->
+  <h2>解きほぐす①：Fig.1の細胞地図は、こう組み立てられている</h2>
+  <div class="strip">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g fill="#999"><circle cx="25" cy="25" r="3"/><circle cx="45" cy="20" r="3"/><circle cx="65" cy="28" r="3"/><circle cx="85" cy="22" r="3"/><circle cx="35" cy="45" r="3"/><circle cx="58" cy="48" r="3"/><circle cx="80" cy="45" r="3"/><circle cx="28" cy="65" r="3"/><circle cx="50" cy="68" r="3"/><circle cx="75" cy="66" r="3"/><circle cx="95" cy="55" r="3"/><circle cx="95" cy="35" r="3"/></g>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階1：名前のない点の集まり（36万細胞）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g fill="#999"><circle cx="25" cy="28" r="3"/><circle cx="33" cy="22" r="3"/><circle cx="30" cy="36" r="3"/><circle cx="80" cy="30" r="3"/><circle cx="88" cy="24" r="3"/><circle cx="85" cy="38" r="3"/><circle cx="52" cy="62" r="3"/><circle cx="60" cy="56" r="3"/><circle cx="58" cy="70" r="3"/></g>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階2：発現が似た細胞を近づけると「島」ができる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g><circle cx="25" cy="28" r="3.5" fill="#e76f51"/><circle cx="33" cy="22" r="3.5" fill="#e76f51"/><circle cx="30" cy="36" r="3.5" fill="#e76f51"/><circle cx="80" cy="30" r="3.5" fill="#4a6fa5"/><circle cx="88" cy="24" r="3.5" fill="#4a6fa5"/><circle cx="85" cy="38" r="3.5" fill="#4a6fa5"/><circle cx="52" cy="62" r="3.5" fill="#7fb069"/><circle cx="60" cy="56" r="3.5" fill="#7fb069"/><circle cx="58" cy="70" r="3.5" fill="#7fb069"/></g>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階3：島ごとに色を付けると小集団の地図に</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <rect x="10" y="12" width="100" height="14" fill="#fdf6e0" stroke="#ddd"/><rect x="10" y="30" width="100" height="14" fill="#fff" stroke="#ddd"/><rect x="10" y="48" width="100" height="14" fill="#fff" stroke="#ddd"/>
+        <rect x="22" y="12" width="12" height="14" fill="#c0392b"/><rect x="58" y="30" width="12" height="14" fill="#c0392b"/><rect x="88" y="48" width="12" height="14" fill="#c0392b"/>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階4：島でだけ光る遺伝子＝名札を照合する</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g><circle cx="25" cy="24" r="3.5" fill="#e76f51"/><circle cx="33" cy="18" r="3.5" fill="#e76f51"/><circle cx="80" cy="26" r="3.5" fill="#4a6fa5"/><circle cx="88" cy="20" r="3.5" fill="#4a6fa5"/><circle cx="55" cy="30" r="3.5" fill="#7fb069"/></g>
+        <g><rect x="18" y="55" width="10" height="24" fill="#4a6fa5"/><rect x="18" y="67" width="10" height="12" fill="#b03a2e"/><rect x="48" y="55" width="10" height="24" fill="#4a6fa5"/><rect x="48" y="71" width="10" height="8" fill="#7fb069"/><rect x="48" y="63" width="10" height="8" fill="#b03a2e"/><rect x="78" y="55" width="10" height="24" fill="#4a6fa5"/><rect x="78" y="59" width="10" height="20" fill="#b03a2e"/></g>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階5：由来の積み上げ棒を添えて完成（＝Fig.1）</p>
+    </div>
+  </div>
+  <p class="stripnote">読み方のコツ：t-SNEの「島と島の距離」には厳密な意味はない。読むべきは島の数・色・そして各島の名札。</p>
+  <div class="strip" style="grid-template-columns:repeat(4,1fr);">
+    <figure><img src="assets/band_e1_1.png" alt="点の雲から抜き出した紫色の島が1つ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-1：点の雲から抜き出した島は1つだけ。島＝1つの小集団</figcaption></figure>
+    <figure><img src="assets/band_e1_2.png" alt="格子の中で1行だけ色づいている図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-2：マーカーヒートマップから抜き出した1行だけ（1つの細胞種の名札の並び）</figcaption></figure>
+    <figure><img src="assets/band_e1_3.png" alt="大きさと色の違う丸が4つ並ぶ図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-3：丸だけを並べた図。大きさ＝発現細胞の割合、色の濃さ＝発現量で、意味が違う</figcaption></figure>
+    <figure><img src="assets/band_e1_4.png" alt="暗い組織の中で1個だけ緑に光る細胞" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E1-4：暗い組織の中で細胞が1個だけ光る蛍光像（組織の中での裏取り）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <!-- もし違えば Fig.1 -->
+  <h2>「もし違えば」①：細胞地図（Fig.1）の読み方</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <g><circle cx="35" cy="30" r="4" fill="#e76f51"/><circle cx="48" cy="24" r="4" fill="#e76f51"/><circle cx="42" cy="40" r="4" fill="#e76f51"/><circle cx="90" cy="28" r="4" fill="#4a6fa5"/><circle cx="102" cy="36" r="4" fill="#4a6fa5"/><circle cx="140" cy="30" r="4" fill="#7fb069"/><circle cx="152" cy="40" r="4" fill="#7fb069"/><circle cx="60" cy="75" r="4" fill="#e9c46a"/><circle cx="72" cy="84" r="4" fill="#e9c46a"/><circle cx="115" cy="78" r="4" fill="#b03a2e"/><circle cx="127" cy="88" r="4" fill="#b03a2e"/><circle cx="165" cy="80" r="4" fill="#8e6bb5"/><circle cx="30" cy="85" r="4" fill="#5aa7a0"/></g>
+        <text x="42" y="112" font-size="10">島がたくさん・色ごとに固まる</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：51の島に分かれ、どの島も全ての検体由来の点を含む</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <g><circle cx="45" cy="40" r="7" fill="#e76f51"/><circle cx="65" cy="32" r="7" fill="#e76f51"/><circle cx="55" cy="55" r="7" fill="#e76f51"/><circle cx="120" cy="38" r="7" fill="#4a6fa5"/><circle cx="140" cy="50" r="7" fill="#4a6fa5"/><circle cx="85" cy="80" r="7" fill="#7fb069"/><circle cx="105" cy="88" r="7" fill="#7fb069"/></g>
+        <text x="38" y="112" font-size="10">島は大きく・少なく</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「細胞種は大雑把にしか分けられない」なら：島は10個ほどの大きな塊になる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <g><circle cx="35" cy="30" r="4" fill="#e76f51"/><circle cx="48" cy="24" r="4" fill="#e76f51"/><circle cx="42" cy="40" r="4" fill="#e76f51"/><circle cx="90" cy="28" r="4" fill="#e76f51"/><circle cx="102" cy="36" r="4" fill="#e76f51"/><circle cx="140" cy="30" r="4" fill="#4a6fa5"/><circle cx="152" cy="40" r="4" fill="#4a6fa5"/><circle cx="60" cy="75" r="4" fill="#4a6fa5"/><circle cx="72" cy="84" r="4" fill="#4a6fa5"/><circle cx="115" cy="78" r="4" fill="#7fb069"/><circle cx="127" cy="88" r="4" fill="#7fb069"/></g>
+        <text x="30" y="112" font-size="10">島＝患者ごとの色と一致</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「島の正体が患者差」なら：島と患者が1対1に重なり、Fig.1Eの棒は単色になるはずだった</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c1_1.png" alt="小さな色の島がたくさんある点の雲" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-1：50前後の小さな島に分かれ、島ごとに色がそろう点の雲（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c1_2.png" alt="大きな色の島が10個ほどの点の雲" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-2：10個ほどの大きな島にしか分かれない点の雲（大雑把にしか分けられなかったら）</figcaption></figure>
+    <figure><img src="assets/band_c1_3.png" alt="島の中が色とりどりに混ざる点の雲" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C1-3：島の中が色とりどりに混ざる点の雲（島と色分けが一致しない形）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>細胞地図の読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <!-- Fig.2 -->
+  <h2>住民の増減：炎症で189倍になる線維芽細胞（Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2_composition.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+      <span class="badge" style="left:46%; top:16%;">1</span>
+      <span class="badge" style="left:11%; top:50%;">2</span>
+      <span class="badge" style="left:29%; top:78%;">3</span>
+      <span class="badge" style="left:82%; top:52%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：細胞種ごとの割合の変化（A）、形質細胞の割合低下の組織での裏取り（B）、IAF増加の組織での裏取り（C）、分化の擬似時間のずれ（D）</figcaption>
+    <p class="legend"><b>1</b> Aの棒グラフ群の真ん中あたり、「Inflammatory fibroblasts」の棒だけが炎症（白）で跳ね上がる　<b>2</b> B細胞の中で形質細胞が減り、濾胞性B細胞へ寄る（写真はCD138+形質細胞の裏取り）　<b>3</b> IAFの裏取り写真：IL13RA2（赤）の細胞が、健常ではほぼ見えないのに炎症では1視野あたり約25個に　<b>4</b> 分化の時計（擬似時間）が炎症で後ろへずれる＝前駆細胞が減り、細胞の「若さ」が失われる</p>
+    <p class="legend">数字：IAFは炎症組織で <span class="num">189倍</span> に増えた（一部の患者では固有層細胞の1%超）。小腸にいるはずのM様細胞も大腸で <span class="num">17倍</span> に増えた。逆に杯細胞の前駆細胞は減った（杯細胞そのものの数は不変）。</p>
+  </figure>
+
+  <!-- Fig.5 -->
+  <h2>難解な図②：抗TNFが効かない組織の正体（Fig.5）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig5_resistance.jpg" alt="論文Fig.5" loading="lazy" decoding="async">
+      <span class="badge" style="left:9%; top:9%;">1</span>
+      <span class="badge" style="left:51%; top:37%;">2</span>
+      <span class="badge" style="left:29%; top:67%;">3</span>
+      <span class="badge" style="left:84%; top:65%;">4</span>
+      <span class="badge" style="left:11%; top:89%;">5</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.5：TNFを作る細胞の内訳（A）、TregがTNFを作る写真（B）、OSM（出す側）とOSMR（受ける側）の写真（C）、抵抗性／感受性スコアの分布（D）、抵抗性遺伝子のドットプロット（E）、バルクデータでの裏取り（F）、TNF応答とOSM応答の散布図（G）</figcaption>
+    <p class="legend"><b>1</b> TNF産生の主役交代：健常では端役だったTreg（制御性T細胞）が、炎症では全体の14%超を作る側に回る　<b>2</b> 抵抗性スコアの分布：IAF・炎症性単球・DC2の3種だけが右へ大きく張り出す　<b>3</b> ドットプロット（E）：上の矢印＝「その遺伝子が最も高いのはIAF」という印。抵抗性遺伝子上位3つ（IL13RA2・TNFRSF11B・IL11）は全部IAFの名札　<b>4</b> 別コホートのバルクデータでも、治療前からIAFが多い患者が非応答者（赤）に多い　<b>5</b> OSM応答とTNF応答がほぼ重なる（右下の散布図）＝OSMがTNFの「代役」をするので、TNFだけ止めても炎症が止まらない</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">TNFを作る割合：Tregは健常 1% → 炎症 14%超（14倍以上）</span><br>
+    <small>「TNFは悪玉の免疫細胞が出す」という単純な絵は崩れた。炎症を抑えるはずのTreg自身が、炎症組織では2番目に大きなTNF供給源になる。抵抗性スコアの材料は、抗TNF応答者60人 vs 非応答者57人のバルク発現データのメタ解析。</small>
+  </div>
+
+  <!-- Fig.5 因数分解 -->
+  <h2>解きほぐす②：Fig.5Eのドットプロットは、こう読む</h2>
+  <div class="strip" style="grid-template-columns:repeat(4,1fr);">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <circle cx="30" cy="30" r="12" fill="#bbb"/><circle cx="65" cy="30" r="7" fill="#bbb"/><circle cx="95" cy="30" r="3" fill="#bbb"/>
+        <circle cx="30" cy="62" r="5" fill="#bbb"/><circle cx="65" cy="62" r="10" fill="#bbb"/><circle cx="95" cy="62" r="2.5" fill="#bbb"/>
+        <text x="14" y="86" font-size="9">丸の大きさ＝発現細胞の割合</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階1：大きさだけ見る（割合）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <circle cx="30" cy="30" r="8" fill="#c0392b"/><circle cx="65" cy="30" r="8" fill="#e9c46a"/><circle cx="95" cy="30" r="8" fill="#dfe9f5"/>
+        <circle cx="30" cy="62" r="8" fill="#e9c46a"/><circle cx="65" cy="62" r="8" fill="#c0392b"/><circle cx="95" cy="62" r="8" fill="#dfe9f5"/>
+        <text x="18" y="86" font-size="9">色の濃さ＝発現量</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階2：色だけ見る（発現量は別の情報）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <circle cx="25" cy="22" r="10" fill="#c0392b"/><circle cx="55" cy="22" r="8" fill="#b03a2e"/><circle cx="85" cy="22" r="6" fill="#e9c46a"/>
+        <circle cx="25" cy="50" r="3" fill="#dfe9f5"/><circle cx="55" cy="50" r="3" fill="#dfe9f5"/><circle cx="85" cy="50" r="3" fill="#dfe9f5"/>
+        <circle cx="25" cy="74" r="2.5" fill="#dfe9f5"/><circle cx="55" cy="74" r="4" fill="#e9c46a"/><circle cx="85" cy="74" r="2.5" fill="#dfe9f5"/>
+        <text x="8" y="14" font-size="9">行＝細胞種　列＝遺伝子</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階3：行列に並べると、上の行に大きな濃い丸が集まる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <polygon points="25,6 31,16 19,16" fill="#c0392b"/><polygon points="55,6 61,16 49,16" fill="#c0392b"/>
+        <circle cx="25" cy="34" r="10" fill="#c0392b"/><circle cx="55" cy="34" r="8" fill="#b03a2e"/><circle cx="85" cy="34" r="6" fill="#e9c46a"/>
+        <circle cx="25" cy="62" r="3" fill="#dfe9f5"/><circle cx="55" cy="62" r="3" fill="#dfe9f5"/><circle cx="85" cy="62" r="3" fill="#dfe9f5"/>
+        <text x="6" y="86" font-size="9">矢印＝その遺伝子の最大はIAF</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階4：矢印の列を縦に読んで完成（＝Fig.5E）</p>
+    </div>
+  </div>
+  <div class="strip" style="grid-template-columns:repeat(4,1fr);">
+    <figure><img src="assets/band_e5_1.png" alt="大きな濃い丸が横一列に並ぶ帯" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-1：IAFの行だけを抜き出した図。大きな濃い丸が横一列に並ぶ</figcaption></figure>
+    <figure><img src="assets/band_e5_2.png" alt="縦の帯の中で大きな濃い丸が1つだけある図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-2：IL11の列だけを抜き出した図。大きな濃い丸は1か所（IAF）だけ、他は点</figcaption></figure>
+    <figure><img src="assets/band_e5_3.png" alt="言葉を出す細胞とアンテナで受ける細胞のペア" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-3：OSM（言葉）を出す細胞と、OSMR（アンテナ）で受ける細胞のペア</figcaption></figure>
+    <figure><img src="assets/band_e5_4.png" alt="箱ひげ図が2つ並び、右だけが高い図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E5-4：Fig.5Fから抜き出した箱ひげ図。右の箱（非応答者）だけが高い</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <!-- もし違えば Fig.5 -->
+  <h2>「もし違えば」②：抵抗性ドットプロット（Fig.5E）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <circle cx="40" cy="25" r="11" fill="#c0392b"/><circle cx="80" cy="25" r="9" fill="#b03a2e"/><circle cx="120" cy="25" r="7" fill="#e9c46a"/><circle cx="160" cy="25" r="5" fill="#e9c46a"/>
+        <circle cx="40" cy="55" r="8" fill="#c0392b"/><circle cx="80" cy="55" r="6" fill="#e9c46a"/><circle cx="120" cy="55" r="4" fill="#dfe9f5"/><circle cx="160" cy="55" r="3" fill="#dfe9f5"/>
+        <circle cx="40" cy="85" r="3" fill="#dfe9f5"/><circle cx="80" cy="85" r="3" fill="#dfe9f5"/><circle cx="120" cy="85" r="3" fill="#dfe9f5"/><circle cx="160" cy="85" r="3" fill="#dfe9f5"/>
+        <text x="30" y="112" font-size="10">上の行に大きな丸が集中</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：抵抗性遺伝子の大きな丸はIAF・炎症性単球・DC2の行に集中</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <circle cx="40" cy="25" r="3" fill="#dfe9f5"/><circle cx="80" cy="25" r="3" fill="#dfe9f5"/><circle cx="120" cy="25" r="3" fill="#dfe9f5"/><circle cx="160" cy="25" r="3" fill="#dfe9f5"/>
+        <circle cx="40" cy="55" r="3" fill="#dfe9f5"/><circle cx="80" cy="55" r="4" fill="#dfe9f5"/><circle cx="120" cy="55" r="3" fill="#dfe9f5"/><circle cx="160" cy="55" r="3" fill="#dfe9f5"/>
+        <circle cx="40" cy="85" r="11" fill="#c0392b"/><circle cx="80" cy="85" r="9" fill="#b03a2e"/><circle cx="120" cy="85" r="7" fill="#e9c46a"/><circle cx="160" cy="85" r="5" fill="#e9c46a"/>
+        <text x="30" y="112" font-size="10">大きな丸は一番下の行に</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「抵抗性は上皮の性質」なら：大きな丸は上皮の行に集まったはず</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <circle cx="40" cy="25" r="6" fill="#e9c46a"/><circle cx="80" cy="25" r="6" fill="#e9c46a"/><circle cx="120" cy="25" r="6" fill="#e9c46a"/><circle cx="160" cy="25" r="6" fill="#e9c46a"/>
+        <circle cx="40" cy="55" r="6" fill="#e9c46a"/><circle cx="80" cy="55" r="6" fill="#e9c46a"/><circle cx="120" cy="55" r="6" fill="#e9c46a"/><circle cx="160" cy="55" r="6" fill="#e9c46a"/>
+        <circle cx="40" cy="85" r="6" fill="#e9c46a"/><circle cx="80" cy="85" r="6" fill="#e9c46a"/><circle cx="120" cy="85" r="6" fill="#e9c46a"/><circle cx="160" cy="85" r="6" fill="#e9c46a"/>
+        <text x="38" y="112" font-size="10">どの行も同じ大きさ</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「抵抗性が特定の細胞に紐づかない」なら：丸は全行に均等に散る</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c5_1.png" alt="上の行に大きな濃い紫の丸が集中する格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C5-1：上の数行だけに大きな濃い丸が集中し、下は小さな点ばかり（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c5_2.png" alt="一番下の行にだけ大きな濃い丸がある格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C5-2：大きな濃い丸が一番下の行にだけ集中する格子（抵抗性が上皮の性質だったら）</figcaption></figure>
+    <figure><img src="assets/band_c5_3.png" alt="中くらいの薄い丸が均等に並ぶ格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C5-3：どの行にも中くらいの薄い丸が均等に並ぶ格子（特定の細胞に紐づかないなら）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>ドットプロットの読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <!-- Fig.6 -->
+  <h2>難解な図③：細胞同士の「会話」が組み替わる（Fig.6）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig6_network.jpg" alt="論文Fig.6" loading="lazy" decoding="async">
+      <span class="badge" style="left:13%; top:11%;">1</span>
+      <span class="badge" style="left:71%; top:11%;">2</span>
+      <span class="badge" style="left:13%; top:47%;">3</span>
+      <span class="badge" style="left:13%; top:81%;">4</span>
+      <span class="badge" style="left:71%; top:81%;">5</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.6：細胞間相互作用ネットワーク（A健常／B非炎症／C炎症）、ネットワークの中心性ランキング（D）、受容体–リガンド対の相関（E）、CD8+IL-17+T細胞の割合を説明する回路モデル（F）、モデルが実データを説明できる割合 vs シャッフル（G）</figcaption>
+    <p class="legend"><b>1</b> 健常の網：線はまばらで、細胞の「区画」が分かれて見える　<b>2</b> 炎症の網：線が密集し、区画が溶ける（脱区画化）。IAF・M様細胞・炎症性単球が真ん中に来る　<b>3</b> 中心性（線の集中度）ランキングの上位は炎症性単球・IAF・M様細胞＝病気で増えた住民が会話のハブになる　<b>4</b> 回路モデル：ある細胞の増減を、他の細胞が出す「言葉（リガンド）」の組み合わせで説明する　<b>5</b> 赤点（実データ）は黒点（シャッフルした偽データ）より一貫して上＝会話の組み替えは偶然ではない</p>
+    <p class="legend">数字：腸細胞が出すIL18の量とTregの割合の相関は ρ= <span class="num">0.68</span>。有意な相互作用は「数百」規模で見つかった。非炎症部位でも、網の組み替えはすでに始まっている（B）。</p>
+  </figure>
+
+  <!-- Fig.6 因数分解 -->
+  <h2>解きほぐす③：Fig.6のネットワーク図は、こう組み立てられている</h2>
+  <div class="strip" style="grid-template-columns:repeat(4,1fr);">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <circle cx="30" cy="30" r="9" fill="#e76f51"/><circle cx="85" cy="25" r="6" fill="#4a6fa5"/><circle cx="55" cy="60" r="7" fill="#7fb069"/><circle cx="95" cy="65" r="4" fill="#e9c46a"/>
+        <text x="14" y="86" font-size="9">点＝細胞種、大きさ＝割合</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階1：点だけ置く</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <line x1="30" y1="30" x2="85" y2="25" stroke="#bbb" stroke-width="1.5"/><line x1="30" y1="30" x2="55" y2="60" stroke="#bbb" stroke-width="1.5"/><line x1="55" y1="60" x2="95" y2="65" stroke="#bbb" stroke-width="1.5"/>
+        <circle cx="30" cy="30" r="9" fill="#e76f51"/><circle cx="85" cy="25" r="6" fill="#4a6fa5"/><circle cx="55" cy="60" r="7" fill="#7fb069"/><circle cx="95" cy="65" r="4" fill="#e9c46a"/>
+        <text x="6" y="86" font-size="9">受容体とリガンドがそろう相手と結ぶ</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階2：話せる相手同士を線で結ぶ</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <line x1="30" y1="30" x2="85" y2="25" stroke="#555" stroke-width="3"/><line x1="30" y1="30" x2="55" y2="60" stroke="#bbb" stroke-width="1.5"/><line x1="55" y1="60" x2="95" y2="65" stroke="#555" stroke-width="3"/><line x1="30" y1="30" x2="95" y2="65" stroke="#555" stroke-width="2"/>
+        <circle cx="30" cy="30" r="9" fill="#e76f51"/><circle cx="85" cy="25" r="6" fill="#4a6fa5"/><circle cx="55" cy="60" r="7" fill="#7fb069"/><circle cx="95" cy="65" r="4" fill="#e9c46a"/>
+        <text x="10" y="86" font-size="9">病気で変わった会話は濃い線</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階3：変化した線を濃くする</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <line x1="30" y1="30" x2="85" y2="25" stroke="#555" stroke-width="3"/><line x1="30" y1="30" x2="55" y2="60" stroke="#555" stroke-width="2.5"/><line x1="55" y1="60" x2="95" y2="65" stroke="#555" stroke-width="3"/><line x1="30" y1="30" x2="95" y2="65" stroke="#555" stroke-width="2"/><line x1="85" y1="25" x2="55" y2="60" stroke="#bbb" stroke-width="1.5"/>
+        <circle cx="30" cy="30" r="11" fill="#b03a2e" stroke="#f2e9c9" stroke-width="3"/><circle cx="85" cy="25" r="6" fill="#4a6fa5"/><circle cx="55" cy="60" r="7" fill="#7fb069"/><circle cx="95" cy="65" r="4" fill="#e9c46a"/>
+        <text x="8" y="86" font-size="9">線が集まる点＝ハブに印</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階4：ハブを際立たせて完成（＝Fig.6）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_e6_1.png" alt="赤い中心の点から線が放射状に出る図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E6-1：IAFの点と、そこから出る線だけを抜き出した図（周りは灰色）</figcaption></figure>
+    <figure><img src="assets/band_e6_2.png" alt="横棒グラフで上の3本だけが長く青い図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E6-2：中心性バーの上位3本だけを抜き出した図（炎症性単球・IAF・M様細胞）</figcaption></figure>
+    <figure><img src="assets/band_e6_3.png" alt="中心の赤い点に矢印が四方から集まる図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E6-3：回路図の中心の点だけを抜き出した図。矢印が四方から集まる先（CD8+IL-17+T細胞）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <!-- もし違えば Fig.6 -->
+  <h2>「もし違えば」③：相互作用ネットワーク（Fig.6）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <line x1="35" y1="35" x2="70" y2="30" stroke="#bbb" stroke-width="1.5"/><line x1="35" y1="35" x2="50" y2="70" stroke="#bbb" stroke-width="1.5"/>
+        <circle cx="35" cy="35" r="7" fill="#e76f51"/><circle cx="70" cy="30" r="6" fill="#4a6fa5"/><circle cx="50" cy="70" r="6" fill="#7fb069"/>
+        <line x1="130" y1="55" x2="160" y2="30" stroke="#555" stroke-width="2.5"/><line x1="130" y1="55" x2="165" y2="75" stroke="#555" stroke-width="2.5"/><line x1="130" y1="55" x2="110" y2="80" stroke="#555" stroke-width="2"/><line x1="130" y1="55" x2="105" y2="28" stroke="#555" stroke-width="2"/><line x1="160" y1="30" x2="165" y2="75" stroke="#bbb" stroke-width="1.5"/>
+        <circle cx="130" cy="55" r="10" fill="#b03a2e"/><circle cx="160" cy="30" r="6" fill="#4a6fa5"/><circle cx="165" cy="75" r="6" fill="#7fb069"/><circle cx="110" cy="80" r="5" fill="#e9c46a"/><circle cx="105" cy="28" r="5" fill="#e76f51"/>
+        <text x="18" y="112" font-size="10">左＝健常（まばら）　右＝炎症（密＋ハブ）</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：炎症で線が増え、病気の住民が中心に来る</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <line x1="35" y1="35" x2="70" y2="30" stroke="#bbb" stroke-width="1.5"/><line x1="35" y1="35" x2="50" y2="70" stroke="#bbb" stroke-width="1.5"/>
+        <circle cx="35" cy="35" r="7" fill="#e76f51"/><circle cx="70" cy="30" r="6" fill="#4a6fa5"/><circle cx="50" cy="70" r="6" fill="#7fb069"/>
+        <line x1="130" y1="35" x2="165" y2="30" stroke="#bbb" stroke-width="1.5"/><line x1="130" y1="35" x2="145" y2="70" stroke="#bbb" stroke-width="1.5"/>
+        <circle cx="130" cy="35" r="7" fill="#e76f51"/><circle cx="165" cy="30" r="6" fill="#4a6fa5"/><circle cx="145" cy="70" r="6" fill="#7fb069"/>
+        <text x="22" y="112" font-size="10">左右とも、まばらなまま</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「炎症でも区画が保たれる」なら：網は健常と変わらないはず</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <g stroke="#888" stroke-width="1"><line x1="45" y1="30" x2="95" y2="25"/><line x1="45" y1="30" x2="150" y2="30"/><line x1="45" y1="30" x2="60" y2="70"/><line x1="45" y1="30" x2="110" y2="75"/><line x1="45" y1="30" x2="160" y2="70"/><line x1="95" y1="25" x2="150" y2="30"/><line x1="95" y1="25" x2="60" y2="70"/><line x1="95" y1="25" x2="110" y2="75"/><line x1="95" y1="25" x2="160" y2="70"/><line x1="150" y1="30" x2="60" y2="70"/><line x1="150" y1="30" x2="110" y2="75"/><line x1="150" y1="30" x2="160" y2="70"/><line x1="60" y1="70" x2="110" y2="75"/><line x1="60" y1="70" x2="160" y2="70"/><line x1="110" y1="75" x2="160" y2="70"/></g>
+        <circle cx="45" cy="30" r="6" fill="#e76f51"/><circle cx="95" cy="25" r="6" fill="#4a6fa5"/><circle cx="150" cy="30" r="6" fill="#7fb069"/><circle cx="60" cy="70" r="6" fill="#e9c46a"/><circle cx="110" cy="75" r="6" fill="#b03a2e"/><circle cx="160" cy="70" r="6" fill="#8e6bb5"/>
+        <text x="30" y="112" font-size="10">全員が全員とつながる</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「誰もが誰とも話す」なら：網は真っ黒になり、中心も区画も消える（＝何も言っていないのと同じ）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c6_1.png" alt="左はまばらな小グループ、右は中心に大きな点のある密な網" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C6-1：左は線がまばらでグループが分かれ、右は線が密集して中心に大きな点がある網（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c6_2.png" alt="まばらな小グループだけの網" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C6-2：全体に線がまばらで、グループが分かれたままの網（炎症でも区画が保たれるなら）</figcaption></figure>
+    <figure><img src="assets/band_c6_3.png" alt="全部の点が全部とつながる黒い網" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C6-3：全部の点が全部の点とつながる、真っ黒に近い網（誰もが誰とも話すなら）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>ネットワーク図の読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <!-- Fig.7 -->
+  <h2>難解な図④：GWASの「犯人当て」を細胞で解く（Fig.7）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig7_gwas.jpg" alt="論文Fig.7" loading="lazy" decoding="async">
+      <span class="badge" style="left:29%; top:19%;">1</span>
+      <span class="badge" style="left:81%; top:13%;">2</span>
+      <span class="badge" style="left:21%; top:51%;">3</span>
+      <span class="badge" style="left:79%; top:51%;">4</span>
+      <span class="badge" style="left:44%; top:84%;">5</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.7：リスク遺伝子×細胞種のヒートマップ（A）、健常 vs 炎症での発現（B）、共発現メタモジュールによるリスク遺伝子の捕捉曲線（C）、犯人当ての精度比較（D）、染色体ごとの指名結果（E）</figcaption>
+    <p class="legend"><b>1</b> ヒートマップ：濃いマスは特定の細胞行に偏る。中でもM様細胞の行はリスク遺伝子だらけ　<b>2</b> 散布図で右上に外れるのがM様細胞＝炎症でリスク遺伝子を一番強く出す細胞　<b>3</b> 捕捉曲線：たった10個の「共発現モジュール」で、確からしいリスク遺伝子の50%超を覆える　<b>4</b> 犯人当ての精度：当てずっぽう33% → 発現量で選ぶ55% → 共発現モジュールで選ぶ63%　<b>5</b> 染色体マップ：各座位に「本命はこの遺伝子」という旗を立てた最終結果（53個の新しい候補を指名）</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">151座位 → 候補346遺伝子 → 手がかりのある57遺伝子 → モジュールで犯人当て 63%</span><br>
+    <small>GWASは「住所（座位）」までしか教えてくれない。同じ住所に遺伝子が何個も住んでいる所で、どれが犯人か。細胞ごとの発現と「一緒に動く遺伝子の束（モジュール）」を使うと、当てずっぽうの約2倍当たるようになった。ただしクローン病だけの座位では当たらず、外した遺伝子（RNF186）も著者らが正直に挙げている。</small>
+  </div>
+
+  <!-- Fig.7 因数分解 -->
+  <h2>解きほぐす④：Fig.7Aのヒートマップは、こう組み立てられている</h2>
+  <div class="strip" style="grid-template-columns:repeat(4,1fr);">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g fill="#999"><rect x="15" y="12" width="90" height="8"/><rect x="15" y="26" width="90" height="8" opacity=".7"/><rect x="15" y="40" width="90" height="8" opacity=".85"/><rect x="15" y="54" width="90" height="8" opacity=".6"/></g>
+        <text x="10" y="80" font-size="9">候補遺伝子346個の名前の山</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階1：遺伝子リストから始まる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g><rect x="15" y="12" width="90" height="8" fill="#e9c46a"/><rect x="15" y="26" width="90" height="8" fill="#eee"/><rect x="15" y="40" width="90" height="8" fill="#e9c46a"/><rect x="15" y="54" width="90" height="8" fill="#eee"/></g>
+        <text x="8" y="80" font-size="9">変異が遺伝子内にある等→57個</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階2：手がかりのある57個に絞る</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g><rect x="12" y="10" width="16" height="12" fill="#dfe9f5"/><rect x="32" y="10" width="16" height="12" fill="#dfe9f5"/><rect x="52" y="10" width="16" height="12" fill="#e9c46a"/><rect x="72" y="10" width="16" height="12" fill="#dfe9f5"/>
+        <rect x="12" y="26" width="16" height="12" fill="#dfe9f5"/><rect x="32" y="26" width="16" height="12" fill="#c0392b"/><rect x="52" y="26" width="16" height="12" fill="#dfe9f5"/><rect x="72" y="26" width="16" height="12" fill="#dfe9f5"/>
+        <rect x="12" y="42" width="16" height="12" fill="#e9c46a"/><rect x="32" y="42" width="16" height="12" fill="#dfe9f5"/><rect x="52" y="42" width="16" height="12" fill="#dfe9f5"/><rect x="72" y="42" width="16" height="12" fill="#c0392b"/></g>
+        <text x="8" y="72" font-size="9">57遺伝子×51細胞種の平均発現</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階3：細胞ごとの平均を格子に並べる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g><rect x="12" y="10" width="16" height="12" fill="#dfe9f5"/><rect x="32" y="10" width="16" height="12" fill="#dfe9f5"/><rect x="52" y="10" width="16" height="12" fill="#e9c46a"/><rect x="72" y="10" width="16" height="12" fill="#dfe9f5"/>
+        <rect x="12" y="26" width="16" height="16" fill="#8a1f1f"/><rect x="32" y="26" width="16" height="16" fill="#c0392b"/><rect x="52" y="26" width="16" height="16" fill="#b03a2e"/><rect x="72" y="26" width="16" height="16" fill="#e76f51"/>
+        <rect x="12" y="46" width="16" height="12" fill="#e9c46a"/><rect x="32" y="46" width="16" height="12" fill="#dfe9f5"/><rect x="52" y="46" width="16" height="12" fill="#dfe9f5"/><rect x="72" y="46" width="16" height="12" fill="#c0392b"/></g>
+        <text x="4" y="72" font-size="9">濃い行＝M様細胞。偏りが結論</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階4：濃さ（Zスコア）に変えて完成（＝Fig.7A）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_e7_1.png" alt="赤いマスが横一列に並ぶ帯" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E7-1：M様細胞の行だけを抜き出した図。濃い赤のマスが並ぶ1行</figcaption></figure>
+    <figure><img src="assets/band_e7_2.png" alt="色のついた球が4つ、糸で結ばれて束になっている図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E7-2：共発現モジュールの遺伝子の束だけを抜き出した図（いつも一緒に動く遺伝子同士が結ばれている）</figcaption></figure>
+    <figure><img src="assets/band_e7_3.png" alt="縞模様の染色体が1本、小さな旗が立っている図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E7-3：染色体マップから1本だけを抜き出した図。指名された遺伝子の位置に旗</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成したもの</p>
+
+  <!-- もし違えば Fig.7 -->
+  <h2>「もし違えば」④：リスク遺伝子ヒートマップ（Fig.7A）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <g><rect x="20" y="12" width="22" height="14" fill="#dfe9f5"/><rect x="46" y="12" width="22" height="14" fill="#dfe9f5"/><rect x="72" y="12" width="22" height="14" fill="#e9c46a"/><rect x="98" y="12" width="22" height="14" fill="#dfe9f5"/><rect x="124" y="12" width="22" height="14" fill="#dfe9f5"/>
+        <rect x="20" y="30" width="22" height="14" fill="#8a1f1f"/><rect x="46" y="30" width="22" height="14" fill="#c0392b"/><rect x="72" y="30" width="22" height="14" fill="#b03a2e"/><rect x="98" y="30" width="22" height="14" fill="#e76f51"/><rect x="124" y="30" width="22" height="14" fill="#c0392b"/>
+        <rect x="20" y="48" width="22" height="14" fill="#dfe9f5"/><rect x="46" y="48" width="22" height="14" fill="#e9c46a"/><rect x="72" y="48" width="22" height="14" fill="#dfe9f5"/><rect x="98" y="48" width="22" height="14" fill="#dfe9f5"/><rect x="124" y="48" width="22" height="14" fill="#e9c46a"/>
+        <rect x="20" y="66" width="22" height="14" fill="#dfe9f5"/><rect x="46" y="66" width="22" height="14" fill="#dfe9f5"/><rect x="72" y="66" width="22" height="14" fill="#dfe9f5"/><rect x="98" y="66" width="22" height="14" fill="#c0392b"/><rect x="124" y="66" width="22" height="14" fill="#dfe9f5"/></g>
+        <text x="28" y="104" font-size="10">濃いマスが特定の行に偏る</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：リスク遺伝子は「どの細胞でも」ではなく、特定の細胞でこそ働く</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <g fill="#eef2f7"><rect x="20" y="12" width="22" height="14"/><rect x="46" y="12" width="22" height="14"/><rect x="72" y="12" width="22" height="14"/><rect x="98" y="12" width="22" height="14"/><rect x="124" y="12" width="22" height="14"/><rect x="20" y="30" width="22" height="14"/><rect x="46" y="30" width="22" height="14"/><rect x="72" y="30" width="22" height="14"/><rect x="98" y="30" width="22" height="14"/><rect x="124" y="30" width="22" height="14"/><rect x="20" y="48" width="22" height="14"/><rect x="46" y="48" width="22" height="14"/><rect x="72" y="48" width="22" height="14"/><rect x="98" y="48" width="22" height="14"/><rect x="124" y="48" width="22" height="14"/><rect x="20" y="66" width="22" height="14"/><rect x="46" y="66" width="22" height="14"/><rect x="72" y="66" width="22" height="14"/><rect x="98" y="66" width="22" height="14"/><rect x="124" y="66" width="22" height="14"/></g>
+        <text x="30" y="104" font-size="10">全面が同じ薄さ</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「リスク遺伝子は全細胞で均等に働く」なら：格子は全面同じ薄さになる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <g><rect x="20" y="12" width="22" height="14" fill="#dfe9f5"/><rect x="46" y="12" width="22" height="14" fill="#c0392b"/><rect x="72" y="12" width="22" height="14" fill="#dfe9f5"/><rect x="98" y="12" width="22" height="14" fill="#dfe9f5"/><rect x="124" y="12" width="22" height="14" fill="#e9c46a"/>
+        <rect x="20" y="30" width="22" height="14" fill="#e9c46a"/><rect x="46" y="30" width="22" height="14" fill="#dfe9f5"/><rect x="72" y="30" width="22" height="14" fill="#dfe9f5"/><rect x="98" y="30" width="22" height="14" fill="#c0392b"/><rect x="124" y="30" width="22" height="14" fill="#dfe9f5"/>
+        <rect x="20" y="48" width="22" height="14" fill="#dfe9f5"/><rect x="46" y="48" width="22" height="14" fill="#dfe9f5"/><rect x="72" y="48" width="22" height="14" fill="#c0392b"/><rect x="98" y="48" width="22" height="14" fill="#dfe9f5"/><rect x="124" y="48" width="22" height="14" fill="#dfe9f5"/>
+        <rect x="20" y="66" width="22" height="14" fill="#c0392b"/><rect x="46" y="66" width="22" height="14" fill="#dfe9f5"/><rect x="72" y="66" width="22" height="14" fill="#e9c46a"/><rect x="98" y="66" width="22" height="14" fill="#dfe9f5"/><rect x="124" y="66" width="22" height="14" fill="#dfe9f5"/></g>
+        <text x="30" y="104" font-size="10">濃いマスがバラバラに散る</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「細胞特異性がない」なら：濃いマスは行の偏りなく散らばる</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c7_1.png" alt="数行にだけ濃い赤のマスが集まる格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C7-1：特定の数行にだけ濃い赤のマスが集まる格子（実データの形）</figcaption></figure>
+    <figure><img src="assets/band_c7_2.png" alt="全体が均一に薄いピンクの格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C7-2：格子全体が均一に薄い色で、濃いマスがどこにもない（リスク遺伝子が全細胞で均等なら）</figcaption></figure>
+    <figure><img src="assets/band_c7_3.png" alt="濃い赤のマスがランダムに散る格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>C7-3：濃いマスがランダムに散り、行ごとの偏りがない格子（細胞特異性がないなら）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>ヒートマップの読み方教材として生成したもの（実データの改変ではない）</p>
+
+  <!-- 誤解チェックとクイズ -->
+  <h2>読み方の落とし穴とクイズ</h2>
+  <details>
+    <summary>よくある誤解チェック（タップで開く）</summary>
+    <ul>
+      <li>t-SNE地図の<b>島同士の距離 ≠ 近縁さ</b>で、<b>組織の中での位置</b>でもない。この描き方では、島の中のまとまりには意味があるが、島と島の遠近は厳密ではない</li>
+      <li>ヒートマップの<b>色の濃さ ≠ 細胞の数</b>。濃さは発現量。行が濃く見えても、その細胞が増えたとは限らない</li>
+      <li><b>「51の小集団」≠ 本当の細胞種の数</b>。その数は解析者が点の雲をどう切り分けたかで決まる単位で、切り分け方しだいで増えも減りもする</li>
+      <li>GWASの<b>ヒット ≠ 犯人の遺伝子</b>。座位は「住所」までで、同じ住所に住む遺伝子のどれが原因かは別問題（Fig.7の犯人当て）</li>
+      <li>ドットプロットの<b>丸が大きい ≠ 重要な遺伝子</b>。大きさは「発現している細胞の割合」で、重要さの順位ではない</li>
+      <li>ドットプロットの<b>丸の大きさ ≠ 発現量</b>。大きさは「発現している細胞の割合」、色の濃さが「発現量」。2つは別の情報</li>
+      <li>「内視鏡で正常に見える部位は正常」ではない。非炎症部位の発現の変化は炎症部位とほぼ同じ向き（相関ρ=0.71）で、病気の署名は見た目より先に（あるいは後まで）粘膜に残る</li>
+      <li>抗TNF抵抗性 ≠「その患者にはTNFが関係ない」。OSMがTNFとほぼ同じ下流を動かす（代役）ので、TNFを止めてもIAF経由で炎症が続く、というのがこの論文の説明</li>
+      <li>「51種類＝大腸の全細胞種」ではない。好中球・粘膜下の腸管神経・形質細胞様樹状細胞は、この回収方法では取れずに欠けている（著者らが明記）</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>単一細胞の言葉を、病理の言葉に置き換える（タップで開く）</summary>
+    <ul>
+      <li><b>マーカー遺伝子</b> ＝ 免疫染色のマーカー。その細胞種だけが持つ「目印」</li>
+      <li><b>発現量</b> ≈ 染色の濃さ。その遺伝子がどれだけ強く働いているか</li>
+      <li><b>リガンド</b> ＝ メッセージ（出す側の言葉）／ <b>レセプター</b> ＝ アンテナ（受ける側の耳）</li>
+      <li><b>クラスター（小集団）</b> ＝ 地図の「島」。発現が似た細胞の集まり</li>
+      <li><b>t-SNE</b> ＝ 似た者同士を近くに置いて、点の雲を地図にする計算</li>
+    </ul>
+  </details>
+  <details>
+    <summary>クイズ1：炎症で189倍に増えた細胞は、健康な粘膜では何をしている細胞だった？</summary>
+    <p>IAF（炎症性線維芽細胞）。健康な粘膜にはほぼ姿を見せず、炎症で現れる「状態」に近い集団。線維芽細胞の一種で、IL11・IL24・IL13RA2を強く出し、がん関連線維芽細胞（CAF）の名札（FAPなど）も持つ。</p>
+  </details>
+  <details>
+    <summary>クイズ2：抗TNF抵抗性スコアの材料になったのは、どんなデータ？</summary>
+    <p>過去のバルク（組織ごとの一括）発現データのメタ解析：抗TNF<b>応答者60人 vs 非応答者57人</b>。そこから作った「抵抗性の署名」を51の細胞種に当てはめると、IAF・炎症性単球・DC2にだけ強く当たった。逆向きの検証（IAFの署名を別コホートの治療前バルクに当てる）でも、非応答者でIAFが多かった。</p>
+  </details>
+  <details>
+    <summary>クイズ3：GWASの「犯人当て」で一番当たった方法と、その精度は？</summary>
+    <p>「一緒に動く遺伝子の束（共発現モジュール）の中で一番大きい束に属する遺伝子を選ぶ」方法で <b>63%</b>。当てずっぽうは33%、発現量が最大の遺伝子を選ぶ方法は55%だった。ただしクローン病だけの座位では、どの方法も当てずっぽうを超えなかった。</p>
+  </details>
+
+  <details>
+    <summary>クイズ4：ドットプロットで「大きくて薄い」丸は、何を意味する？</summary>
+    <p>「多くの細胞が、少しずつ発現している」。丸の大きさ＝発現している細胞の割合は高いのに、色の薄さ＝1細胞あたりの発現量は低い、という組み合わせ。大きさと色は別の情報なので、2つを分けて読む。</p>
+  </details>
+
+  <!-- 数字の倉庫 -->
+  <details>
+    <summary>数字の倉庫（タップで開く）</summary>
+    <ul>
+      <li>検体：UC患者18人＋健常者12人、68生検（1生検 約2.4mm²）。患者の年齢は20–77歳。15人は非炎症部と炎症部を対で採取、3人は同部位を2か所ずつ採取して個人内のばらつきを測った</li>
+      <li>51小集団の内訳：上皮15、線維芽細胞8、内皮4、グリア1、骨髄系7、B細胞4、T細胞10、ILC1、NK1。欠けている細胞：好中球、粘膜下腸管神経、形質細胞様樹状細胞</li>
+      <li>BEST4+腸細胞：pHセンサー（OTOP2/3）や重炭酸の遺伝子を持ち、クローン病患者の回腸上皮では約1%を占めた</li>
+      <li>非炎症 vs 炎症の発現変化の一致：96,445個の「遺伝子×細胞種」係数で Spearman ρ=0.71（p&lt;10⁻¹⁶）</li>
+      <li>IAFと大腸がん：IAFマーカーの発現はTCGAの大腸がん414検体のバルク発現と相関（ρ=0.67、対照0.33、p&lt;10⁻¹⁰）＝IAFは腫瘍の中でも増えているらしい</li>
+      <li>CD8+IL-17+T細胞：炎症で最も強くIL17Aを上げた集団。その66%はCD4も共発現する（従来ほぼ未記載の集団）</li>
+      <li>相互作用の検証例：腸細胞のIL22受容体とT細胞のIL22の相関 ρ=0.55。ヒト大腸スフェロイドにIL-22をかけると腸細胞プログラムが誘導された（p&lt;10⁻¹⁰）</li>
+      <li>代謝の組み替え：腸細胞は酸化的リン酸化から解糖系へ移動、キヌレニン経路が誘導（239のKEGG経路を走査）。酪酸・プロピオン酸の代謝は低下</li>
+      <li>GWAS：151座位・候補346遺伝子・手がかりのある57遺伝子。うち29遺伝子が特定の系統に濃縮、36遺伝子が病気で発現変化。10個のメタモジュールで57遺伝子の50%超をカバー。新規候補53遺伝子を指名（RORC、ITGAV、SMURF1など）。外した例：RNF186</li>
+      <li>抗TNF抵抗性の裏取りコホート：バルクデータ 応答者20人 vs 非応答者27人（Arijsら2009）で、治療前からIAFが多い患者が非応答者に偏った</li>
+    </ul>
+  </details>
+
+  <!-- 泥臭さ -->
+  <h2>泥臭いところ</h2>
+  <div class="chips">
+    <span class="chip">生検は内視鏡室から「手渡し」で受け取り、患者から装置に載せるまで平均2.5時間・上限3.5時間の綱渡り。細胞が死ぬ前にバラさなければならない</span>
+    <span class="chip">1チャネルに6,000個の細胞を入れても、回収できるのは約2,000個。3分の2は途中で消える前提で検体数を稼いだ</span>
+    <span class="chip">上皮と固有層を分ける作業は、EDTAに浸して37℃で回し、チューブを15回振ってシートを剥がし、残りを酵素で30分溶かす、という手作業の積み重ね</span>
+    <span class="chip">好中球と腸管神経はこの方法では取れず、「住民表」に最初から載っていない。いないのではなく、捕まえられなかった</span>
+    <span class="chip">36万細胞を一度に信じてもらうため、発見セット（17人）と検証セット（13人）に分けて同じ地図が2回出ることを示した</span>
+    <span class="chip">最先端の計算の裏取りは、結局RNAscopeと免疫染色の顕微鏡写真。しかも検証用の組織アレイは市販品（US Biomax）を買って使った</span>
+  </div>
+
+  <!-- ゴシップ -->
+  <h2>裏話：責任著者は、製薬会社の研究トップに引き抜かれた</h2>
+  <div class="gossip">
+    <b>論文の責任著者Aviv Regevは、この論文の翌年にアカデミアを離れた。</b>2020年5月、Rocheが公式発表：Regevが同年8月1日付でGenentechの研究・初期開発部門（gRED）のトップ（Executive Vice President）に就任し、Rocheの拡大経営委員会のメンバーにもなる。Broad研究所の学部長・MIT教授・ヒト細胞アトラスの創設共同議長という肩書きから、世界最大級の製薬研究組織のトップへの転身だった。「細胞の住民表を作る」という基礎研究の旗手が、そのまま創薬の司令塔に迎えられた、ということになる。
+  </div>
+
+  <!-- 間のコマ（仮枠） -->
+  <h2>間のコマ</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="内視鏡室で大腸内視鏡の生検をする場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A1：内視鏡室。大腸内視鏡の画面の中で、生検鉗子が粘膜を小さく摘む</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="生検チューブを氷の上で手渡す手と時計" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A2：生検の入ったチューブが氷の上で手渡しされる。時計は進む（鮮度勝負）</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="チューブの中で上皮のシートが剥がれて浮く図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A3：チューブの中で、粘膜から上皮のシートが膜のように剥がれて浮く（EDTA処理）</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="チューブの中がバラバラの細胞で満たされる図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A4：酵素で組織がほどけ、チューブの中が単一細胞の懸濁液になる</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="マイクロ流路チップの中で液滴ができていく断面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A5：マイクロ流路チップの断面。細胞が1個ずつ、ビーズ入りの油の液滴に包まれる</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）</span>始点＝論文にある／間は論文にない／終点＝論文にある</p>
+
+  <!-- 周辺のコマ（仮枠） -->
+  <h2>周辺のコマ</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="単一細胞解析装置の内部の想像図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B1：単一細胞解析装置の内部（想像図）。オイルとビーズのタンク、チップの流路、できていく液滴</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="点の雲と棒グラフが映る解析モニター" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B2：解析モニターの画面（想像図）。点の雲が島ごとに色分けされ、横に棒グラフが並ぶ</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="組織マイクロアレイのブロックと試薬瓶の棚" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B3：市販の組織マイクロアレイ（TMA）ブロックと、試薬の小瓶が並ぶ棚</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="検体チューブを運ぶスタッフとアイスボックス" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B4：内視鏡室とラボの間を検体チューブを運ぶスタッフ。手前はチューブの入ったアイスボックス</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="夜、モニターの点の雲が色づくのを待つ研究者" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B5：夜、36万細胞のクラスタリング計算が終わるのを待つ研究者。点の雲が少しずつ色づく</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）</span>製品・機械・方法の「周辺」＝卓越した読者が頭の中で補う画像</p>
+
+  <!-- フィードバック -->
+  <h2>この回はどうだった？</h2>
+  <div class="fb">
+    <span>実務に届いた</span><span>既に知っていた</span><span>実務と遠い</span><span>分解図で読めるようになった</span><span>対照が役に立った</span><span>次は別の臓器で</span>
+  </div>
+
+  <p class="src">出典：Smillie CS, Biton M, Ordovas-Montañes J, et al. Cell. 2019;178(3):714–730.e22. doi:10.1016/j.cell.2019.06.029（PMC6662628）／火種：Liu JZ, et al. Nat Genet. 2015（IBD GWAS、151座位）／West NR, et al. J Exp Med. 2017（OSMと抗TNF応答）／借り物の方法：Haber AL, et al. Nature. 2017（マウス小腸の単一細胞アトラス）／競合論文：Martin JC, et al. Cell. 2019;178(6):1493–1508（クローン病のGIMATSモジュール）／裏話：Roche公式発表（2020年5月10日、RegevのGenentech gREDトップ就任）。プレプリント：bioRxiv 2018年10月29日投稿（発見セット115,517細胞）。模式図・テンプレートは原典の数字と図の「形」をなぞったもので、データそのものではない。</p>
+
+</div>
+</body>
+</html>
