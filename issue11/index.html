@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第11回｜見た目は良性、中身は「がんの途中」だった — 前立腺まるごとのクローン地図</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#5b6e46; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #5b6e46; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#5b6e46; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.prev { background:#8a5a2e; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .chain { display:grid; gap:8px; }
+  .step { background:#fff; border:1px solid #ddd6c8; border-left:6px solid #b03a2e; border-radius:8px; padding:9px 12px; font-size:14px; }
+  .step b { color:#b03a2e; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:#efe9da; border:1px solid #d8cfb4; border-radius:999px; padding:6px 12px; font-size:13px; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  @media (max-width:640px){ .strip{ grid-template-columns:repeat(5,1fr); gap:5px; } }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } }
+  .strip3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:6px; }
+  .strip3 figure { padding:6px; margin-bottom:0; }
+  .strip3 figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  .todo { border:2px dashed #9db38a !important; background:#f6f8f1 !important; min-height:120px; display:flex; flex-direction:column; justify-content:center; }
+  .todo figcaption { text-align:center; color:#5b6e46; font-weight:700; }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  .tplgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:640px){ .tplgrid{ grid-template-columns:1fr; } }
+  .tpl { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:8px; }
+  .tpl p { font-size:12.5px; text-align:center; margin-top:4px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#5b6e46; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #5b6e46; color:#5b6e46; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .num { font-size:20px; font-weight:800; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#5b6e46; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  details p { margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">病理・最新研究ダイジェスト 第11回</div>
+  <h1>見た目は良性、中身は「がんの途中」だった<br>— 前立腺まるごとのクローン地図</h1>
+  <p class="cite">Erickson A, He M, Berglund E, et al. <i>Nature</i> 2022;608:360–367（空間トランスクリプトミクスでコピー数を推定）</p>
+
+  <!-- 結論の模式図 -->
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <ellipse cx="320" cy="100" rx="280" ry="82" fill="#f7ecec" stroke="#c9a3a3" stroke-width="2"/>
+      <line x1="330" y1="22" x2="330" y2="178" stroke="#888" stroke-width="2" stroke-dasharray="7 5"/>
+      <text x="70" y="45" font-size="14" font-weight="700">組織像：良性</text>
+      <text x="440" y="45" font-size="14" font-weight="700">組織像：がん</text>
+      <g>
+        <circle cx="150" cy="90" r="10" fill="#7fb069"/><circle cx="185" cy="110" r="10" fill="#7fb069"/><circle cx="120" cy="120" r="10" fill="#7fb069"/>
+        <circle cx="255" cy="85" r="11" fill="#e9c46a"/><circle cx="290" cy="105" r="11" fill="#e9c46a"/><circle cx="320" cy="80" r="11" fill="#e9c46a"/><circle cx="345" cy="110" r="11" fill="#e9c46a"/>
+        <circle cx="450" cy="90" r="11" fill="#e76f51"/><circle cx="490" cy="115" r="11" fill="#e76f51"/><circle cx="420" cy="125" r="11" fill="#e76f51"/>
+      </g>
+      <text x="205" y="160" font-size="13" fill="#8a6d1a" font-weight="700">黄色＝良性の姿のまま、遺伝子は変化済み（クローンC）</text>
+      <text x="30" y="192" font-size="12" fill="#666">破線＝病理医が引く「良性／がん」の境界。黄色の集団は、その境界をまたいで広がる</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：RNAの地図からDNAの増減を読むと、良性に見える腺管の一部が、すでにがんと同じ遺伝子変化を持つ「クローン」だった</figcaption>
+  </figure>
+
+  <!-- 火の連鎖 -->
+  <h2>火の連鎖：誰が火を付けたか</h2>
+  <div class="chain">
+    <div class="step"><b>2015</b>　Gundemら（Nature）：前立腺がん転移巣のDNA系統樹で「がんは共通の祖先から枝分かれする」と示す。ただし材料はバラバラの場所から採った点の情報で、「組織の中の地図」ではなかった</div>
+    <div class="step"><b>2016</b>　火付け役：Ståhl、Lundebergら（KTH、スウェーデン）がScienceに「空間トランスクリプトミクス」を発表。スライド上の場所ごとにバーコードを付け、組織の形を残したままRNAを読む</div>
+    <div class="step"><b>2018</b>　米10x Genomicsが発明元の会社Spatial Transcriptomicsを買収し、「Visium」として製品化（金額は裏話へ）。病理の現場に届く道具になる</div>
+    <div class="step"><b>借り物</b>　コピー数推定の計算「inferCNV」は、もともと単一細胞RNA用にBroad研究所が作った道具。本論文はそれを「細胞」ではなく「場所（スポット）」に転用した</div>
+    <div class="step"><b>2020</b>　Nature Methodsが空間トランスクリプトミクスを「Method of the Year 2020」に選出。分野全体が一気に注目される</div>
+    <div class="step"><b>2022</b>　本論文：発現の地図→コピー数の地図→クローンの家系図、を前立腺まるごと1個で描き、良性の姿をしたクローンが境界を越えることを示した</div>
+  </div>
+
+  <!-- Fig.1 -->
+  <h2>道具と材料：前立腺を5mm角に切って全部読む</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1_workflow.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+      <span class="badge" style="left:56%; top:10%;">1</span>
+      <span class="badge" style="left:20%; top:60%;">2</span>
+      <span class="badge" style="left:82%; top:58%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：方法の全体図（a）、全摘前立腺の組織像マップ（b）、発現の地図（c）、コピー数イベント合計の地図（d）、スポット単位の病理判定（e）、UMAP（f）、切片ごとのイベント数（g）</figcaption>
+    <p class="legend"><b>1</b> 臓器まるごと→5×5mmのブロック→バーコード付きスライド、の流れ　<b>2</b> 21ブロック分の組織像（病理医の判定をスポットごとに重ねたもの）　<b>3</b> コピー数イベントの多い場所だけ色が濃い。組織像の地図（2）とは、濃い場所が一致しない</p>
+    <p class="legend">数字：患者1人で最大 <span class="num">50,000</span> 領域、全10人で <span class="num">120,000</span> 領域超。最初の患者の全摘標本は21ブロック・21,000スポット超、1スポット平均3,500遺伝子を検出。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">siCNV ＝ スポットの発現量（染色体順に並べて平らにした平均）÷「純粋な良性」スポットの発現量</span><br>
+    <small>1より大きければ「増幅」、小さければ「欠失」と読む。DNAを直接読まず、RNAの偏りからDNAの増減を推し量る、というのがこの論文の心臓部。だからこそ後のFISHでの裏取りが要る。</small>
+  </div>
+
+  <!-- 読む順番ツアー -->
+  <p class="legend" style="margin-top:20px;"><b>難解な図の読み方：クローンの「色」を軸に、3つの図を往復する</b></p>
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span>組織マップで<b>色</b>を見る（どの色が、組織のどこに広がるか）</div>
+    <div class="tourcard"><span class="tnum">2</span>ヒートマップで<b>同じ色の行</b>を見る（そのクローンの遺伝子変化）</div>
+    <div class="tourcard"><span class="tnum">3</span>系統樹で<b>その色の枝</b>を見る（どの祖先から分かれたか）</div>
+  </div>
+
+  <!-- Fig.2 -->
+  <h2>難解な図①：全ゲノムの赤青マップ＋家系図（Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2_heatmap_tree.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+      <span class="badge" style="left:52%; top:18%;">1</span>
+      <span class="badge" style="left:84%; top:16%;">2</span>
+      <span class="badge" style="left:60%; top:76%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：全腫瘍スポットのsiCNVヒートマップ（a、横軸＝染色体1〜X、赤＝増幅／青＝欠失、右端の色帯＝クローンA〜K）、系統樹（b）、臓器内の位置（c）、組織像（d）、クローンの地図（e）</figcaption>
+    <p class="legend"><b>1</b> 8番染色体の赤い縦帯＝この腫瘍に共通する増幅。行（スポット）をクローンごとに並べ替えると、縞模様がそろって見えてくる　<b>2</b> 家系図：灰色の丸は「観測されていない共通祖先」。太い幹から高悪性度の枝（I・J・K）が伸びる　<b>3</b> クローンの地図：組織像（d）と見比べると、同じグリーソン・パターンの中に複数のクローンが同居する</p>
+    <p class="legend">幹の変化：クローンH＝6q・16qの欠失、12q増幅などを持つ共通祖先。対して低悪性度（GG1）のクローンA・Bは、他の全がんクローンにある8p・16qの欠失を<b>持たない</b>＝「格が上がれないがん」かもしれない、という読み。</p>
+  </figure>
+
+  <!-- もし違えば Fig.2 系統樹 -->
+  <h2>「もし違えば」①：家系図（Fig.2b）の読み方</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="100" y1="115" x2="100" y2="70" stroke="#888" stroke-width="4"/>
+        <line x1="100" y1="70" x2="55" y2="35" stroke="#888" stroke-width="3"/><line x1="100" y1="70" x2="145" y2="35" stroke="#888" stroke-width="3"/>
+        <circle cx="100" cy="80" r="10" fill="#bbb"/><circle cx="55" cy="28" r="11" fill="#e76f51"/><circle cx="145" cy="28" r="11" fill="#b03a2e"/>
+        <line x1="30" y1="115" x2="38" y2="88" stroke="#888" stroke-width="2"/><circle cx="40" cy="80" r="8" fill="#7fb069"/>
+        <text x="52" y="126" font-size="10">幹あり＋独立した小枝</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：共通の幹から枝分かれ＋GG1だけは幹と無関係</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="35" y1="115" x2="35" y2="45" stroke="#888" stroke-width="2"/><line x1="80" y1="115" x2="80" y2="45" stroke="#888" stroke-width="2"/><line x1="125" y1="115" x2="125" y2="45" stroke="#888" stroke-width="2"/><line x1="168" y1="115" x2="168" y2="45" stroke="#888" stroke-width="2"/>
+        <circle cx="35" cy="36" r="10" fill="#e76f51"/><circle cx="80" cy="36" r="10" fill="#7fb069"/><circle cx="125" cy="36" r="10" fill="#e9c46a"/><circle cx="168" cy="36" r="10" fill="#b03a2e"/>
+        <text x="38" y="126" font-size="10">幹なし・全部バラバラ</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「全部が独立発生」なら：共通祖先はなく、木はバラバラに生える</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <line x1="30" y1="65" x2="170" y2="65" stroke="#888" stroke-width="3"/>
+        <circle cx="35" cy="65" r="10" fill="#bbb"/><circle cx="75" cy="65" r="10" fill="#e9c46a"/><circle cx="115" cy="65" r="10" fill="#e76f51"/><circle cx="158" cy="65" r="11" fill="#b03a2e"/>
+        <text x="45" y="126" font-size="10">一列の数珠つなぎ</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「一本道の進化」なら：枝分かれせず、丸が一列に連なるだけ</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c3_1.png" alt="太い幹から枝分かれする木と独立した小さな木" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>太い幹から枝分かれ＋離れて小さな木＝実データの形</figcaption></figure>
+    <figure><img src="assets/band_c3_2.png" alt="幹のない小さな木がバラバラに生える図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>幹がなく、小さな木が別々に生える＝全部が独立発生なら</figcaption></figure>
+    <figure><img src="assets/band_c3_3.png" alt="色つきの丸が一列に連なる図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>丸が一列に数珠つなぎ＝枝分かれのない一本道なら</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>教材用の模式図として生成するもの（実データの改変ではない）</p>
+
+  <!-- Fig.2 因数分解 -->
+  <h2>解きほぐす①：Fig.2のヒートマップは、こう組み立てられている</h2>
+  <div class="strip">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <g fill="#bbb"><rect x="8" y="8" width="11" height="11"/><rect x="22" y="8" width="11" height="11" opacity=".6"/><rect x="36" y="8" width="11" height="11"/><rect x="50" y="8" width="11" height="11" opacity=".5"/><rect x="64" y="8" width="11" height="11"/><rect x="78" y="8" width="11" height="11" opacity=".7"/><rect x="92" y="8" width="11" height="11"/>
+        <rect x="8" y="24" width="11" height="11" opacity=".6"/><rect x="22" y="24" width="11" height="11"/><rect x="36" y="24" width="11" height="11" opacity=".5"/><rect x="50" y="24" width="11" height="11"/><rect x="64" y="24" width="11" height="11" opacity=".7"/><rect x="78" y="24" width="11" height="11"/><rect x="92" y="24" width="11" height="11" opacity=".6"/>
+        <rect x="8" y="40" width="11" height="11"/><rect x="22" y="40" width="11" height="11" opacity=".5"/><rect x="36" y="40" width="11" height="11"/><rect x="50" y="40" width="11" height="11" opacity=".7"/><rect x="64" y="40" width="11" height="11"/><rect x="78" y="40" width="11" height="11" opacity=".6"/><rect x="92" y="40" width="11" height="11"/></g>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階1：生の格子（スポット×遺伝子の発現量）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <rect x="8" y="10" width="104" height="12" fill="#e8d8d8"/><rect x="8" y="26" width="104" height="12" fill="#d8dce8"/><rect x="8" y="42" width="104" height="12" fill="#e8d8d8"/><rect x="8" y="58" width="104" height="12" fill="#e2e2e2"/>
+        <rect x="52" y="10" width="10" height="60" fill="#c0392b" opacity=".35"/><rect x="72" y="10" width="8" height="60" fill="#2e4a8a" opacity=".35"/>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階2：染色体の順に並べると「帯」が見える</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <rect x="8" y="10" width="104" height="60" fill="#fff" stroke="#ccc"/>
+        <rect x="52" y="10" width="10" height="60" fill="#c0392b"/><rect x="72" y="10" width="8" height="60" fill="#2e4a8a"/>
+        <text x="46" y="84" font-size="9">赤＝増幅</text><text x="76" y="84" font-size="9">青＝欠失</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階3：良性参照で割ると赤青に変わる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <rect x="8" y="8" width="104" height="18" fill="#fff" stroke="#ddd"/>
+        <rect x="8" y="28" width="104" height="18" fill="#fdf6e0" stroke="#ddd"/><rect x="52" y="28" width="10" height="18" fill="#c0392b"/><rect x="72" y="28" width="8" height="18" fill="#2e4a8a"/>
+        <rect x="8" y="48" width="104" height="24" fill="#fbe9e7" stroke="#ddd"/><rect x="30" y="48" width="8" height="24" fill="#2e4a8a"/><rect x="52" y="48" width="10" height="24" fill="#c0392b"/><rect x="72" y="48" width="8" height="24" fill="#2e4a8a"/><rect x="92" y="48" width="8" height="24" fill="#c0392b"/>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階4：似た行を集めると「クローンの束」に</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <rect x="8" y="8" width="88" height="18" fill="#fff" stroke="#ddd"/>
+        <rect x="8" y="28" width="88" height="18" fill="#fdf6e0" stroke="#ddd"/><rect x="44" y="28" width="9" height="18" fill="#c0392b"/><rect x="62" y="28" width="7" height="18" fill="#2e4a8a"/>
+        <rect x="8" y="48" width="88" height="24" fill="#fbe9e7" stroke="#ddd"/><rect x="26" y="48" width="7" height="24" fill="#2e4a8a"/><rect x="44" y="48" width="9" height="24" fill="#c0392b"/><rect x="62" y="48" width="7" height="24" fill="#2e4a8a"/><rect x="80" y="48" width="7" height="24" fill="#c0392b"/>
+        <rect x="100" y="8" width="10" height="18" fill="#7fb069"/><rect x="100" y="28" width="10" height="18" fill="#e9c46a"/><rect x="100" y="48" width="10" height="24" fill="#b03a2e"/>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階5：右端にクローン色帯を付けて完成（＝Fig.2a）</p>
+    </div>
+  </div>
+  <p class="stripnote">読み方のコツ：縦の帯＝「全員に共通する変化」、行ごとの違い＝「クローンごとの個性」。この2つに分けて見る。</p>
+  <div class="strip" style="grid-template-columns:repeat(4,1fr);">
+    <figure><img src="assets/band_e2_1.png" alt="格子の中で赤い縦帯だけが残る図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E2-1：8番染色体の赤い縦帯だけを抽出</figcaption></figure>
+    <figure><img src="assets/band_e2_2.png" alt="格子の真ん中に赤と青の横帯がある図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E2-2：幹クローンHの行だけを抽出（赤い横帯＋青い横帯）</figcaption></figure>
+    <figure><img src="assets/band_e2_3.png" alt="帯のない白い格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E2-3：GG1クローンA・Bの行だけを抽出（帯が無い＝ほぼ真っ白）</figcaption></figure>
+    <figure><img src="assets/band_e2_4.png" alt="枝のない木の幹だけの図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E2-4：系統樹の「幹」だけを抽出（枝も葉もない）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成するもの</p>
+
+  <!-- Fig.3 -->
+  <h2>難解な図②：良性の顔をしたクローンC（Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3_clonemap.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+      <span class="badge" style="left:29%; top:5%;">1</span>
+      <span class="badge" style="left:44%; top:31%;">2</span>
+      <span class="badge" style="left:56%; top:60%;">3</span>
+      <span class="badge" style="left:85%; top:68%;">4</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：切片H2_1（がんと良性が半々）のsiCNVヒートマップ（a、上部の矢頭＝MYCとPTENの位置）、系統樹と良性細胞の割合（b）、組織像マップ（c）、クローンマップ（d）、FISHでの裏取り（e）</figcaption>
+    <p class="legend"><b>1</b> 矢頭の2か所：8qのMYCと10番のPTEN。ここが後でFISHで確かめる場所　<b>2</b> 黄色の段＝クローンC。組織像では良性なのに、8番の赤帯（増幅）と10番の青帯（欠失）をすでに持つ　<b>3</b> クローンマップ：C（黄色）の集団が、腺管の枝分かれに沿って広がる　<b>4</b> FISH：正常の核は点が2個。Cと腫瘍FではMYCの点が増え、PTENの点が減る＝推定は本物だった</p>
+    <p class="legend">系統樹（b）の円グラフ＝各クローンに含まれる良性細胞の割合。がんクローンE・Fにも良性細胞が最大 <span class="num">25%</span> 混ざる。つまり色分けは「組織像の境界」をきれいに辿らない。</p>
+  </figure>
+
+  <div class="formula">
+    <span class="f">推定の正確さ ＝ 人工の「合成組織」で答え合わせ：平均 0.90（±0.10）</span><br>
+    <small>正解の分かっている偽物の組織をコンピュータの中で作り、siCNVが当てられるか先に試した。それでも推定は推定なので、MYCとPTENはFISHで、皮膚では12領域中11領域（91%）がFISHと一致、と実物で裏を取っている。</small>
+  </div>
+
+  <!-- もし違えば Fig.3a -->
+  <h2>「もし違えば」②：Fig.3のヒートマップ</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <rect x="20" y="8" width="150" height="14" fill="#fff" stroke="#ddd"/><rect x="20" y="24" width="150" height="14" fill="#fff" stroke="#ddd"/>
+        <rect x="20" y="40" width="150" height="14" fill="#fdf6e0" stroke="#ddd"/><rect x="72" y="40" width="12" height="14" fill="#c0392b"/><rect x="96" y="40" width="10" height="14" fill="#2e4a8a"/>
+        <rect x="20" y="56" width="150" height="14" fill="#f7f7f7" stroke="#ddd"/>
+        <rect x="20" y="72" width="150" height="16" fill="#fbe9e7" stroke="#ddd"/><rect x="44" y="72" width="10" height="16" fill="#2e4a8a"/><rect x="72" y="72" width="12" height="16" fill="#c0392b"/><rect x="96" y="72" width="10" height="16" fill="#2e4a8a"/><rect x="128" y="72" width="10" height="16" fill="#c0392b"/>
+        <rect x="20" y="90" width="150" height="16" fill="#fbe9e7" stroke="#ddd"/><rect x="44" y="90" width="10" height="16" fill="#c0392b"/><rect x="72" y="90" width="12" height="16" fill="#c0392b"/><rect x="96" y="90" width="10" height="16" fill="#2e4a8a"/><rect x="140" y="90" width="10" height="16" fill="#2e4a8a"/>
+        <rect x="176" y="8" width="12" height="14" fill="#7fb069"/><rect x="176" y="24" width="12" height="14" fill="#a8c686"/><rect x="176" y="40" width="12" height="14" fill="#e9c46a"/><rect x="176" y="56" width="12" height="14" fill="#f4a261"/><rect x="176" y="72" width="12" height="16" fill="#e76f51"/><rect x="176" y="90" width="12" height="16" fill="#b03a2e"/>
+        <text x="66" y="122" font-size="10">8番</text><text x="92" y="122" font-size="10">10番</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：良性の段（黄）にも赤と青の帯がある</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <rect x="20" y="8" width="150" height="14" fill="#fff" stroke="#ddd"/><rect x="20" y="24" width="150" height="14" fill="#fff" stroke="#ddd"/>
+        <rect x="20" y="40" width="150" height="14" fill="#fff" stroke="#ddd"/>
+        <rect x="20" y="56" width="150" height="14" fill="#fff" stroke="#ddd"/>
+        <rect x="20" y="72" width="150" height="16" fill="#fbe9e7" stroke="#ddd"/><rect x="44" y="72" width="10" height="16" fill="#2e4a8a"/><rect x="72" y="72" width="12" height="16" fill="#c0392b"/><rect x="96" y="72" width="10" height="16" fill="#2e4a8a"/><rect x="128" y="72" width="10" height="16" fill="#c0392b"/>
+        <rect x="20" y="90" width="150" height="16" fill="#fbe9e7" stroke="#ddd"/><rect x="44" y="90" width="10" height="16" fill="#c0392b"/><rect x="72" y="90" width="12" height="16" fill="#c0392b"/><rect x="96" y="90" width="10" height="16" fill="#2e4a8a"/><rect x="140" y="90" width="10" height="16" fill="#2e4a8a"/>
+        <rect x="176" y="8" width="12" height="14" fill="#7fb069"/><rect x="176" y="24" width="12" height="14" fill="#a8c686"/><rect x="176" y="40" width="12" height="14" fill="#e9c46a"/><rect x="176" y="56" width="12" height="14" fill="#f4a261"/><rect x="176" y="72" width="12" height="16" fill="#e76f51"/><rect x="176" y="90" width="12" height="16" fill="#b03a2e"/>
+        <text x="66" y="122" font-size="10">8番</text><text x="92" y="122" font-size="10">10番</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「変化はがんだけ」なら：良性の段は真っ白だったはず</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 130" width="100%">
+        <g>
+          <rect x="20" y="8" width="150" height="14" fill="#fbe9e7" stroke="#ddd"/><rect x="20" y="24" width="150" height="14" fill="#fbe9e7" stroke="#ddd"/><rect x="20" y="40" width="150" height="14" fill="#fbe9e7" stroke="#ddd"/><rect x="20" y="56" width="150" height="14" fill="#fbe9e7" stroke="#ddd"/><rect x="20" y="72" width="150" height="16" fill="#fbe9e7" stroke="#ddd"/><rect x="20" y="90" width="150" height="16" fill="#fbe9e7" stroke="#ddd"/>
+          <g fill="#c0392b"><rect x="72" y="8" width="12" height="98"/></g>
+          <g fill="#2e4a8a"><rect x="96" y="8" width="10" height="98"/></g>
+        </g>
+        <rect x="176" y="8" width="12" height="14" fill="#7fb069"/><rect x="176" y="24" width="12" height="14" fill="#a8c686"/><rect x="176" y="40" width="12" height="14" fill="#e9c46a"/><rect x="176" y="56" width="12" height="14" fill="#f4a261"/><rect x="176" y="72" width="12" height="16" fill="#e76f51"/><rect x="176" y="90" width="12" height="16" fill="#b03a2e"/>
+        <text x="66" y="122" font-size="10">8番</text><text x="92" y="122" font-size="10">10番</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「全部の細胞が同じ変化」なら：全段に同じ帯がそろう（クローンの区別が消える）</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c1_1.png" alt="中段まで赤と青の縦帯が伸び下段は赤青びっしりの格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>中段の行にも赤と青の縦帯、下段は赤青びっしり＝実データの形</figcaption></figure>
+    <figure><img src="assets/band_c1_2.png" alt="下段だけ赤青びっしりで上は真っ白な格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>上段・中段は真っ白、下段だけ赤青＝変化ががんだけなら</figcaption></figure>
+    <figure><img src="assets/band_c1_3.png" alt="全行に赤と青の縦帯が通る格子" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>全行に同じ赤と青の縦帯＝全部の細胞が同じ変化なら</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>ヒートマップの読み方教材として生成するもの（実データの改変ではない）</p>
+  <div class="strip" style="grid-template-columns:repeat(4,1fr);">
+    <figure><img src="assets/band_e3_1.png" alt="7段の帯のうち1段だけ左が赤・右が青の図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-1：クローンCの行だけを抽出（左＝赤い増幅、右＝青い欠失）</figcaption></figure>
+    <figure><img src="assets/band_e3_2.png" alt="縦の列のうち1列に赤いマスが点々とある図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-2：MYC（8番）の列だけを抽出（赤いマス＝増幅のあるクローン）</figcaption></figure>
+    <figure><img src="assets/band_e3_3.png" alt="縦の列のうち1列に青いマスが点々とある図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-3：PTEN（10番）の列だけを抽出（青いマス＝欠失のあるクローン）</figcaption></figure>
+    <figure><img src="assets/band_e3_4.png" alt="FISHの核が3つ並ぶ図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3-4：FISHの核だけを抽出（点2個＝正常／赤い点多数＝増幅／点1個＝欠失）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成するもの</p>
+
+  <!-- Fig.3 因数分解 -->
+  <h2>解きほぐす②：クローンマップ（Fig.3d）は、こう重ねて作る</h2>
+  <div class="strip">
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <ellipse cx="60" cy="45" rx="48" ry="36" fill="#f3d9e2" stroke="#c9a3b5"/>
+        <ellipse cx="40" cy="35" rx="10" ry="7" fill="#e7b7c8"/><ellipse cx="78" cy="55" rx="12" ry="8" fill="#e7b7c8"/><ellipse cx="62" cy="28" rx="8" ry="6" fill="#e7b7c8"/>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階1：組織像だけ（腺管の形）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <ellipse cx="60" cy="45" rx="48" ry="36" fill="#f3d9e2" stroke="#c9a3b5"/>
+        <g fill="#888"><circle cx="30" cy="30" r="2.5"/><circle cx="48" cy="30" r="2.5"/><circle cx="66" cy="30" r="2.5"/><circle cx="84" cy="30" r="2.5"/><circle cx="30" cy="48" r="2.5"/><circle cx="48" cy="48" r="2.5"/><circle cx="66" cy="48" r="2.5"/><circle cx="84" cy="48" r="2.5"/><circle cx="39" cy="65" r="2.5"/><circle cx="57" cy="65" r="2.5"/><circle cx="75" cy="65" r="2.5"/></g>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階2：スポットの格子を重ねる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <ellipse cx="60" cy="45" rx="48" ry="36" fill="#f3d9e2" stroke="#c9a3b5"/>
+        <g><circle cx="30" cy="30" r="4" fill="#4a6fa5"/><circle cx="48" cy="30" r="4" fill="#4a6fa5"/><circle cx="66" cy="30" r="4" fill="#4a6fa5"/><circle cx="84" cy="30" r="4" fill="#c0392b"/><circle cx="30" cy="48" r="4" fill="#4a6fa5"/><circle cx="48" cy="48" r="4" fill="#4a6fa5"/><circle cx="66" cy="48" r="4" fill="#c0392b"/><circle cx="84" cy="48" r="4" fill="#c0392b"/><circle cx="39" cy="65" r="4" fill="#4a6fa5"/><circle cx="57" cy="65" r="4" fill="#c0392b"/><circle cx="75" cy="65" r="4" fill="#c0392b"/></g>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階3：病理判定の色（青＝良性／赤＝がん）＝Fig.3c</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <ellipse cx="60" cy="45" rx="48" ry="36" fill="#f3d9e2" stroke="#c9a3b5"/>
+        <g><circle cx="30" cy="30" r="4" fill="#7fb069"/><circle cx="48" cy="30" r="4" fill="#7fb069"/><circle cx="66" cy="30" r="4" fill="#e9c46a"/><circle cx="84" cy="30" r="4" fill="#e9c46a"/><circle cx="30" cy="48" r="4" fill="#7fb069"/><circle cx="48" cy="48" r="4" fill="#e9c46a"/><circle cx="66" cy="48" r="4" fill="#e9c46a"/><circle cx="84" cy="48" r="4" fill="#b03a2e"/><circle cx="39" cy="65" r="4" fill="#7fb069"/><circle cx="57" cy="65" r="4" fill="#e9c46a"/><circle cx="75" cy="65" r="4" fill="#b03a2e"/></g>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階4：クローンの色に塗り替え（黄色が境界を越える）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 120 90" width="100%">
+        <ellipse cx="60" cy="45" rx="48" ry="36" fill="#f3d9e2" stroke="#c9a3b5"/>
+        <g><circle cx="30" cy="30" r="4" fill="#7fb069"/><circle cx="48" cy="30" r="4" fill="#7fb069"/><circle cx="66" cy="30" r="4" fill="#e9c46a"/><circle cx="84" cy="30" r="4" fill="#e9c46a"/><circle cx="30" cy="48" r="4" fill="#7fb069"/><circle cx="48" cy="48" r="4" fill="#e9c46a"/><circle cx="66" cy="48" r="4" fill="#e9c46a"/><circle cx="84" cy="48" r="4" fill="#b03a2e"/><circle cx="39" cy="65" r="4" fill="#7fb069"/><circle cx="57" cy="65" r="4" fill="#e9c46a"/><circle cx="75" cy="65" r="4" fill="#b03a2e"/></g>
+        <line x1="60" y1="8" x2="60" y2="82" stroke="#333" stroke-width="1.8" stroke-dasharray="5 4"/>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階5：境界線（破線）を重ねて完成（＝Fig.3d）</p>
+    </div>
+  </div>
+  <p class="stripnote">段階3→4の「塗り替え」で何が変わったか、がこの論文の発見そのもの。</p>
+
+  <!-- もし違えば Fig.3d -->
+  <h2>「もし違えば」③：クローンマップ（Fig.3d）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <ellipse cx="100" cy="58" rx="88" ry="48" fill="#f7ecec" stroke="#c9a3a3"/>
+        <line x1="105" y1="12" x2="105" y2="104" stroke="#888" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g><circle cx="45" cy="40" r="6" fill="#7fb069"/><circle cx="70" cy="55" r="6" fill="#7fb069"/><circle cx="50" cy="75" r="6" fill="#7fb069"/><circle cx="88" cy="38" r="6" fill="#e9c46a"/><circle cx="95" cy="62" r="6" fill="#e9c46a"/><circle cx="118" cy="50" r="6" fill="#e9c46a"/><circle cx="140" cy="42" r="6" fill="#b03a2e"/><circle cx="150" cy="70" r="6" fill="#b03a2e"/><circle cx="125" cy="78" r="6" fill="#b03a2e"/></g>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：黄色クローンが境界（破線）をまたぐ</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <ellipse cx="100" cy="58" rx="88" ry="48" fill="#f7ecec" stroke="#c9a3a3"/>
+        <line x1="105" y1="12" x2="105" y2="104" stroke="#888" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <g><circle cx="45" cy="40" r="6" fill="#7fb069"/><circle cx="70" cy="55" r="6" fill="#7fb069"/><circle cx="50" cy="75" r="6" fill="#7fb069"/><circle cx="88" cy="45" r="6" fill="#7fb069"/><circle cx="140" cy="42" r="6" fill="#b03a2e"/><circle cx="150" cy="70" r="6" fill="#b03a2e"/><circle cx="125" cy="78" r="6" fill="#b03a2e"/><circle cx="120" cy="45" r="6" fill="#b03a2e"/></g>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「クローン＝組織像どおり」なら：色は破線の内側にきれいに収まる</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 120" width="100%">
+        <ellipse cx="100" cy="58" rx="88" ry="48" fill="#f7ecec" stroke="#c9a3a3"/>
+        <g><circle cx="40" cy="35" r="6" fill="#7fb069"/><circle cx="65" cy="35" r="6" fill="#e9c46a"/><circle cx="90" cy="35" r="6" fill="#b03a2e"/><circle cx="115" cy="35" r="6" fill="#7fb069"/><circle cx="140" cy="35" r="6" fill="#e9c46a"/><circle cx="52" cy="60" r="6" fill="#b03a2e"/><circle cx="77" cy="60" r="6" fill="#7fb069"/><circle cx="102" cy="60" r="6" fill="#e9c46a"/><circle cx="127" cy="60" r="6" fill="#b03a2e"/><circle cx="152" cy="60" r="6" fill="#7fb069"/><circle cx="65" cy="82" r="6" fill="#e9c46a"/><circle cx="90" cy="82" r="6" fill="#b03a2e"/><circle cx="115" cy="82" r="6" fill="#7fb069"/><circle cx="140" cy="82" r="6" fill="#e9c46a"/></g>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「クローンが無秩序」なら：色は市松模様に混ざり、集団を作らない</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c2_1.png" alt="色ドットの集団が腺管の境目をまたぐ組織マップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>色の集団が腺管の境目をまたいで広がる＝実データの形</figcaption></figure>
+    <figure><img src="assets/band_c2_2.png" alt="色が組織の区画にきれいに収まる組織マップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>色が区画の中にきれいに収まる＝クローンが組織像どおりなら</figcaption></figure>
+    <figure><img src="assets/band_c2_3.png" alt="色ドットがバラバラに混ざる組織マップ" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>色ドットが1つずつバラバラに混ざる＝クローンが無秩序なら</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>組織マップの読み方教材として生成するもの（実データの改変ではない）</p>
+  <div class="strip3">
+    <figure><img src="assets/band_e3m_1.png" alt="腺管の根元に沿って黄色スポットだけが残る図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3M-1：クローンCのスポットだけを抽出（黄色以外は灰色に消える）</figcaption></figure>
+    <figure><img src="assets/band_e3m_2.png" alt="腺管の分岐点を拡大した図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3M-2：腺管の分岐点だけを拡大（黄色から灰色へ切り替わる場所）</figcaption></figure>
+    <figure><img src="assets/band_e3m_3.png" alt="黄色スポットの帯が組織の境界を横切る図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E3M-3：境界をまたぐ部分だけ（黄色の帯がピンクと紫の境目を横切る）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成するもの</p>
+
+  <!-- Fig.4 -->
+  <h2>難解な図③：他の臓器でも同じことが起きるか（Fig.4）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4_multitissue.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+      <span class="badge" style="left:28%; top:12%;">1</span>
+      <span class="badge" style="left:74%; top:14%;">2</span>
+      <span class="badge" style="left:78%; top:80%;">3</span>
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：良性リンパ節のヒートマップ（a）と発現クラスター（b）、皮膚扁平上皮癌（c）とFISH（d）、小児髄芽腫（e）と全ゲノム配列での確認（f）、組織ごとのクローン多様性（g、円の面積＝スポット数）</figcaption>
+    <p class="legend"><b>1</b> リンパ節のマップは真っ白＝変化ゼロ。発現の地図（b）では胚中心などの模様が見えるのに、コピー数の地図は無地。「発現の模様」と「遺伝子の変化」は別物、という対照実験　<b>2</b> 皮膚がん：がんクローンAの変化の一部（1番・12番の増幅）が、隣の良性クローンCにもある　<b>3</b> 円の読み方：円が1個＝均一な腫瘍（髄芽腫）、円が大小多数＝バラバラのクローンの寄せ集め（前立腺・乳癌）</p>
+  </figure>
+
+  <!-- Fig.4 因数分解 -->
+  <h2>解きほぐす③：Fig.4gの円は、こう読む</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%">
+        <circle cx="100" cy="52" r="38" fill="#b03a2e" opacity=".85"/>
+        <g fill="#fff" opacity=".8"><circle cx="85" cy="40" r="2.5"/><circle cx="105" cy="35" r="2.5"/><circle cx="95" cy="58" r="2.5"/><circle cx="115" cy="55" r="2.5"/><circle cx="82" cy="62" r="2.5"/><circle cx="108" cy="72" r="2.5"/></g>
+        <text x="52" y="104" font-size="10">円の面積＝スポットの数</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階1：円の大きさは「そのクローンの広さ」</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%">
+        <circle cx="55" cy="50" r="26" fill="#7fb069"/><circle cx="115" cy="42" r="20" fill="#e9c46a"/><circle cx="140" cy="72" r="24" fill="#b03a2e"/>
+        <text x="45" y="104" font-size="10">1色＝1クローン。円の個数＝種類の数</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階2：色と個数で「何種類いるか」を読む</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%">
+        <circle cx="35" cy="45" r="24" fill="#5da85f"/>
+        <g><circle cx="95" cy="35" r="14" fill="#b03a2e"/><circle cx="118" cy="55" r="10" fill="#e76f51"/><circle cx="98" cy="66" r="8" fill="#e9c46a"/><circle cx="122" cy="32" r="7" fill="#7fb069"/></g>
+        <circle cx="168" cy="50" r="26" fill="#b03a2e"/>
+        <text x="8" y="92" font-size="10">リンパ節</text><text x="88" y="92" font-size="10">前立腺</text><text x="148" y="92" font-size="10">髄芽腫</text>
+      </svg>
+      <p><span class="tag tpl">自作図</span>段階3：組織ごとに並べると、個数の違い自体が結論</p>
+    </div>
+  </div>
+  <div class="strip3" style="grid-template-columns:repeat(2,1fr);">
+    <figure><img src="assets/band_e4_1.png" alt="大きな赤い円が1個だけの図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-1：髄芽腫だけを抽出（円1個＝単クローンで均一）</figcaption></figure>
+    <figure><img src="assets/band_e4_2.png" alt="大小さまざまな円の群れの図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>E4-2：前立腺だけを抽出（大小の円の群れ＝多クローン）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>要素を1つだけ抜き出した教材図として生成するもの</p>
+
+  <!-- もし違えば Fig.4 -->
+  <h2>「もし違えば」④：組織ごとの多様性（Fig.4g）</h2>
+  <div class="tplgrid">
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%">
+        <circle cx="35" cy="45" r="24" fill="#5da85f"/>
+        <g><circle cx="95" cy="35" r="14" fill="#b03a2e"/><circle cx="118" cy="55" r="10" fill="#e76f51"/><circle cx="98" cy="66" r="8" fill="#e9c46a"/><circle cx="122" cy="32" r="7" fill="#7fb069"/></g>
+        <circle cx="168" cy="50" r="26" fill="#b03a2e"/>
+        <text x="8" y="92" font-size="10">リンパ節</text><text x="88" y="92" font-size="10">前立腺</text><text x="148" y="92" font-size="10">髄芽腫</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>実データの形：組織ごとにバラバラ（1個〜多数）</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%">
+        <circle cx="35" cy="48" r="26" fill="#5da85f"/><circle cx="100" cy="48" r="26" fill="#b03a2e"/><circle cx="165" cy="48" r="26" fill="#b03a2e"/>
+        <text x="8" y="92" font-size="10">リンパ節</text><text x="88" y="92" font-size="10">前立腺</text><text x="148" y="92" font-size="10">髄芽腫</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「どの腫瘍も均一」なら：全部の組織で円は1個ずつ</p>
+    </div>
+    <div class="tpl">
+      <svg viewBox="0 0 200 110" width="100%">
+        <rect x="8" y="14" width="56" height="62" fill="#fbe9e7"/><rect x="22" y="14" width="8" height="62" fill="#c0392b" opacity=".7"/><rect x="42" y="14" width="8" height="62" fill="#2e4a8a" opacity=".7"/>
+        <g><circle cx="95" cy="35" r="14" fill="#b03a2e"/><circle cx="118" cy="55" r="10" fill="#e76f51"/><circle cx="98" cy="66" r="8" fill="#e9c46a"/><circle cx="122" cy="32" r="7" fill="#7fb069"/></g>
+        <circle cx="168" cy="50" r="26" fill="#b03a2e"/>
+        <text x="8" y="92" font-size="10">リンパ節</text><text x="88" y="92" font-size="10">前立腺</text><text x="148" y="92" font-size="10">髄芽腫</text>
+      </svg>
+      <p><span class="tag tpl">模式図</span>もし「良性にも変化びっしり」なら：リンパ節のマップが赤青で埋まるはずだった</p>
+    </div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/band_c4_1.png" alt="枠ごとに円の数が違う図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>枠ごとに円1個・多数・ゼロが混在＝実データの形</figcaption></figure>
+    <figure><img src="assets/band_c4_2.png" alt="全部の枠に大きな円が1個ずつの図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>全部の枠に大きな円が1個ずつ＝どの腫瘍も単クローンなら</figcaption></figure>
+    <figure><img src="assets/band_c4_3.png" alt="1つの枠が赤青の縞と多数の円で埋まる図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>1つの枠だけ赤青の縞と多数の円で埋まる＝良性にも変化びっしりなら</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）・模式図</span>多様性の読み方教材として生成するもの（実データの改変ではない）</p>
+
+  <!-- 誤解チェックとクイズ -->
+  <h2>読み方の落とし穴とクイズ</h2>
+  <details>
+    <summary>よくある誤解チェック（タップで開く）</summary>
+    <ul>
+      <li>ヒートマップの<b>赤が濃い ≠ 悪性度が高い</b>。濃さはコピー数の変化量を表すだけ</li>
+      <li>系統樹の<b>枝の長さ ≠ 時間</b>。枝は「変化の数の違い」を表す</li>
+      <li>クローンマップの<b>色 ≠ 組織型</b>。色はコピー数パターンの違い</li>
+      <li><b>1スポット ≠ 1細胞</b>。直径55μmの円の中に、複数の細胞が入っている</li>
+      <li>「良性にはコピー数変化はない」は誤り。良性の姿のまま変化を持つクローンがいる（クローンC）</li>
+    </ul>
+  </details>
+  <details>
+    <summary>クイズ1：Fig.3aで、良性の姿をしたクローンCがすでに持っている変化は？</summary>
+    <p>8qの<b>MYC増幅</b>（赤い帯）と、10番の<b>PTEN欠失</b>（青い帯）。組織像は良性でも、がんと同じ2つの変化をすでに持っていた。</p>
+  </details>
+  <details>
+    <summary>クイズ2：クローンCの存在は、どうやって確かめられた？</summary>
+    <p><b>FISH</b>（Fig.3e）。Cの領域の核で、MYCの点が増え、PTENの点が減っていることを実物で確認した。siCNVは発現からの「推定」なので、この裏取りが要る。</p>
+  </details>
+  <details>
+    <summary>クイズ3：推定の正確さ「平均0.90」は、どこで測った？</summary>
+    <p>正解（真のコピー数）が分かっている人工の<b>「合成組織」</b>。そこでsiCNVの答え合わせを先に行い、正確さは平均0.90（±0.10）だった。</p>
+  </details>
+
+  <!-- 数字の倉庫 -->
+  <details>
+    <summary>数字の倉庫（タップで開く）</summary>
+    <ul>
+      <li>高解像度（Visium、55μmスポット）で約30,000スポット、発現因子（GEF）は24個。1スポットに乗る細胞は5〜10個程度（図の説明では10〜15個）</li>
+      <li>検証用の2人目の前立腺でも追加37,000スポットで再現（良性クローンが腫瘍の幹の変化を共有）</li>
+      <li>皮膚扁平上皮癌：siCNVの予測とFISHの一致は12領域中11領域＝91%</li>
+      <li>髄芽腫の変化：3q増幅（PIK3CAを含む）、9q欠失（PTCH1を含む）、9p増幅。全ゲノム配列（WGS）でも同じ3か所が確認された</li>
+      <li>乳癌（浸潤性乳管癌）：間質を挟んだクローンCとFはコピー数の重なりがほぼなし。膠芽腫：組織像が似ていてもクローン5種類が鋭い境界で分かれた</li>
+      <li>siCNVの限界：1塩基だけの変化（SNV）は原理的に見えない。論文では転写されたSNPの比率（cb_sniffer）で補っている</li>
+      <li>査読の期間：投稿2021年7月23日 → 受理2022年6月23日（約11か月）</li>
+    </ul>
+  </details>
+
+  <!-- 泥臭さ -->
+  <h2>泥臭いところ</h2>
+  <div class="chips">
+    <span class="chip">前立腺まるごと1個を21ブロックに切り分け、全ブロックを読む力技</span>
+    <span class="chip">約30,000スポットを病理医2人が独立に判定し、合意（コンセンサス）を作る地道な作業</span>
+    <span class="chip">「良性の参照」のつもりが実は変化済みで、参照セットを選び直す手戻り（「純粋な良性」を再定義）</span>
+    <span class="chip">最先端の推定の裏取りは、結局FISHと全ゲノム配列という古典的な方法</span>
+    <span class="chip">1スポットに細胞が混ざるため、小さなクローンと「単なる混ざり」を区別できない限界を著者自身が明記</span>
+    <span class="chip">著者らの結論は「腫瘍の一部だけを狙う焦点治療（focal therapy）の前提が揺らぐ」こと。治療の考え方にまで踏み込んだ</span>
+  </div>
+
+  <!-- ゴシップ -->
+  <h2>裏話：発明が大金で買われた</h2>
+  <div class="gossip">
+    <b>空間トランスクリプトミクスの発明元は、2018年に買収された。</b>ストックホルムのベンチャーSpatial Transcriptomics社を、米10x Genomicsが2018年12月に買収し、「Visium」として製品化した。買収の発表時点では条件は非公開だったが、後に10xが上場する際の届出書（SECのS-1）には、現金3,860万ドルの買収価格と、売上に応じた追加支払いの約束が記載された。病理切片の「場所」の情報に、それだけの値段が付いたということになる。
+  </div>
+
+  <!-- 間のコマ（仮枠） -->
+  <h2>間のコマ</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="手術室で前立腺を摘出する場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A1：手術室で前立腺が丸ごと摘出される</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="標本をサイコロ状のブロックに切り分ける手元" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A2：全摘標本をサイコロ状のブロックに切り分けて並べる</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="薄切を格子模様のスライドに貼る手" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A3：薄切を、格子模様のスライドに貼る技師の手</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="装置がスライドの格子を読み取る場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A4：装置がスライドの格子を1マスずつ読み取る</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="モニターの色分け地図を眺める医師と研究者" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>A5：モニターに前立腺の色分け地図が浮かび、医師と研究者が眺める</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）</span>始点＝論文にある／間は論文にない／終点＝論文にある</p>
+
+  <!-- 周辺のコマ（仮枠） -->
+  <h2>周辺のコマ</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="装置の内部で試薬がスライドに流れる場面" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B1：装置の内部。色つき試薬がチューブから格子のスライドへ流れる</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="解析モニターの画面の想像図" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B2：解析モニターの画面（想像図）。組織像＋ドット格子＋染色体と赤青マップ</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="超低温フリーザーに並ぶ凍結ブロック" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B3：霜のついた超低温フリーザーの引き出しに並ぶ凍結ブロック</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="顕微鏡と画面を見比べる2人の病理医" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B4：顕微鏡と画面を見比べ、スポットごとに判定を記録する2人の病理医</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="夜に系統樹の計算を見守る研究者" loading="lazy" decoding="async"><figcaption><span class="tag gen">ChatGPT生成（推定）</span>B5：夜の研究室で、系統樹の計算が進むモニターを見守る研究者</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">ChatGPT生成（推定）</span>製品・機械・方法の「周辺」＝卓越した読者が頭の中で補う画像</p>
+
+  <!-- フィードバック -->
+  <h2>この回はどうだった？</h2>
+  <div class="fb">
+    <span>実務に届いた</span><span>既に知っていた</span><span>実務と遠い</span><span>分解図で読めるようになった</span><span>対照が役に立った</span><span>次は別の臓器で</span>
+  </div>
+
+  <p class="src">出典：Erickson A, et al. Nature. 2022;608(7922):360–367. doi:10.1038/s41586-022-05023-2（PMC9365699）／火付け役：Ståhl PL, et al. Science. 2016;353(6294):78–82（空間トランスクリプトミクス）／Gundem G, et al. Nature. 2015;520:353–357（前立腺がんの進化系統樹）／借り物の道具：inferCNV（Broad研究所、単一細胞RNAからのコピー数推定）／買収：10x GenomicsによるSpatial Transcriptomics買収（2018年12月10日発表；価格は同社S-1［SEC届出］に現金38.6百万ドルと記載）。模式図・テンプレートは原典の数字と図の「形」をなぞったもので、データそのものではない。</p>
+
+</div>
+</body>
+</html>
