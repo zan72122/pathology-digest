@@ -48,6 +48,12 @@
   @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
   .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
   .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  .tag.sch { background:#66707a; }
+  .schemhead { font-size:13px; font-weight:700; color:#66707a; letter-spacing:.05em; margin:16px 0 8px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
 </style>
 </head>
 
@@ -76,6 +82,15 @@
     <figcaption><span class="tag">論文の図</span>Fig.1：研究の概要。A＝患者の流れ（スクリーニング482→適格285→登録214→完了204）、B＝8つの参加施設、C＝髄液が届いてから結果がカルテに返るまでの検査プロトコル</figcaption>
     <p class="legend">パネルCがこの研究の心臓部：核酸抽出→DNA／RNAライブラリ→シークエンス→SURPI+解析→検査室長の確認→電子カルテへ報告。抽出開始から解析完了まで平均90時間かかった。「速い検査」ではなく「広い検査」であることが、所要時間に表れている。</p>
   </figure>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_d1_1.png" alt="模式図：患者の流れ（482→204）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>482人から204人へ。どこで減るかが一目で分かる流れ図</figcaption></figure>
+    <figure><img src="assets/schem_d1_2.png" alt="模式図：患者の流れを漏斗で" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>漏斗で見ると、脱落の山場は「適格でない197人」</figcaption></figure>
+    <figure><img src="assets/schem_d1_4.png" alt="模式図：未登録の理由" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>未登録71人の最大の理由は髄液量不足34人。検体の量が入口を決める</figcaption></figure>
+    <figure><img src="assets/schem_d1_5.png" alt="模式図：施設別の解析対象数" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>解析対象204人の施設別内訳。UCSF 1施設で過半数の110人</figcaption></figure>
+    <figure><img src="assets/schem_d1_6.png" alt="模式図：検査プロトコルの手順" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>手順は4+3+1。山場は工程6「ヒト背景配列の除去」</figcaption></figure>
+  </div>
 
   <h2>論文が飛ばす間：髄液チューブからカルテまで</h2>
   <div class="strip">
@@ -124,6 +139,17 @@
     <small>直接検出だけに限れば、NGSの32件は通常検査の27件を上回った。だが血清学や髄液以外の検体まで含めた通常検査の網には、NGSには原理的に届かない魚がいた。この「重なり」の読み方を、次に実在する別論文の同じ形式の図で確かめる。</small>
   </div>
 
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_d2_1.png" alt="模式図：診断カテゴリの内訳（原因不明を強調）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>半分は原因不明（49.5%）。ここが全ての出発点</figcaption></figure>
+    <figure><img src="assets/schem_d2_2.png" alt="模式図：パネルA全体の内訳" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>パネルAの全体像。感染症は27.9%だけ</figcaption></figure>
+    <figure><img src="assets/schem_d2_3.png" alt="模式図：58感染症の重なり（ベン図）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>58件の診断の重なり。通常のみ26・両方19・NGSのみ13</figcaption></figure>
+    <figure><img src="assets/schem_d2_4.png" alt="模式図：26対19対13の比率棒" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>26:19:13を正確な比率の棒で</figcaption></figure>
+    <figure><img src="assets/schem_d2_5.png" alt="模式図：パネルBの骨格（細胞数と宿主背景）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>パネルBの骨格（棒の高さは概形）。細胞数が多いほどヒトDNAの線が跳ね上がる</figcaption></figure>
+    <figure><img src="assets/schem_d2_6.png" alt="模式図：パネルDとEの円グラフ" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>医師の評価（D）と臨床効果（E）は、どちらも54%が同じ濃い青</figcaption></figure>
+    <figure><img src="assets/schem_d2_7.png" alt="模式図：患者57人から診断58件への橋渡し" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>患者57人と診断58件は単位が違う。その橋渡し</figcaption></figure>
+  </div>
+
   <h2 class="cmp">対照①：同じ形式・同じ検査室・7年後（Benoit 2024, Fig.3）</h2>
   <figure>
     <div class="figwrap">
@@ -141,6 +167,15 @@
     <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Benoit P, Brazer N, de Lorenzi-Tognon M, et al. Seven-year performance of a clinical metagenomic next-generation sequencing test for diagnosis of central nervous system infections. <i>Nat Med</i> 2024;30(12):3522–3533. DOI: 10.1038/s41591-024-03275-1（PMC11645279、CC BY 4.0）</p>
   </div>
 
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_db3_1.png" alt="模式図：4検査法の重なり（ベン図）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>4方法の重なり。中心の66件は4方法すべてで検出</figcaption></figure>
+    <figure><img src="assets/schem_db3_2.png" alt="模式図：NGSと他検査の先行関係" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>他の検査が先68件、NGSが先19件。先行争いは他の検査の勝ち</figcaption></figure>
+    <figure><img src="assets/schem_db3_3.png" alt="模式図：220件中の48件をワッフルで" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>220件中の48件（21.8%）をマスで見る</figcaption></figure>
+    <figure><img src="assets/schem_db3_4.png" alt="模式図：検査法ごとの感度" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>感度はNGS 63.1%が最高</figcaption></figure>
+    <figure><img src="assets/schem_db3_5.png" alt="模式図：病原体ごとの検出数（真菌）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>真菌だけは髄液直接検出25件がNGS 23件を上回る</figcaption></figure>
+  </div>
+
   <h2 class="cmp">対照②：負けた側だけを数えた図（Benoit 2024, Fig.4）</h2>
   <figure>
     <div class="figwrap">
@@ -155,6 +190,14 @@
       <li><b>ずれる点＝ここでは通常検査が勝つ。</b>aで最大の相手はクリプトコックス（26件中7件）で、抗原検査がNGSを上回った。真菌全体でも、髄液直接検出の方がNGSより多く拾っている（対照①のc・d）。bの血清学に負けた43件は、Wilsonの11件が7年分ではここまで膨らむことの証拠でもある。</li>
     </ul>
     <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Benoit et al. <i>Nat Med</i> 2024;30(12):3522–3533. DOI: 10.1038/s41591-024-03275-1（PMC11645279、CC BY 4.0）</p>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_db4_1.png" alt="模式図：NGSが見逃した26件の内訳" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>NGSが見逃した26件。最大はクリプトコッカス7件</figcaption></figure>
+    <figure><img src="assets/schem_db4_2.png" alt="模式図：クリプトコッカス検出の比較" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>クリプトコッカスは直接検出7対NGS 0</figcaption></figure>
+    <figure><img src="assets/schem_db4_3.png" alt="模式図：血清学のみで診断された43件の内訳" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>血清学でのみ診断された43件。VZV 11件が最大</figcaption></figure>
+    <figure><img src="assets/schem_db4_4.png" alt="模式図：見逃しの理由" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>見逃しの理由（割合は原図の印刷値のまま）。ヒト背景と量の少なさが大半</figcaption></figure>
   </div>
 
   <h2 class="cmp">対照③：違う結論 — 一致しなかった研究（Hensley 2025, Fig.1）</h2>
@@ -175,6 +218,14 @@
     <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Hensley MK, Sayed K, Haidar G, et al. Rapid Metagenomic Sequencing of Bronchoalveolar Lavage Fluid for Diagnosis of Infection in Patients With Hematologic Malignancies and Pulmonary Complications. <i>CHEST Pulmonary</i> 2025;3(4):100173. DOI: 10.1016/j.chpulm.2025.100173（PMC12875665）。Hogan CA, Yang S, Garner OB, et al. <i>Clin Infect Dis</i> 2021;72(2):239–245. DOI: 10.1093/cid/ciaa035</p>
   </div>
 
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_dh_1.png" alt="模式図：BALの陽性一致率6.7%" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>BALでの陽性一致率は6.7%（従来検査で陽性のうち、NGSも一致した割合）</figcaption></figure>
+    <figure><img src="assets/schem_dh_2.png" alt="模式図：病態群別の一致・不一致" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>グループ別内訳。真菌9件で一致ゼロ</figcaption></figure>
+    <figure><img src="assets/schem_dh_3.png" alt="模式図：BALと髄液の数字の対照" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>物差しの違う2つの数字。同じ技術でも検体で結論が変わる</figcaption></figure>
+    <figure><img src="assets/schem_dh_4.png" alt="模式図：真菌群の一致区間の拡大" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>真菌の列だけ拡大しても、一致区間は両方法とも無い</figcaption></figure>
+  </div>
+
   <h2>難解な図②：「検出の次」を全部やるFig.3</h2>
   <figure>
     <div class="figwrap">
@@ -185,6 +236,16 @@
     <figcaption><span class="tag">論文の図</span>Fig.3：追加のメタゲノムNGS解析。A＝HIV-1の薬剤耐性予測、B＝エンテロウイルスの型判定、C＝ウイルスの縦断追跡、D＝16S全長による種同定、E＝耐性遺伝子、F＝報告閾値未満の病原体リード</figcaption>
     <p class="legend"><b>1</b> 曲線の層（A・B）：緑の線＝リファレンスゲノムのどこがどれだけ読めたか（カバレッジ）、紫の線＝どれだけ一致したか（同一性）。HIV-1ではゲノム全体が組み上がり、抗ウイルス薬への耐性予測まで進めた　<b>2</b> 位置づけの層（D）：16S rRNA遺伝子の全長を組み立てて系統樹に置くと、近縁で区別が難しい <i>S. mitis</i> と <i>S. pneumoniae</i> を分けられた。「何かいる」から「正確に誰か」への一歩</p>
   </figure>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_d3_1.png" alt="模式図：HIV-1のカバレッジと同一性" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>HIV-1。緑（量）はギザギザ、紫（同一性）は高いまま</figcaption></figure>
+    <figure><img src="assets/schem_d3_2.png" alt="模式図：薬剤耐性zスコア" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>薬剤zスコア。最大はNVPの1.00（閾値ではなく最大値）</figcaption></figure>
+    <figure><img src="assets/schem_d3_3.png" alt="模式図：コクサッキーウイルスB5のカバレッジと同一性" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>コクサッキーB5。量は山なりに消え、同一性は後半も70〜90%を保つ</figcaption></figure>
+    <figure><img src="assets/schem_d3_5.png" alt="模式図：S. mitisの種同定（系統樹）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>対象株（青い＊）はS. mitisの群の中。近縁のS. pneumoniaeではない</figcaption></figure>
+    <figure><img src="assets/schem_d3_4.png" alt="模式図：MWポリオーマウイルスの縦断追跡" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>原図Cは表の形。入院のたびに244→16→0と12（数値は原図の表のまま）</figcaption></figure>
+    <figure><img src="assets/schem_d3_6.png" alt="模式図：報告閾値未満のリード（概念図）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>原図Fの概念図。報告閾値の下にも病原体はいる（M. bovis、Astrovirus MLB2）</figcaption></figure>
+  </div>
 
   <h2 class="cmp">対照④：同じ2本の曲線の実物（Miller 2019, Fig.2）</h2>
   <figure>
@@ -201,6 +262,14 @@
       <li><b>ずれる点。</b>Millerの図は「検出できた1例」の画面であり、Wilson Fig.3Fのように閾値未満で報告されなかったリードはここには出てこない。線がまばらで同一性が沈む形は、量が足りない・混入を疑う形として、実物の対極にある。</li>
     </ul>
     <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Miller S, Naccache SN, Samayoa E, et al. Laboratory validation of a clinical metagenomic sequencing assay for pathogen detection in cerebrospinal fluid. <i>Genome Res</i> 2019;29(5):831–842. DOI: 10.1101/gr.238170.118（PMC6499319、CC BY-NC 4.0）</p>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_dm_1.png" alt="模式図：SURPIviz画面の4部構成" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>図は4部構成。表→ヒートマップ→曲線→臨床レポート</figcaption></figure>
+    <figure><img src="assets/schem_dm_2.png" alt="模式図：カバレッジと同一性の曲線（拡大）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>曲線の拡大。同一性が高い区間は2か所ある</figcaption></figure>
+    <figure><img src="assets/schem_dm_3.png" alt="模式図：同一性の線だけを抽出" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>紫だけ抜くと、90%の線との関係が見える</figcaption></figure>
+    <figure><img src="assets/schem_dm_4.png" alt="模式図：同定を支持する区間" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>同定を強く支持する区間＝高い同一性と深いカバレッジが重なる場所</figcaption></figure>
   </div>
 
   <div class="gossip"><b>「閾値」が隠した6件と、混入した3件：</b>NGSが見逃した「病原体量が低い」8件のうち、細菌・真菌の6病原体はリード自体は検出されていた。だが環境菌の混入と区別するため事前に決めた報告閾値に届かず、「陽性」として報告されなかった。逆に、報告された側にも不一致検証で偽陽性と分かった3件（pantoea、黄色ブドウ球菌、B群レンサ球菌）があり、環境や常在菌の混入が原因だった。広く読む検査は、「拾いすぎ」と「捨てすぎ」の綱引きそのものでもある。</div>
@@ -263,7 +332,7 @@
     <span>次は全く別の分野で視野を広げて</span>
   </div>
 
-  <p class="src">出典：Wilson MR, et al. N Engl J Med 2019;380:2327–2340（DOI 10.1056/NEJMoa1803396、PMC6764751の全文で数字を確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。改訂版について：初版にあった、生成模式図による図の「対照」「要素抽出」の節と、動機の連鎖をたどる節は、読者の評価を受けて削除した。改訂版の図の解読は、実在する別論文の実物の図（Benoit et al. Nat Med 2024、Hensley et al. CHEST Pulmonary 2025、Miller et al. Genome Res 2019、いずれもPMC公開・ライセンス明記のもの）を、元の図と同じ形式のまま並べ、対応関係を文章で示す方法に置き換えた。工程の場面を描く生成画像（帯A・B）は、図の説明ではなく作業風景の補完として残した。事実と数字は各原典で検証したものだけを掲載している。</p>
+  <p class="src">出典：Wilson MR, et al. N Engl J Med 2019;380:2327–2340（DOI 10.1056/NEJMoa1803396、PMC6764751の全文で数字を確認）。論文の図は全体のまま掲載し、番号バッジと対応表で案内した。改訂版について：初版にあった、生成模式図による図の「対照」「要素抽出」の節と、動機の連鎖をたどる節は、読者の評価を受けて削除した。改訂版の図の解読は、実在する別論文の実物の図（Benoit et al. Nat Med 2024、Hensley et al. CHEST Pulmonary 2025、Miller et al. Genome Res 2019、いずれもPMC公開・ライセンス明記のもの）を、元の図と同じ形式のまま並べ、対応関係を文章で示す方法に置き換えた。工程の場面を描く生成画像（帯A・B）は、図の説明ではなく作業風景の補完として残した。事実と数字は各原典で検証したものだけを掲載している。第3版では、各図の骨格と「どこを見るべきか」を示す模式図を、論文に印刷された実データから作図して「第3層」として追加した。掲載した模式図はすべて、ChatGPTの別セッション（新規の文脈）で原図と並べてレビューを受け、原図の形式と具体的な値の理解に役立つと判定されたものだけである。</p>
 </div>
 </body>
 </html>
