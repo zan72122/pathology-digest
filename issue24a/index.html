@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第24回 番外編｜同じ数字、違う顔（その7） — 図の形式で読みが変わる</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 6px; padding-left: 9px; border-left: 5px solid #34556b; }
+  .ds { font-size: 13px; color:#555; margin-bottom: 10px; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#66707a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第24回 番外編</div>
+  <h1>同じ数字、違う顔（その7）<br>— 図の形式で読みが変わる</h1>
+  <p class="cite">使う数字は第24回（Elmore JG, et al. <i>BMJ</i> 2017、メラノサイト病変の診断の正確さと再現性）と対照研究（Elmore 2015 乳腺／Corona 1996／Scolyer 2003／Niebling 2013／GEM 2021）のものだけ。同じデータを、医学論文でよく見る別の形式に描き直した50形式の練習帳。これは元の論文の主張ではなく、「形式の読み方」のページ。ものの見方は3つ — ①大きく見える／小さく見える、②有意差があるように見える／ないように見える、③誌面の場所取りと注釈の付けやすさ。架空で作った図（形式41・42）には、図中に赤字で「架空のデータで作図（形式の見本）」と書いてある。行列から割り算で求めた値（形式18・36・38・39など）は「算出」と明記した。</p>
+
+  <h2>正確さの顔ぶれ（形式1〜10）</h2>
+  <div class="schem">
+    <figure><img src="assets/f01.png" alt="形式1 棒グラフ（基本形）" loading="lazy" decoding="async"><figcaption><span class="tag">形式1</span>棒グラフ（基本形）。正確さの基本形。まずこの形が基準。</figcaption></figure>
+    <figure><img src="assets/f02.png" alt="形式2 軸を切った棒グラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式2</span>軸を切った棒グラフ。軸を20%から始めると、II（25%）の棒がほぼ消え、Iとの差が実際以上に大きく見える。</figcaption></figure>
+    <figure><img src="assets/f03.png" alt="形式3 横棒グラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式3</span>横棒グラフ。ラベルが長い日本語では横棒の方が読みやすい。値の順序は縦棒と同じ。</figcaption></figure>
+    <figure><img src="assets/f04.png" alt="形式4 ロリポップ" loading="lazy" decoding="async"><figcaption><span class="tag">形式4</span>ロリポップ。棒の面積が消え、値そのものに目が行く。面積で大小を感じる効果は弱まる。</figcaption></figure>
+    <figure><img src="assets/f05.png" alt="形式5 ドット＋95%CI" loading="lazy" decoding="async"><figcaption><span class="tag">形式5</span>ドット＋95%CI。不確かさを一緒に描く形。II〜IVのCIは重ならず、差は偶然では説明しにくい。</figcaption></figure>
+    <figure><img src="assets/f06.png" alt="形式6 不一致率のフォレストプロット" loading="lazy" decoding="async"><figcaption><span class="tag">形式6</span>不一致率のフォレストプロット。「合わない方」を主役にする描き方。結論の印象が反転する。</figcaption></figure>
+    <figure><img src="assets/f07.png" alt="形式7 円グラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式7</span>円グラフ。集団推定の3分割。面積と角度で読むため、8.0%と9.2%の区別は苦手。</figcaption></figure>
+    <figure><img src="assets/f08.png" alt="形式8 ドーナツ" loading="lazy" decoding="async"><figcaption><span class="tag">形式8</span>ドーナツ。円と同じ情報。中心の空白は飾りで、読み取り精度は変わらない。</figcaption></figure>
+    <figure><img src="assets/f09.png" alt="形式9 ワッフル（集団の確認率）" loading="lazy" decoding="async"><figcaption><span class="tag">形式9</span>ワッフル（集団の確認率）。100個のマスで数える形。82.8%が「83件」と体感できる。</figcaption></figure>
+    <figure><img src="assets/f10.png" alt="形式10 ワッフル（クラスII）" loading="lazy" decoding="async"><figcaption><span class="tag">形式10</span>ワッフル（クラスII）。同じ形式で25%。形式が同じだと、数字の落差がそのまま届く。</figcaption></figure>
+  </div>
+  <h2>行列の顔ぶれ（形式11〜20）</h2>
+  <div class="schem">
+    <figure><img src="assets/f11.png" alt="形式11 ツリーマップ風" loading="lazy" decoding="async"><figcaption><span class="tag">形式11</span>ツリーマップ風。240例の構成。Iが25例しかないことが面積で分かる。</figcaption></figure>
+    <figure><img src="assets/f12.png" alt="形式12 100%積み上げ棒" loading="lazy" decoding="async"><figcaption><span class="tag">形式12</span>100%積み上げ棒。構成比の比較専用の形。研究と実臨床で「同じ病気の集まり」に見えないほど違う。</figcaption></figure>
+    <figure><img src="assets/f13.png" alt="形式13 行ごとの100%積み上げ" loading="lazy" decoding="async"><figcaption><span class="tag">形式13</span>行ごとの100%積み上げ。行列の各行を100%に直すと、ずれの向き（下向きが多い）が見える。</figcaption></figure>
+    <figure><img src="assets/f14.png" alt="形式14 ヒートマップ（件数）" loading="lazy" decoding="async"><figcaption><span class="tag">形式14</span>ヒートマップ（件数）。Table 5の件数そのもの。843という大きなずれが色で飛び込んでくる。</figcaption></figure>
+    <figure><img src="assets/f15.png" alt="形式15 ヒートマップ（行%）" loading="lazy" decoding="async"><figcaption><span class="tag">形式15</span>ヒートマップ（行%）。分母を行ごとに揃えた版。対角線の薄さが中間クラスの弱さ。</figcaption></figure>
+    <figure><img src="assets/f16.png" alt="形式16 ヒートマップ（再現性）" loading="lazy" decoding="async"><figcaption><span class="tag">形式16</span>ヒートマップ（再現性）。Table 3の件数。自分相手でも対角線は太くない。</figcaption></figure>
+    <figure><img src="assets/f17.png" alt="形式17 モザイクプロット" loading="lazy" decoding="async"><figcaption><span class="tag">形式17</span>モザイクプロット。幅＝症例数、高さ＝内訳。症例数の偏りと判定の散らばりを同時に描ける。</figcaption></figure>
+    <figure><img src="assets/f18.png" alt="形式18 フロー集約（サンキー風）" loading="lazy" decoding="async"><figcaption><span class="tag">形式18</span>フロー集約（サンキー風）。8,976件を「一致／過小／過大」の3出口に集約。過小（低い方へのずれ）が過大より多い。</figcaption></figure>
+    <figure><img src="assets/f19.png" alt="形式19 スロープグラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式19</span>スロープグラフ。自己一致から同僚一致へ、全クラスで下がる。落ち幅はIII・IVが大きい。</figcaption></figure>
+    <figure><img src="assets/f20.png" alt="形式20 ダンベル" loading="lazy" decoding="async"><figcaption><span class="tag">形式20</span>ダンベル。2点の距離が「他人とやると増えるずれ」。IIは点が重なる（元々低い）。</figcaption></figure>
+  </div>
+  <h2>比較の顔ぶれ（形式21〜30）</h2>
+  <div class="schem">
+    <figure><img src="assets/f21.png" alt="形式21 群棒グラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式21</span>群棒グラフ。自己と同僚を並べる標準形。スロープより落ち幅は目立たない。</figcaption></figure>
+    <figure><img src="assets/f22.png" alt="形式22 折れ線プロファイル" loading="lazy" decoding="async"><figcaption><span class="tag">形式22</span>折れ線プロファイル。クラスは連続量ではないので、線でつなぐと「推移」の錯覚が出る。注意の見本。</figcaption></figure>
+    <figure><img src="assets/f23.png" alt="形式23 レーダーチャート" loading="lazy" decoding="async"><figcaption><span class="tag">形式23</span>レーダーチャート。形の印象は強いが、面積は値の順序で変わる。正確な比較には不向き。</figcaption></figure>
+    <figure><img src="assets/f24.png" alt="形式24 面グラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式24</span>面グラフ。実臨床の構成。Iの山が支配的で、他は地平線に張り付く。</figcaption></figure>
+    <figure><img src="assets/f25.png" alt="形式25 バブルチャート" loading="lazy" decoding="async"><figcaption><span class="tag">形式25</span>バブルチャート。頻度×正確さ×症例数。実臨床で多いIは正確で、IIは頻度も正確さも中途半端。</figcaption></figure>
+    <figure><img src="assets/f26.png" alt="形式26 散布図（自己 vs 同僚）" loading="lazy" decoding="async"><figcaption><span class="tag">形式26</span>散布図（自己 vs 同僚）。全点が対角線より上＝他人との一致は必ず自分との一致以下。</figcaption></figure>
+    <figure><img src="assets/f27.png" alt="形式27 差のプロット（Bland-Altman風）" loading="lazy" decoding="async"><figcaption><span class="tag">形式27</span>差のプロット（Bland-Altman風）。自己−同僚の差の平均は約+9ポイント。実データから算出した差だけを使う形。</figcaption></figure>
+    <figure><img src="assets/f28.png" alt="形式28 ファンネル風" loading="lazy" decoding="async"><figcaption><span class="tag">形式28</span>ファンネル風。解釈件数が多いクラスでも正確さは上がらない。件数と正確さは無関係に見える。</figcaption></figure>
+    <figure><img src="assets/f29.png" alt="形式29 CIの幅の比較" loading="lazy" decoding="async"><figcaption><span class="tag">形式29</span>CIの幅の比較。CIの幅はクラスによらず4〜7ポイント。正確さの差はサンプル不足では説明できない。</figcaption></figure>
+    <figure><img src="assets/f30.png" alt="形式30 対数軸" loading="lazy" decoding="async"><figcaption><span class="tag">形式30</span>対数軸。187人と327,072件を同じ画面に置くには対数軸が要る。棒の長さの直感は失われる。</figcaption></figure>
+  </div>
+  <h2>人と時間の顔ぶれ（形式31〜40）</h2>
+  <div class="schem">
+    <figure><img src="assets/f31.png" alt="形式31 タイムライン" loading="lazy" decoding="async"><figcaption><span class="tag">形式31</span>タイムライン。再現性の測定には「8か月」という時間の設計が要る。</figcaption></figure>
+    <figure><img src="assets/f32.png" alt="形式32 フローチャート" loading="lazy" decoding="async"><figcaption><span class="tag">形式32</span>フローチャート。301人→118人。参加者の目減りも研究の現実。</figcaption></figure>
+    <figure><img src="assets/f33.png" alt="形式33 アイコン配列" loading="lazy" decoding="async"><figcaption><span class="tag">形式33</span>アイコン配列。69%が「緊張する」。ワッフルの人物版。</figcaption></figure>
+    <figure><img src="assets/f34.png" alt="形式34 人物像の棒グラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式34</span>人物像の棒グラフ。96%が難しいと感じ、86%が自信がある——この同居がこの領域の素顔。</figcaption></figure>
+    <figure><img src="assets/f35.png" alt="形式35 スモールマルチプル" loading="lazy" decoding="async"><figcaption><span class="tag">形式35</span>スモールマルチプル。同じ軸・同じ形式を並べる。小さいのに比較は正確。</figcaption></figure>
+    <figure><img src="assets/f36.png" alt="形式36 表そのもの" loading="lazy" decoding="async"><figcaption><span class="tag">形式36</span>表そのもの。過大・過小はTable 5の件数から算出。図にしない勇気も形式の1つ。</figcaption></figure>
+    <figure><img src="assets/f37.png" alt="形式37 スロープ（構成の変化）" loading="lazy" decoding="async"><figcaption><span class="tag">形式37</span>スロープ（構成の変化）。研究構成から実臨床構成へ、Iだけが跳ね上がる。</figcaption></figure>
+    <figure><img src="assets/f38.png" alt="形式38 発散棒グラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式38</span>発散棒グラフ。過小は左、過大は右。II〜IVは左（過小）へ大きく偏る。</figcaption></figure>
+    <figure><img src="assets/f39.png" alt="形式39 積み上げ棒（一致・過大・過小）" loading="lazy" decoding="async"><figcaption><span class="tag">形式39</span>積み上げ棒（一致・過大・過小）。緑の割合が正確さ。III・IVでは半分以下。</figcaption></figure>
+    <figure><img src="assets/f40.png" alt="形式40 ウォーターフォール風" loading="lazy" decoding="async"><figcaption><span class="tag">形式40</span>ウォーターフォール風。集団の100件の行き先。過大と過小がほぼ同じ大きさで残る。</figcaption></figure>
+  </div>
+  <h2>集団と対照の顔ぶれ（形式41〜50）</h2>
+  <div class="schem">
+    <figure><img src="assets/f41.png" alt="形式41 生存曲線の見本" loading="lazy" decoding="async"><figcaption><span class="tag">形式41</span>生存曲線の見本。この研究に生存データはない。形式の見本としてだけ描く（数値は架空）。</figcaption></figure>
+    <figure><img src="assets/f42.png" alt="形式42 ROC曲線の見本" loading="lazy" decoding="async"><figcaption><span class="tag">形式42</span>ROC曲線の見本。この研究はROCを報告していない。形式の見本（数値は架空）。</figcaption></figure>
+    <figure><img src="assets/f43.png" alt="形式43 累積棒グラフ" loading="lazy" decoding="async"><figcaption><span class="tag">形式43</span>累積棒グラフ。実臨床ではIまでで83.1%。「全体の正確さ」が高く見える理由がここにある。</figcaption></figure>
+    <figure><img src="assets/f44.png" alt="形式44 パレート図" loading="lazy" decoding="async"><figcaption><span class="tag">形式44</span>パレート図。不一致の件数はIII（1,339件）とIV（1,241件）に集中する。</figcaption></figure>
+    <figure><img src="assets/f45.png" alt="形式45 範囲の帯" loading="lazy" decoding="async"><figcaption><span class="tag">形式45</span>範囲の帯。診断名の数：平均10、SD 4、範囲2–21。点と帯だけで要約統計量を描く形。</figcaption></figure>
+    <figure><img src="assets/f46.png" alt="形式46 タイルグリッド" loading="lazy" decoding="async"><figcaption><span class="tag">形式46</span>タイルグリッド。240例を1マス1例で。研究の症例構成の偏りが一目で分かる。</figcaption></figure>
+    <figure><img src="assets/f47.png" alt="形式47 対照研究との群棒" loading="lazy" decoding="async"><figcaption><span class="tag">形式47</span>対照研究との群棒。乳腺研究（Elmore 2015）との対応比較。皮膚のIIIと乳腺のDCISの差が際立つ。</figcaption></figure>
+    <figure><img src="assets/f48.png" alt="形式48 κ・ICCの棒" loading="lazy" decoding="async"><figcaption><span class="tag">形式48</span>κ・ICCの棒。測る仕事の一致は高い。%と混同しないよう軸に明記する形。</figcaption></figure>
+    <figure><img src="assets/f49.png" alt="形式49 ステップ図" loading="lazy" decoding="async"><figcaption><span class="tag">形式49</span>ステップ図。自分の判定の確認率。IIで一段落ちる段差が見える。</figcaption></figure>
+    <figure><img src="assets/f50.png" alt="形式50 集団推定の対比" loading="lazy" decoding="async"><figcaption><span class="tag">形式50</span>集団推定の対比。格下げ16%と格上げ0.5%。非対称さが患者への影響の偏りを決める。</figcaption></figure>
+  </div>
+
+  <details>
+    <summary>図を読むチェックリスト（この回の数字で）</summary>
+    <ul>
+      <li>軸は0から始まっているか（形式02のように切ると、25%の棒が消えかける）。</li>
+      <li>分母は何か。研究の240例の構成と、実臨床の構成はまったく違う（形式12・37・43）。「全体82.8%」は分母の置き換えの結果である。</li>
+      <li>エラーバーはSDか、SEか、95%CIか。形式29のとおりCIの幅が似ていれば、差は精度不足では説明できない。</li>
+      <li>面積で読ませる形式（円・ドーナツ・レーダー）は、長さで読む形式（棒・ロリポップ）より区別が苦手（形式07・08・23）。</li>
+      <li>行列は件数で見るか、行%で見るかで、見えるものが変わる（形式14・15）。</li>
+      <li>%とκ・ICCを同じ軸に混ぜない（形式48）。</li>
+      <li>「算出」「推定」「架空」の表示があるか。ない図は、原典の印刷値だけから描かれているはずのもの。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>形式で読みが変わることが実感できた</span>
+    <span>役に立った形式があった</span>
+    <span>多すぎて流し見した</span>
+    <span>本編の方が大事</span>
+  </div>
+
+  <p class="src">出典：Elmore JG, Barnhill RL, Elder DE, et al. Pathologists' diagnosis of invasive melanoma and melanocytic proliferations: observer accuracy and reproducibility study. <i>BMJ</i> 2017;357:j2813（DOI: 10.1136/bmj.j2813、PMCID PMC5485913）。対照：Elmore JG, et al. <i>JAMA</i> 2015;313(11):1122–1132（乳腺、値は印刷値のみ引用）。Corona R, et al. <i>J Clin Oncol</i> 1996（PMID: 8648377）、Scolyer RA, et al. <i>Am J Surg Pathol</i> 2003;27:1571–1576、Niebling MG, et al. <i>Ann Surg Oncol</i> 2013;20:3969–3975、GEM study <i>JAAD Int</i> 2021（PMCID PMC8362323）のκ・ICCは要旨の印刷値のみ引用。全図はプログラム作図。形式41・42は架空データの形式見本で、図中にその旨を赤字で明記した。形式18・27・36・38・39・44の値は、原典の行列（Table 3・5）の印刷件数からの算出値。</p>
+</div>
+</body>
+</html>
