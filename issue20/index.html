@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第20回｜水滴を触れさせると10秒で分かる — 手術室に質量分析を持ち込んだペン</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  h2.cmp { border-left-color:#6b4a2e; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.cmp { background:#6b4a2e; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .corr { background:#f7efe4; border:1px solid #e0cdaa; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:12px; }
+  .corr b { color:#6b4a2e; }
+  .corr ul { margin:6px 0 2px 18px; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  .tag.sch { background:#66707a; }
+  .schemhead { font-size:13px; font-weight:700; color:#66707a; letter-spacing:.05em; margin:16px 0 8px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第20回</div>
+  <h1>水滴を触れさせると10秒で分かる<br>— 手術室に質量分析を持ち込んだペン</h1>
+  <p class="cite">Zhang J, Rector J, Lin JQ, et al. <i>Sci Transl Med</i> 2017;9(406):eaan3968（Nondestructive tissue analysis for ex vivo and in vivo cancer diagnosis using a handheld mass spectrometry system）</p>
+
+  <p style="font-size:15px; margin-bottom:16px;">ペン先から純水の液滴を出し、組織に3秒触れるだけで分子の「指紋」を読み、癌かどうかを10秒以内に返す。4臓器253検体で感度96.4%・特異度96.2%。ただし判定の土台は、病理医の診断で作るスペクトルのライブラリだった。</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">触れて3秒、答えは10秒以内 — ただし「正解ライブラリ」が本体</text>
+      <rect x="40" y="52" width="170" height="92" fill="#34556b"/><text x="56" y="80" font-size="13" font-weight="700" fill="#fff">①速さと非破壊</text><text x="56" y="102" font-size="12" fill="#fff">純水の液滴4–10µL、接触3秒</text><text x="56" y="122" font-size="12" fill="#fff">感度96.4・特異度96.2（253件）</text>
+      <rect x="230" y="52" width="170" height="92" fill="#2e86ab"/><text x="246" y="80" font-size="13" font-weight="700" fill="#fff">②正解は病理医が作る</text><text x="246" y="102" font-size="12" fill="#fff">281件中28件を異質性で除外</text><text x="246" y="122" font-size="12" fill="#fff">ライブラリの質＝病理診断の質</text>
+      <rect x="420" y="52" width="170" height="92" fill="#c0392b"/><text x="436" y="80" font-size="13" font-weight="700" fill="#fff">③in vivoはマウスまで</text><text x="436" y="102" font-size="12" fill="#fff">本論文はヌードマウス3匹</text><text x="436" y="122" font-size="12" fill="#fff">ヒト術中は2021年（一致93.8%）</text>
+      <text x="40" y="170" font-size="12.5">ペンの先より後ろ — 大型の質量分析計と、病理診断で作るライブラリが、この技術の実体だった</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：水滴で組織表面の分子を拾い、質量分析の指紋で癌と正常を分ける。速く、組織も残る。だが分類器の性能はライブラリ次第で、その正解付けと検体の選別は病理医の仕事だった。そして「生体内で使えた」は、この論文ではマウスの話である</figcaption>
+  </figure>
+
+  <h2>論文が飛ばす間：ペン先から答えまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="ペン先を組織に触れる" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A1：ペン先を組織に触れる</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="水滴が表面の分子を取り込む" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A2：水滴が表面の分子を取り込む</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="チューブを通って質量分析計へ" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A3：チューブを通って質量分析計へ</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="スペクトルが画面に出る" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A4：スペクトルが画面に出る</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="数秒で判定が返る" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A5：数秒で判定が返る</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>論文が始点と終点しか見せない工程の間を埋めたもの。実際はフットペダルで開始し、液滴は1.5mのチューブを伝ってカート上のOrbitrapへ届く。サンプリングからスペクトル取得まで全工程で10秒以内</p>
+
+  <h2>図①：装置 — ペンとカートとフットペダル（Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：MasSpec Penのシステム。A＝全体像（手持ちデバイス、Orbitrapとシリンジポンプのカート、チューブ、フットペダル）、B＝ペンの模式図（3流路）、C＝先端断面の時間経過</figcaption>
+    <p class="legend">用語：PDMS＝シリコーンゴムの一種。ペン先は3DプリントしたPDMS製で使い捨て。溶媒はエタノール混合液ではなく純水が選ばれた（生体適合性のため）。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A システム全体</b><br>ペンは手持ちだが、本体はカート上のOrbitrapとシリンジポンプ。引き金はフットペダルで、Arduinoで自動化されている。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>B ペンの3流路</b><br>(1)水の入口、(2)ガス（N₂・CO₂・空気、10psi未満）、(3)液滴の出口。先端リザーバ径は1.5–5.0mm。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>C 時間経過</b><br>t=0/2/3秒の断面。液滴が組織表面で分子を抽出し、リザーバ(4)に溜まってからMSへ送られる。接触時間は1・3・5秒を比べて3秒に決まった。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1_1.png" alt="模式図：装置の時間軸" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>装置の時間軸。<b>勘所：</b>論文に印刷された時間は「接触3秒」と「全体10秒以内」だけ。残りは液滴の輸送と測定が占める</figcaption></figure>
+  </div>
+
+  <h2>図②：スペクトルで組織が分かれる（Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：甲状腺切片のスペクトル。A＝正常甲状腺（平均 n=5）、B＝乳頭癌PTC（平均 n=4）。どちらもH&Eのインセット付き</figcaption>
+    <p class="legend">用語：m/z＝質量/電荷比（分子の「重さ」の目盛り）。PI＝ホスファチジルイノシトール（脂質の一種）。1本のスペクトル全体が、その組織の「指紋」になる。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A 正常甲状腺</b><br>最強ピークはヨウ素（m/z 126.904）。アスコルビン酸175.024、グルタミン145.050といった小分子が目立つ。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>B PTC</b><br>脂質の領域（m/z 700–920）が豊かになり、PI(38:4) 885.550が最強ピークに。Cer(34:1)+Cl 572.481も見える。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>読み方</b><br>単一のマーカーではなく、指紋全体の濃淡のパターンで分ける。だからこそ、後段の統計（LassoとPCA）が要る。</div>
+  </div>
+
+  <h2>図③：触っても、組織は壊れない（Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：非破壊性の実証。A＝肺腺癌検体の分析前・中・後の写真と400µm拡大インセット、B＝そのスペクトル</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A 前・中・後</b><br>分析した場所を拡大しても肉眼的な損傷は見えない（スケールバー2mm）。測った後も組織は残り、通常の病理検査に回せる。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>B スペクトル</b><br>PI(38:4) 885.548が100%、PE(P-36:4) 722.511、アスコルビン酸175.023。薄切切片（16µm）でも測れており、基礎検証ではマウス脳でDESIとのスペクトル類似度0.9だった。</div>
+  </div>
+
+  <h2>図④：4臓器とも「癌と正常」が分かれた（Fig.4）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：4臓器の3次元PCAスコアプロット。中央の人体シルエットから各臓器へ。乳腺45患者・甲状腺56・卵巣57・肺は図中に96と印刷</figcaption>
+    <p class="legend">用語：PCA＝主成分分析。何百ものピークの情報を、違いが最も大きく見える軸（PC1・PC2・PC3）に圧縮する手法。点は1検体ずつで、色が正常と癌を分ける。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>寄与率の差</b><br>PC1–3で説明できる分散は卵巣87%が最高、乳腺77%、甲状腺69%、肺51%が最低。肺は情報が軸に乗り切らず、点の重なりも大きい。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>甲状腺の構図</b><br>「癌」側には良性の濾胞腺腫（FTA 11件）と乳頭癌（PTC 18件）が一緒に入っている。正常27件との対比で読む図。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>肺の人数の謎</b><br>図と性能の段落では肺96人だが、本文の内訳列挙では95人（合計253と整合）。論文の中で一致していない（数字の倉庫に明記）。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1_2.png" alt="模式図：コホートの流れ" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>コホートの流れ。<b>勘所：</b>253人の出所。解析の前に、病理医による28件の除外がある</figcaption></figure>
+    <figure><img src="assets/schem_s2_2.png" alt="模式図：PCAの骨格" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>PCAの骨格。<b>勘所：</b>PC1–3の寄与率は卵巣87%が最高・肺51%が最低。原図では肺と甲状腺で点の重なりが大きい（この模式図の点は分かりやすく離してある）</figcaption></figure>
+  </div>
+
+  <h2>性能：Table 1を一枚の模式図に</h2>
+  <figure>
+    <img src="assets/schem_s2_1.png" alt="模式図：性能マトリクス（Table 1）" loading="lazy" decoding="async">
+    <figcaption><span class="tag sch">模式図（実データから作図）</span>Table 1の性能マトリクスを並べ直したもの。検証はLasso分類器によるleave-one-patient-out（患者を1人ずつ抜く交差検証）</figcaption>
+  </figure>
+
+  <div class="formula">
+    <span class="f">全体（253検体）：感度 96.4% ／ 特異度 96.2% ／ 正確度 96.3%</span><br>
+    <small>臓器別は乳腺 87.5／100／95.6（AUC 1.00）、HGSC 100／89.7／94.7（AUC 0.98）、肺 97.9／95.7／96.8（AUC 0.97）。甲状腺は正確度のみ公表（PTC 97.8%、FTA 94.7%）。<b>勘所：</b>乳腺は感度87.5%と4臓器で一番低いのにAUCは1.00。AUCは閾値を動かした全体の性能で、一つの閾値での感度とは別物である。</small>
+  </div>
+
+  <h2>図⑤：断端で試す — 混ざった領域はどうなる（Fig.5）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig5.jpg" alt="論文Fig.5" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.5：HGSCを含む切除検体の断端テスト。A＝5領域に分けた組織写真と領域3のH&Eインセット、B＝領域1・3・5のスペクトル、C＝判定表</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A 5領域の地図</b><br>先端1.5mmで5領域を測定。領域3は間質と癌が約50/50に混ざった場所（H&Eインセット）。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>B スペクトルの濃淡</b><br>領域1（正常間質）は乏しく、領域5（癌）が最も豊富。混合の領域3はその中間の濃さ。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>C 判定は5/5一致</b><br>独立テストとして分類し、全領域が病理と一致。第2の混合検体でも同様だった（補足図S10）。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s3_1.png" alt="模式図：断端5領域の判定表" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>断端5領域の判定表。<b>勘所：</b>間質と癌が約50%ずつの領域3がCancerに倒れた。境界の混ざり方への答えが、この論文の実務的な売りである</figcaption></figure>
+  </div>
+
+  <h2>図⑥：in vivoは、ここではマウス（Fig.6）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig6.jpg" alt="論文Fig.6" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.6：マウスでのin vivo測定。A＝腫瘍を移植したヌードマウスの分析前・中・後、B＝正常と腫瘍のスペクトル比較（m/z 500–1000）</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A 条件</b><br>BT474（HER2陽性ヒト乳癌細胞）をヌードマウス皮下に移植し、約250mm³（4週間）で測定。腫瘍表面・部分切除後の芯部・隣接正常組織の3か所。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>B スペクトル</b><br>正常はm/z 687.516が支配的、腫瘍は885.549（PI(38:4)）と615.169が支配的で、明瞭に分離した。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>損傷なし</b><br>肉眼的・組織学的な損傷はなく、動物の健康への影響もなし。ただしn=3で、ヒトの手術ではない。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s3_2.png" alt="模式図：in vivoの範囲" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>in vivoの範囲。<b>勘所：</b>「手術中に使えた」は本論文ではマウスまで。ヒト術中の初報告は4年後のKing et al.（PNAS 2021）である</figcaption></figure>
+  </div>
+
+  <h2 class="cmp">対照①：同じ形式 — 独立検証では92%台に（Sans 2019, Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_sans.jpg" alt="Sans et al. 2019 Fig.3" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.3（Sans et al.）：卵巣癌でのLasso分類性能を、訓練・検証・テストの3セットに分けて示すフローチャート</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Zhang 2017との対応と、結論の温度差</b>
+    <ul>
+      <li><b>同じ物差し、分け方が違う。</b>2017年論文の検証はleave-one-patient-outだけだった。続報は訓練／検証／テストに分け、独立したテストセットで測り直した。</li>
+      <li><b>独立テストでは下がる。</b>HGSC vs 正常卵巣（N=131）は訓練（N=60）で正確度98.3%、検証（N=19）で100%、テスト（N=52）では92.3%（感度91.7・特異度92.9）。100%は独立テストでは保たなかった。</li>
+      <li><b>臨床側の数字。</b>HGSCの臨床感度96.7%・特異度95.7%（n=131）。安価なリニアイオントラップでも、HGSC vs 正常卵巣は感度・特異度とも100%だった（n=40）。</li>
+      <li><b>バッチ効果の実例。</b>2017年モデル（バッチ1のみで訓練）を新しいバッチの検体に当てると特異度は75.0%まで低下した。バッチを混ぜて再訓練すると改善した。装置と時期が変われば、ライブラリは作り直しになる。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Sans M, Zhang J, Lin JQ, et al. Performance of the MasSpec Pen for Rapid Diagnosis of Ovarian Cancer. <i>Clin Chem</i> 2019;65(5):674–683. DOI: 10.1373/clinchem.2018.299289（PMC7433751、著者原稿。図は全体のまま掲載）</p>
+  </div>
+
+  <h2 class="cmp">対照②：祖先は「煙」を読んだ — iKnife（Balog 2013）</h2>
+  <div class="corr">
+    <b>※ iKnifeの図そのものは有料で入手できなかったため、ここでは数字のみで対照する。</b>
+    <ul>
+      <li><b>原理の違い。</b>iKnife（REIMS）は電気メスで切る時に出る「煙」を吸引して読む。切開と同時に測れる代わりに、組織は蒸発する（破壊的）。MasSpec Penはそれを水滴による非破壊の抽出に置き換えた、後継の発想である。</li>
+      <li><b>ライブラリの規模。</b>302患者から2,933エントリ（癌1,624＋非癌1,309）を構築。同定されたイオン種は199（m/z 600–900）。</li>
+      <li><b>in vivoの成績。</b>81患者・864スペクトルで、感度97.7%・特異度96.5%。患者単位では術中同定が術後病理と81例全例一致したと要旨にある一方、本文のスペクトル／症例レベルの一致は96.2%で、水準を分けて読む必要がある。</li>
+      <li><b>速さ。</b>音声・映像フィードバックまで含めて約0.7–2.5秒。術中病理の約30分と対照されている。必要組織量は約0.1mm³。</li>
+      <li><b>著者自身のボトルネック。</b>臓器系ごとに数千例規模の、組織学的に特異なライブラリが必要と見積もられ、装置コストが障壁として明記された。MasSpec Penの著者らが引き継いだ宿題でもある。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Balog J, Sasi-Szabó L, Kinross J, et al. Intraoperative tissue identification using rapid evaporative ionization mass spectrometry. <i>Sci Transl Med</i> 2013;5(194):194ra93. DOI: 10.1126/scitranslmed.3005623（数値は全文で確認。図は未入手のため掲載していない）</p>
+  </div>
+
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="手術室の隣の大型の質量分析計" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B1：冷蔵庫ほどの質量分析計が手術室の隣に要る</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="病理医がライブラリの正解付けをする" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B2：ライブラリの「正解」は病理医の注釈で作る</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="手術台の周りのチューブとフットペダル" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B3：手術台の周りはチューブとフットペダルだらけ</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="夜に装置を調整する" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B4：装置の調整は夜の仕事</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="検体と書類の管理" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B5：253人分の検体と書類の管理</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>論文の外側にある現場の風景。著者自身が「手術専用の、サイズ・コスト面で現実的な質量分析計が必要」とDiscussionに書き、データベース構築と自動リアルタイム計算は未整備だと認めている。後継の膵癌研究（King et al., PNAS 2021）では、手術室で大学院生が質量分析計を操作した（UT Austin公式リリース）。Sans 2019では、検体ごとに新しいペン先を使って持ち越し汚染を防いでいる</p>
+
+  <div class="gossip"><b>テレビドラマにまで出た「ペン」：</b>筆頭著者らの指導教員 Livia Eberlin は2018年にMacArthur Fellowship（いわゆる"Genius Grant"）を受けた（Baylor College of Medicine公式プロフィール。Forbes 30 Under 30、2024年Welch Foundation Norman Hackerman Awardも併記）。MasSpec Penのアイデアはテレビドラマ『Grey's Anatomy』の1編に採用され、特許（US Patent 10,643,832）はMS Pen Technologies Inc.と子会社Genio Technologiesにライセンスされた（いずれもUT Austinの公式リリース、2021年7月5日。同時点でヒト手術150件超での使用がうたわれた）。Eberlinは2021年にUT AustinからBaylor College of Medicineへ移籍し（理由は「外科の臨床協力者に近づくため」、Welch財団略歴）、現在は外科の教授である。なお、大きな失敗や強い反発にあたる検証済みの話はなかった。</div>
+
+  <details>
+    <summary>誤解しやすい点（3件）</summary>
+    <ul>
+      <li><b>「手術中にヒトで使われた」わけではない。</b>本論文のin vivoはヌードマウス3匹のみ。ヒトの手術で初めて使われたのは、4年後のKing et al.（PNAS 2021、膵手術18件）である。</li>
+      <li><b>「ペンだけで完結する」わけではない。</b>本体はカート上の大型Orbitrapと、病理診断で正解付けしたスペクトルのライブラリ。著者自身が「手術専用の現実的なサイズ・コストの質量分析計が必要」と書いている。</li>
+      <li><b>「組織を壊さない＝病理が不要」ではない。</b>正解ラベルの作成も、異質な検体を外す判断（281件中28件）も病理医の仕事だった。ライブラリは病理診断なしには作れない。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 液滴が組織に触れている時間と、サンプリングからスペクトル取得までの全工程の時間は？</p>
+    <p>→ 接触3秒、全工程10秒以内。著者の比較では、凍結切片は約30分、最終病理診断は数日である。</p>
+    <p><b>Q2.</b> 入手した281検体のうち、28検体が解析前に除外された理由は？</p>
+    <p>→ 病理医が「実質的な異質性（heterogeneity）」があると判断したため。主要な細胞構成が明瞭な検体だけが、ライブラリと解析に使われた。</p>
+    <p><b>Q3.</b> 4臓器のうち、PC1–3で説明できる分散（寄与率）が最も低かったのは？</p>
+    <p>→ 肺で51%。最も高かったのは卵巣の87%。肺はスペクトルの違いが主成分に乗り切らず、Fig.4でも点の重なりが大きい。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>装置：純水4–10µLをシリンジポンプで送液。PTFEチューブ（内径800µm、長さ1.5m）、8msの二方ピンチバルブ、ガス圧10psi未満。先端リザーバ径1.5–5.0mm（1.5mm径→4.4µL、2.77mm径→10µL）。接触は1・3・5秒を比べて3秒を採用。全工程（サンプリング→スペクトル取得）10秒以内。MSはOrbitrap、イオン化は加熱インレット内（外部イオン源なし）。ペン先は使い捨てで、分析後にMSへの脂質の持ち越し汚染は観察されなかった。</li>
+      <li>基礎性能：マウス脳灰白質の再現性 RSD 9.3%（n=9）vs DESI-MSI 8.0%（n=5）。MasSpecとDESIのスペクトル類似度（コサイン）はマウス脳0.9、新鮮組織片0.93（RSD 4.6%、n=10）。ヒト薄切切片20検体（乳腺 正常5＋乳管癌5、甲状腺 正常5＋PTC 4＋FTA 1）の全例でチモシンβ-4の多価イオンを検出。</li>
+      <li>コホート：281患者から検体を入手（CHTN、Asterand Bioscience、Baylor College of Medicine Tissue Bank）。病理医が異質性を理由に28検体を除外し、253検体を解析。正解ラベルは病理医（J.L.、W.Y.、C.N.）がMS結果に盲検でH&Eを評価して付けた。</li>
+      <li><b>⚠️ 論文内部の不整合：</b>肺の検体数は、本文の内訳列挙では95（正常47＋癌48。合計253と整合）だが、性能評価の段落・Fig.4・Table 1では96と印刷されている（その場合の合計は254）。本ページでは両方を「印刷どおり」として併記した。</li>
+      <li>内訳：肺95（正常47＋癌48＝腺癌17・扁平上皮癌17・その他14）、卵巣57（正常29＋HGSC 28）、甲状腺56（正常27＋FTA 11＋PTC 18）、乳腺45（正常29＋乳管癌16）。</li>
+      <li>性能（Lasso、leave-one-patient-out）：全体 感度96.4%・特異度96.2%・正確度96.3%。乳腺（n=45）87.5／100／95.6、AUC 1.00。HGSC（n=57）100／89.7／94.7、AUC 0.98。肺（n=96と印刷）97.9／95.7／96.8、AUC 0.97。肺の亜型別正確度は扁平上皮癌93.8%・腺癌92.2%。甲状腺は正確度のみ、FTA 94.7%・PTC 97.8%。</li>
+      <li>論文自身による乳腺での他法比較：DESI-MSI 98.2%（n=126）、iKnife 95.5%（n=10）、MALDIイメージング 94.1%（n=68）。いずれも正確度で、本研究の95.6%と並べてある。</li>
+      <li>診断マーカーとして本文が挙げる種：肺癌ではPI(36:1) m/z 863.565、PG(36:2) 773.542、PG(34:1) 747.514、FA(18:1) 281.249。正常肺ではPI(38:4) 885.550、PE(36:1) 744.552。</li>
+      <li>断端テスト（Fig.5）：HGSCを含む1検体の5領域を独立テストとして分類し、5/5が病理と一致（約50%腫瘍の混合領域3もCancer）。第2の混合検体でも同様（補足図S10）。</li>
+      <li>In vivo（Fig.6）：BT474移植ヌードマウスn=3、腫瘍約250mm³（4週間）。腫瘍表面・切除後の芯部・隣接正常組織でスペクトルが明瞭に分離。肉眼的・組織学的損傷なし、動物の健康への影響なし。<b>ヒト手術でのin vivoは本論文では未実施。</b></li>
+      <li>失敗モード（論文の記載）：脂肪の多い正常乳腺では水と混ざらず総イオン量が低下。間質リッチな非癌検体ではスペクトルが乏しくなる。なお血液や電気メスの焼灼の影響は本論文では論じられていない（焼灼の煙を使うのはiKnife側の原理）。</li>
+      <li>著者が挙げる限界：訓練セットの拡大と、より大きな独立ホールドアウト検証が必要。腫瘍細胞含有率の組み込みと亜型の拡張は今後の課題。腹腔鏡・ロボット手術への統合、手術専用の現実的な質量分析計、データベース構築と自動リアルタイム計算はいずれも未整備で、患者利益の長期的証明もない。</li>
+      <li>後続検証（Sans 2019）：192検体（明確な診断のある164件を統計に使用）。HGSC（n=131）の臨床感度96.7%・特異度95.7%、全体の癌（n=138）94.0%／94.4%。癌 vs 卵管の正確度92.6%、vs 腹膜87.9%（いずれも臨床特異度100%）。リニアイオントラップではHGSC vs 正常卵巣（n=40）で感度・特異度とも100%。バッチ効果：2017年モデルをバッチ2に当てると特異度75.0%（正確度90.9%）まで低下し、バッチ混合の再訓練で改善。腹膜と誤分類された癌7件中3件は大網転移だった。</li>
+      <li>後続検証（King 2021、初のヒト術中報告）：バンク組織157件＋膵手術18件。1分析約15秒（凍結切片より100倍超速い、著者ら）。術中64分析で病理との一致93.8%。バンクデータでは正常膵 vs PDACの正確度91.5%（感度95.5%・特異度89.7%）、胆管 vs PDAC 95%（92%／100%）。</li>
+      <li>対照（Balog 2013、iKnife）：データベース2,933エントリ（302患者）。in vivo 81患者・864スペクトル、感度97.7%・特異度96.5%。全工程約0.7–2.5秒、必要組織量約0.1mm³。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語集（病理医の言葉で）</summary>
+    <ul>
+      <li>質量分析 ≒ 分子を重さ（m/z）で数える測定。ここでは脂質などの分子の組み合わせ＝「指紋」で組織を当てる。</li>
+      <li>DESI ≒ 帯電した溶媒の霧を吹き付けて表面の分子を拾うイオン化法。Eberlinの師 R. Graham Cooks が発明した、MasSpec Penの技術的な祖先。本論文は自らDESIとスペクトルを比べ、類似度0.9としている。</li>
+      <li>Lasso ≒ 何百ものピークの中から、判定に効くものだけを残して分類器を作る統計手法（L1正則化）。スペクトルから癌／正常を当てる頭脳の部分。</li>
+      <li>leave-one-patient-out ≒ 患者を1人ずつ抜いて検証する交差検証。その患者のデータで訓練していない状態で当てにいくので、過学習を見抜きやすい。</li>
+      <li>PCA（主成分分析）≒ 大量のピークの情報を、違いが最も大きく見える数本の軸に圧縮する手法。Fig.4の3次元プロットがそれ。</li>
+      <li>HGSC ≒ 高悪性度漿液性癌。卵巣癌の代表的なタイプで、この論文の卵巣コホートの癌側はすべてこれ。</li>
+      <li>FTA・PTC ≒ 濾胞腺腫（良性）と乳頭癌。甲状腺の鑑別の定番ペア。この論文では両者をまとめて「癌側」として正常と対比している点に注意。</li>
+      <li>Orbitrap ≒ 高分解能の質量分析計の一方式。m/zを細かく分けて測れるが大型で、著者自身が「手術専用の現実的なものが必要」と課題に挙げている。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Zhang J, Rector J, Lin JQ, Young A, et al. Nondestructive tissue analysis for ex vivo and in vivo cancer diagnosis using a handheld mass spectrometry system. <i>Sci Transl Med</i> 2017;9(406):eaan3968（DOI: 10.1126/scitranslmed.aan3968）。本文と図はPMC5830136の著者原稿で確認した（著者原稿であり、CCライセンスのオープンアクセス記事ではない）。対照の図は Sans et al. <i>Clin Chem</i> 2019（PMC7433751、著者原稿）のFig.3を全体のまま掲載。Balog et al. <i>Sci Transl Med</i> 2013（iKnife）の図は有料で入手できなかったため掲載せず、数値のみ全文で確認して引用した。King et al. <i>PNAS</i> 2021;118:e2104411118 はヒト術中の初報告として引用。論文の図はすべて全体のまま掲載し、切り抜きはしていない。第3層の模式図は、論文に印刷された値から作図し、新規文脈のChatGPTセッションで原図と照らしてレビューを受けたうえで、レビューの指摘はすべて原典と照合して確認したものだけを反映した。帯A・Bの画像はChatGPT生成の想像図で、工程と現場の補完であり、証拠ではない。肺の検体数には論文内部の不整合（内訳95 vs 図・性能段落96）があり、数字の倉庫に明記のうえ両方を併記した。事実と数字は各原典で検証したものだけを掲載している。</p>
+</div>
+</body>
+</html>
