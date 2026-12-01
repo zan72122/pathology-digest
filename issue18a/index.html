@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第18回 別冊｜同じ数字、違う顔 — 図の形式で読みが変わる</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 6px; padding-left: 9px; border-left: 5px solid #34556b; }
+  .ds { font-size: 13px; color:#555; margin-bottom: 10px; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#66707a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第18回 別冊</div>
+  <h1>同じ数字、違う顔<br>— 図の形式で、読みが変わる</h1>
+  <p class="cite">使う数字は第18回（Wilson MR, et al. <i>N Engl J Med</i> 2019）と対照論文（Benoit P, et al. <i>Nat Med</i> 2024）のものだけ。同じデータを、医学論文でよく見る別の形式に描き直した。95%信頼区間の一部は、nから計算した概算（図中に明記）。</p>
+
+  <h2>① 同じ26・19・13が、形式でこう変わる</h2>
+  <p class="ds">データ：58件の感染症の内訳（通常検査のみ26／両方19／NGSのみ13）</p>
+  <div class="schem">
+    <figure><img src="assets/f1a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（件数）。長さで比べるので、比率が正直に伝わる基準の形</figcaption></figure>
+    <figure><img src="assets/f1b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>円グラフ。面積と角度で読む形式。19と13の差は、棒より読み取りにくい</figcaption></figure>
+    <figure><img src="assets/f1c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドーナツグラフ。円とほぼ同じ。真ん中の空白に合計（58件）を置ける</figcaption></figure>
+    <figure><img src="assets/f1d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>100%積み上げ棒。件数が消えて割合だけになる。「26件」という実感は薄れる</figcaption></figure>
+    <figure><img src="assets/f1e.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ワッフルチャート。1マス＝1件。割合と件数を同時に数えられる</figcaption></figure>
+    <figure><img src="assets/f1f.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>y軸を10から始めると（右）、13件が「ほとんど無い」ように見える</figcaption></figure>
+    <figure><img src="assets/f1g.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>同じ13件でも、分母で22.4%にも6.4%にもなる。%を見たら分母の確認が先</figcaption></figure>
+  </div>
+
+  <h2>② 「半分は原因不明」をどう見せるか</h2>
+  <p class="ds">データ：204例の診断カテゴリ（原因不明101／感染症57／自己免疫17／その他15／腫瘍7／中毒・代謝3／感染後3／血管1）</p>
+  <div class="schem">
+    <figure><img src="assets/f2a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>横棒グラフ（大きい順）。順位が一目で分かる</figcaption></figure>
+    <figure><img src="assets/f2b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>円グラフ。「不明が半分」は面積だと迫力が出る。小さいカテゴリは潰れて読めない</figcaption></figure>
+    <figure><img src="assets/f2c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ワッフル（1マス＝1人）。0.5%（1人）も「いる」ことが見える</figcaption></figure>
+    <figure><img src="assets/f2d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ツリーマップ。面積の比較は苦手。血管（1人）は名前が入らないほど小さい</figcaption></figure>
+    <figure><img src="assets/f2e.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>軸の上限を60に下げると（右）、小さいカテゴリが育って見え、101は枠の外に出る</figcaption></figure>
+  </div>
+
+  <h2>③ 感度の差は、どう見せるか</h2>
+  <p class="ds">データ：検査法の感度（Benoit 2024。NGS 63.1%／髄液直接検出 45.9%／血清学 28.8%／髄液以外の直接検出 15.0%）</p>
+  <div class="schem">
+    <figure><img src="assets/f3a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>フォレストプロット。点とひげで「差」と「不確かさ」を同時に読む形式</figcaption></figure>
+    <figure><img src="assets/f3b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ＋エラーバー。棒の迫力と不確かさを両立させた形</figcaption></figure>
+    <figure><img src="assets/f3c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>y軸を40%から始め、エラーバーも消すと、差が劇的に見える。低い2つは軸の範囲外に消える</figcaption></figure>
+    <figure><img src="assets/f3d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ。棒の面積の誇張がなく、点の位置だけで比べる</figcaption></figure>
+  </div>
+
+  <h2>④ 244 → 16 → 0 → 12 の描き方</h2>
+  <p class="ds">データ：MWポリオーマウイルスのリード数（Wilson Fig.3C。原図では表）</p>
+  <div class="schem">
+    <figure><img src="assets/f4a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ。244が支配的で、16と12の違いはほぼ見えない。それが通常軸の正直さでもある</figcaption></figure>
+    <figure><img src="assets/f4b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>折れ線。点と点の間を線が埋め、別々の入院なのに「推移」に見える</figcaption></figure>
+    <figure><img src="assets/f4c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>対数軸。12と244の差が縮んで見える。0は対数軸に置けない、という形式の限界も見える</figcaption></figure>
+    <figure><img src="assets/f4d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>軸を0–30に切ると、16と12の小さな差が大きく育つ。244は枠外</figcaption></figure>
+  </div>
+
+  <h2>⑤ 0をまたぐ値は、形式を選ぶ</h2>
+  <p class="ds">データ：HIV-1薬剤耐性のzスコア（Wilson Fig.3A。NVP 1.00が最大、ZDV −0.40が最小）</p>
+  <div class="schem">
+    <figure><img src="assets/f5a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>発散棒グラフ。0を中心に左右へ。符号と大きさが同時に分かる</figcaption></figure>
+    <figure><img src="assets/f5b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ヒートマップ。色の濃さで読む。−0.02と0.17のような小さな差は、色ではほぼ消える</figcaption></figure>
+    <figure><img src="assets/f5c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>大きい順に並べ替えると「最大はNVP」という順位の話になる。原図の並び（薬剤クラス順）とは別の物語</figcaption></figure>
+  </div>
+
+  <h2>⑥ UCSF 110 の存在感</h2>
+  <p class="ds">データ：参加施設別の解析対象者数（Wilson Fig.1B。UCSF 110／UCLA 36／UCD 31／ZSFGH 8／CHLA 8／CHCO 6／SJCRH 3／CNMC 2）</p>
+  <div class="schem">
+    <figure><img src="assets/f6a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>横棒グラフ。110と2の差がそのまま出る基準の形</figcaption></figure>
+    <figure><img src="assets/f6b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>円グラフ。UCSFが過半数。残り7施設は細切れになる</figcaption></figure>
+    <figure><img src="assets/f6c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>軸を0–40に切ると、小施設同士の差（8と2）が大きく見える。UCSFは画面の外</figcaption></figure>
+    <figure><img src="assets/f6d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドットプロット。面積の誇張なしに、位置だけで比べる</figcaption></figure>
+  </div>
+
+  <h2>⑦ 482人から204人へ、主役は誰か</h2>
+  <p class="ds">データ：患者の流れ（Wilson Fig.1A。スクリーニング482→適格285→登録214→完了204）</p>
+  <div class="schem">
+    <figure><img src="assets/f7a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ファネル図。「残った人」を主役にする、臨床試験の定番の形式</figcaption></figure>
+    <figure><img src="assets/f7b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ。段階ごとの人数を長さで比べる</figcaption></figure>
+    <figure><img src="assets/f7c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>主役を「消えた278人」に変えた図。同じデータでも物語が反転する</figcaption></figure>
+    <figure><img src="assets/f7d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>残存率。%にすると分母の482人が消え、減り方だけが残る</figcaption></figure>
+  </div>
+
+  <h2>⑧ 有意差があるように見える／見えない</h2>
+  <p class="ds">データ：感度（Benoit 2024）と、臨床効果の割合（Wilson Fig.2D・E、いずれもn=13）</p>
+  <div class="schem">
+    <figure><img src="assets/f8a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>同じ54%でも、n=13ではひげが29〜77%まで伸びる。%だけ見ても何も言えない</figcaption></figure>
+    <figure><img src="assets/f8b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>エラーバーがSEか95%CIかで、ひげの長さは約2倍違う。論文では凡例で正体を確認する</figcaption></figure>
+    <figure><img src="assets/f8c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>61.5%と53.8%の差は+7.7ポイント。だがn=13同士では、差のひげが0をまたぐ</figcaption></figure>
+    <figure><img src="assets/f8d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>点は同じ63.1%。nが10倍・100倍になると、ひげは目に見えて縮む</figcaption></figure>
+  </div>
+
+  <h2>⑨ 紙面とレイアウトの視点</h2>
+  <p class="ds">医学の話ではなく、図が紙面でどう振る舞うかの話。</p>
+  <div class="schem">
+    <figure><img src="assets/f9a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>大きな円グラフは約1/2ページ。同じ内容は、3行の表なら約1/12ページで済む</figcaption></figure>
+    <figure><img src="assets/f9b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>小さい図でも、注釈が分母・出典・読み方まで担える</figcaption></figure>
+    <figure><img src="assets/f9c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スモールマルチプル。同じ軸の小さい図を並べると、比較が速くなる</figcaption></figure>
+    <figure><img src="assets/f9d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>表は場所を取らず、値は正確そのまま。パターンを見る力ではグラフに負ける</figcaption></figure>
+    <figure><img src="assets/f9e.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>4パネルを1図に詰めれば紙面は節約できる。代わりに各パネルは小さく、読みにくくなる</figcaption></figure>
+  </div>
+
+  <details>
+    <summary>図を読むときのチェックリスト（9項目）</summary>
+    <ul>
+      <li>y軸は0から始まっているか。切れていたら、差は割り引いて読む。</li>
+      <li>%の分母は何か。同じ件数でも、分母で印象は3倍以上変わる。</li>
+      <li>エラーバーは描かれているか。描かれていたら、それはSDか、SEか、95%CIか。</li>
+      <li>nはいくつか。%が立派でも、nが小さければひげは長い。</li>
+      <li>面積で読む形式（円・ツリーマップ）か、長さで読む形式（棒）か。面積は差が読みにくい。</li>
+      <li>並び順は大きさ順か、意味の順か。並べ替えで「順位の物語」に変わる。</li>
+      <li>線で結ばれた点と点の間に、実在のデータはあるか。</li>
+      <li>対数軸では、差は縮んで見える。0は置けない。</li>
+      <li>図の大きさは内容に見合っているか。小さい図＋注釈や表で足りる話も多い。</li>
+    </ul>
+  </details>
+
+  <h2>この別冊はどうでしたか</h2>
+  <div class="fb">
+    <span>形式で読みが変わることが分かった</span>
+    <span>有意差の見え方の節が役に立った</span>
+    <span>紙面・レイアウトの視点が新鮮だった</span>
+    <span>もっと別の形式も見たい</span>
+    <span>第19回に進んで</span>
+  </div>
+
+  <p class="src">出典：Wilson MR, et al. N Engl J Med 2019;380:2327–2340（PMC6764751）。Benoit P, et al. Nat Med 2024;30(12):3522–3533（PMC11645279、CC BY 4.0）。この別冊の図はすべて、両論文に印刷された値から作図した「別形式への描き直し」であり、論文の図そのものではない。感度の95%信頼区間は、Benoit論文が印刷したNGSの区間（56.4–69.3）とほぼ一致する方法（Wilson score法、n=220）で計算した概算。その他の区間・差の区間も同じ方法の概算で、図中に明記した。「同じ54%、n=1,300」の棒は、nの効果を示すための仮の例である。本編（第18回）は <a href="../issue18/">こちら</a>。</p>
+</div>
+</body>
+</html>
