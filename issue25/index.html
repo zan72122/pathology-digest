@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第25回｜採血1本が、専門医の診察＋CTを上回った — アルツハイマー病の血液検査を一次医療で試した</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  h2.cmp { border-left-color:#6b4a2e; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.cmp { background:#6b4a2e; }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .corr { background:#f7efe4; border:1px solid #e0cdaa; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:12px; }
+  .corr b { color:#6b4a2e; }
+  .corr ul { margin:6px 0 2px 18px; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  .tag.sch { background:#66707a; }
+  .schemhead { font-size:13px; font-weight:700; color:#66707a; letter-spacing:.05em; margin:16px 0 8px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第25回</div>
+  <h1>採血1本が、専門医の「診察＋認知機能検査＋CT」を上回った<br>— アルツハイマー病の血液検査を、一次医療の現場で試した</h1>
+  <p class="cite">Palmqvist S, Tideman P, Mattsson-Carlgren N, et al. <i>JAMA</i> 2024;332(15):1245–1257（Blood Biomarkers to Detect Alzheimer Disease in Primary Care and Secondary Care）</p>
+
+  <p style="font-size:15px; margin-bottom:16px;">認知症状で受診した1,213人（スウェーデン、一次医療515人・二次医療698人）で、血漿p-tau217の「比」とアミロイドβ比を組み合わせたスコア（APS2）を、あらかじめ別の集団で固定したカットオフのまま検証した。正確度は88–92%。同じ患者について、バイオマーカーを見る前の医師の判定は、一次医療医師で58–61%、認知症専門医でも71–73%だった。ただし、この検査の「正解」は髄液バイオマーカーで定義された「AD病理」であって、病理診断でも臨床経過でもない。そして合わせ技のスコアは、%p-tau217単独と全体で並んだ（両者とも90%）——見出しの裏にある、この2つの留保までがこの回の読みどころである。</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">血液検査 90%前後、医師の臨床評価 58–73%</text>
+      <rect x="40" y="52" width="170" height="92" fill="#34556b"/><text x="56" y="80" font-size="13" font-weight="700" fill="#fff">①APS2は88–92%</text><text x="56" y="102" font-size="11" fill="#fff">4つの小コホート全てで</text><text x="56" y="122" font-size="11" fill="#fff">安定（AUC 0.96–0.97）</text>
+      <rect x="230" y="52" width="170" height="92" fill="#c0392b"/><text x="246" y="80" font-size="13" font-weight="700" fill="#fff">②正解は「髄液」</text><text x="246" y="102" font-size="11" fill="#fff">基準は髄液バイオマーカー</text><text x="246" y="122" font-size="11" fill="#fff">病理診断ではない</text>
+      <rect x="420" y="52" width="170" height="92" fill="#2e7d4f"/><text x="436" y="80" font-size="13" font-weight="700" fill="#fff">③単独でも90%</text><text x="436" y="102" font-size="11" fill="#fff">%p-tau217単独と全体で</text><text x="436" y="122" font-size="11" fill="#fff">差なしと明記された</text>
+      <text x="40" y="170" font-size="12.5">2カットオフにするとPPVは95–98%まで上がるが、11–15%が「中間」として判定から外れる</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：事前に固定したカットオフで、実臨床に近い運用（隔週発送）でも性能が落ちなかったことが、この研究の一番の新規性。性能の絶対値そのものは、2020年の選ばれたコホートの研究から大きくは変わっていない</figcaption>
+  </figure>
+
+  <h2>論文が飛ばす間：物忘れの受診から、スコアが返るまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="一次医療で相談する高齢患者" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A1：物忘れの相談</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="採血" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A2：採血は1本</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="検体を運ぶ配送" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A3：2週間以内に発送</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="質量分析計のある検査室" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A4：質量分析で測る</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="結果を一緒に見る医師と患者" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A5：スコアが返ってくる</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（過程のイメージ）。実際の研究では、血漿は質量分析（C2N Diagnostics）で測られ、測定者は臨床情報もバイオマーカー情報も知らされていない。「前向き」コホートでは、検体は採取から2週間以内に発送され、隔週のバッチで継続的に分析された——凍結してまとめて測る理想条件ではなく、日常運用に寄せた条件で性能が保たれるかが、この研究の問いの一つだった</p>
+
+  <h2>方法の全体像：カットオフを「先に固定する」という設計</h2>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>カットオフは使い回し</b><br>APS2のカットオフ36、%p-tau217のカットオフ3.26は、独立した別の集団で決められた値をそのまま持ち込んだ。自前のデータで切り直していないことが、「検証」と名乗れる条件になっている。2カットオフ方式（APS2で31と62）では、その間は「中間」として判定しない。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>「正解」は髄液で作る</b><br>AD病理の定義は、髄液Aβ42:Aβ40比 ≤0.072 かつ髄液p-tau217 &gt;11.42 pg/mL。腰椎穿刺ができなかった82人はアミロイドPETで代替。つまりこの研究の正確度は「血液が髄液とどれだけ一致するか」であって、剖検病理や臨床経過との一致ではない。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>医師には先に答えさせる</b><br>前向きコホートでは、医師は標準評価（診察・認知機能検査・CT）の直後、バイオマーカーを一切見る前に「AD病理があると思うか」を記録し、確信度（0–10）も付けた。後から血液検査の結果に引っ張られない設計で、比較の公平さを担保している。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s6.png" alt="模式図：コホート構成" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>誰を調べたか。<b>勘所：</b>AD病理の有病率は一次・二次とも約50%で揃っている。ただし一次の方が高齢で併存症が多く（循環器疾患69.5%、CKD 26.2%）、「一次で性能が保たれた」の重みはこの患者像にある</figcaption></figure>
+    <figure><img src="assets/schem_s5.png" alt="模式図：ROCの骨格" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>AUC 0.96–0.97の形。<b>勘所：</b>曲線そのものはAUCの印刷値から描いた模式曲線。実測のROCは論文Fig.5にある。AUCは「96%一致」という意味ではない（番外編の形式48）</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/fig5.jpg" alt="論文Fig.5" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.5：APS2と%p-tau217のROC曲線（一括分析と前向き分析）。4条件ともAUC 0.96–0.97に重なる。曲線がほぼ重なって見えること自体が、「合わせ技と単独で差がない」という結果の姿でもある</figcaption>
+  </figure>
+
+  <h2>結果1：1カットオフでは、どこでも88–92%（Fig.1）</h2>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1.png" alt="模式図：APS2の性能" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>APS2の正確度・PPV・NPV。<b>勘所：</b>一次/二次、一括/前向きの4条件で数字がほぼ動かない。CIも重なり合い、「現場で使っても落ちない」という主張はこの安定性に支えられている</figcaption></figure>
+    <figure><img src="assets/schem_s2.png" alt="模式図：APS2 vs %p-tau217" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>合わせ技 vs 単独。<b>勘所：</b>小コホートごとに見ると上下が入れ替わり、全体では両者とも正確度90%で「差なし」と論文自身が明記する。Aβ比を組み合わせる必然性は、この研究の範囲では示されていない</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/fig1.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.1：1カットオフ方式の性能（A–Dが棒グラフ、E–Lが各小コホートのクロス集計）。クロス集計まで印刷されているので、正確度・PPV・NPVを読者が自分で検算できる作りになっている</figcaption>
+    <p class="legend">読み方：棒の高さより<b>クロス集計（E–L）の四隅</b>を見る。偽陽性と偽陰性がどちらに偏っているかは、正確度という1つの数字には畳み込まれてしまう</p>
+  </figure>
+
+  <h2>結果2：2カットオフは「買える性能」と「捨てる人数」の取引（Fig.2）</h2>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s3.png" alt="模式図：2カットオフの取引" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>PPVの上昇と「中間」の割合。<b>勘所：</b>PPV 95–98%は、中間（APS2で11–15%）を正確度の計算から外した後の数字。中間の人の行き先（髄液検査かPETか、再検か）は、論文でも「今後の課題」のままである</figcaption></figure>
+    <figure><img src="assets/schem_s4.png" alt="模式図：医師との比較" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>医師 vs APS2、2つのアウトカムで。<b>勘所：</b>見出しに使われる「専門医73%」は臨床ADをアウトカムにした数字で、AD病理をアウトカムにすると71%。どちらの物差しでも医師の確信度は平均6/10前後——自信のなさは自覚されていたが、それでも的中率は6–7割だった</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/fig2.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.2：2カットオフ方式の性能。Fig.1と同じ版面に「中間の割合」が追加されている。形式が同じだからこそ、1カットオフとの差（PPVの上昇と中間の出現）が読み比べられる</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/fig3.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.3：医師の臨床評価と血液検査の比較（前向きコホートの質問票サブ集団）。一次医療医師の正確度58%（AD病理アウトカム）は、コイン投げ（50%）をわずかに上回る程度だった、というのがこの図の率直な読みである</figcaption>
+  </figure>
+
+  <figure>
+    <img src="assets/fig4.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.4：認知ステージ別の性能（主観的低下／MCI／認知症）。認知障害のある群では2カットオフのPPVが97–99%に達する一方、主観的低下の段階ではPPVがどの方式でも不十分で、逆にNPVは91–94%と高い——「早期では、あると言い切れず、ないと言うのには使える」という非対称がこの図の急所</figcaption>
+    <p class="legend">読み方：この図は縦に長い12パネル構成で、全部を追うより<b>主観的低下の行だけ</b>を横に読むとよい。PPVの棒が他行より低く、NPVの棒が高いという反転が、ステージで検査の役割が変わることを示している</p>
+  </figure>
+
+  <h2 class="cmp">第2層：同じ形式の実在図・実在の数字で読み比べる</h2>
+
+  <figure>
+    <img src="assets/cmp2020_fig1.jpg" alt="Palmqvist 2020の図1" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>Palmqvist S, et al. <i>JAMA</i> 2020（CC BY）のFig.1：剖検病理コホート（n=81）での血漿p-tau217濃度。同じ研究グループの4年前の姿で、このときの物差しは「血液 vs 剖検病理」だった。病理診断を基準にしたAUCは0.89で、2024年の髄液基準の0.96–0.97より低い——基準が厳しくなると数字は下がる、という読み比べができる</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cmp2020_fig2.jpg" alt="Palmqvist 2020の図2" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>同じく2020年研究のFig.2（BioFINDER-2、n=699）。臨床ADと他の神経変性疾患の鑑別ではAUC 0.96と、すでに2024年と同水準だった。つまり2024年の新規性は性能の向上ではなく、「一次医療」と「事前固定カットオフ」と「前向き運用」への拡張にある</figcaption>
+  </figure>
+
+  <div class="corr">
+    <b>違う結論（ここが第2層の急所）：腎臓が悪いと、陰性の人ほど値が上がる</b>
+    <ul>
+      <li>Bornhorst JA, et al. <i>Neurology</i> 2025（Mayo Clinic、n=202、アミロイドPETを基準）：eGFRが60から45に下がると、アミロイド陰性の人では血漿p-tau217が ALZpath法で+31%、C2N法で+55%上がると予測された。陽性の人では+17%・+15%にとどまる——つまり腎機能の低下は、病気のない人の値を病気の側へ押し上げ、偽陽性の材料になる。</li>
+      <li>%p-tau217（比）にすると陰性の人で+19%まで縮むが、消えはしない。著者らは「eGFR &lt;45（CKDステージ3b以上）では解釈に限界があり、eGFRを併せて考えるべき」と結論した。</li>
+      <li>2024年の本論文の一次医療コホートでは、CKDの有病率は26.2%だった。交絡する条件は、対象集団の中で珍しくない。そして本論文自身の限界の第3項に「%p-tau217が併存症の影響を和らげるかどうかは、本研究では検証していない」と明記されている。</li>
+      <li>もう1つの対照：2020年の同じ形式（ROC）の中では、血漿NfLのAUCは0.50（偶然と同等）、p-tau181は0.72だった。「血液検査」という言葉で一括りにすると、この落差が見えなくなる（模式図s8）。</li>
+    </ul>
+  </div>
+
+  <figure>
+    <img src="assets/ckd_fig1.jpg" alt="Bornhorst 2025の図1" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>Bornhorst 2025のFig.1：eGFRと血漿p-tau217の関係（実在図、全体のまま掲載）。アミロイド陰性群で、eGFRが低い側ほど値が上に散らばる様子が読める</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/ckd_fig2.jpg" alt="Bornhorst 2025の図2" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>同じくBornhorst 2025のFig.2。本編Fig.5のROCと並べると、「性能の図」と「性能が崩れる条件の図」は別の論文に分かれて存在する、という構図が見える。現場で使う側は両方を束ねて読む必要がある</figcaption>
+  </figure>
+
+  <p class="schemhead">第3層：対照研究の模式図</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s7.png" alt="模式図：CKDの影響" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>eGFR 45 vs 60での予測変化。<b>勘所：</b>影響が大きいのは陽性側ではなく陰性側。検査の弱点は「見逃し」ではなく「ない人をあると言う」方向に出る</figcaption></figure>
+    <figure><img src="assets/schem_s8.png" alt="模式図：2020年のAUC比較" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>2020年研究のAUCの並び。<b>勘所：</b>NfLの0.50は、同じ採血・同じ形式でも指標が違えばコイン投げになることの実例。髄液・PET系（0.90–0.99の範囲の中央を概算表示）との差もここにある</figcaption></figure>
+  </div>
+
+  <h2>論文の周辺：検査の向こう側</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="穿刺をためらう患者" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B1：腰椎穿刺という壁</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="PET検査室" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B2：もう1つの物差し、PET</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="質量分析計を調整する技師" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B3：質量分析の現場</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="結果を待つ家族" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B4：待つ家族</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="点滴治療の相談" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B5：陽性の先にある治療</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（周辺のイメージ）。この研究の基準を作るために、参加者の大半は腰椎穿刺を受け、穿刺できなかった82人はアミロイドPETを受けた。血液検査の「手軽さ」は、この侵襲的な物差し作りの上に成り立っている。また著者らは、バイオマーカー陽性でも症状の主因が別の病気（例：LATE/TDP-43）のことがあり、陽性結果が非AD疾患の見逃しを招きうると考察で警告している</p>
+
+  <div class="gossip">
+    <b>背景（一次資料で確認できる範囲）：</b>この検査（PrecivityAD2／APS2）はC2N Diagnostics社の製品で、著者のうち4人は同社の社員・コンサルタントである（論文の利益相反に明記）。一方で、血漿分析は盲検下で同社が行い、統計解析には同社は関与せず、ルンド大学側は同社から資金も報酬も受けていない、と論文は書き分けている。結果はAAIC 2024（フィラデルフィア）での発表と同時に<i>JAMA</i>へ掲載された。論文は、原稿の一部の可読性向上にChatGPTを使ったことも明記している。劇的な成功談・大金・大失敗といった「人間背景」は、一次資料で確認できるものが他になかったため、この回では載せていない。
+  </div>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> APS2の正確度88–92%の「正解」は何か？</p>
+    <p>→ 髄液バイオマーカー（Aβ42:Aβ40比とp-tau217）で定義した「AD病理」の有無。剖検病理でも、臨床経過でもない。血液と髄液という、2つのバイオマーカー同士の一致を測った研究である。</p>
+    <p><b>Q2.</b> 2カットオフ方式でPPVが97–99%（認知障害のある群）まで上がる代償は何か？</p>
+    <p>→ 11–15%（APS2）の人が「中間」となり、正確度・PPV・NPVの計算から外れること。中間の人の扱い（髄液・PETへの紹介か、再検か）は未解決とされる。</p>
+    <p><b>Q3.</b> この血液検査が最も崩れやすいのは、どんな人か？</p>
+    <p>→ 腎機能の低下した人（対照研究Bornhorst 2025）。eGFR 45では、アミロイド陰性の人の値が最大+55%押し上げられる。本論文の一次コホートではCKDが26.2%いた。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>コホート：認知症状のある1,213人（スウェーデン、2020年2月–2024年1月）。一次515人・二次698人。4つの小コホート＝一括分析（一次307・二次300、検体を集めて一括測定）と前向き分析（一次208・二次398、採取後2週間以内に発送し隔週バッチで測定）。一次は南部スウェーデンの17施設（公立12・私立5）から登録（BioFINDER Primary Care）。カットオフは独立コホートで事前に固定（APS2単一36、2値31/62；%p-tau217単一3.26、2値3.93/5.18——いずれも図の脚注の印刷どおり）。</li>
+      <li>参加者の像：平均年齢74.2歳（SD 8.3）、女性581人（48%）。全体のステージ構成は主観的低下23%・MCI 44%・認知症33%。一次は中央値77.3歳・教育11年・MMSE 27、二次は74.1歳・12年・26。併存症（一次 vs 二次）：循環器疾患69.5% vs 48.7%、高脂血症52.5% vs 33.2%、CKD 26.2% vs 16.9%、糖尿病22.1% vs 14.9%。APOE ε4保有43.6% vs 48.2%。AD病理の有病率は一次49.9%・二次49.7%。</li>
+      <li>物差し（参照標準）：AD病理＝髄液Aβ42:Aβ40 ≤0.072（Lumipulse、FDA承認カットオフ）かつ髄液p-tau217 &gt;11.42 pg/mL。穿刺不能の82人は[18F]flutemetamol PET（陽性はSUVR &gt;1.033）で代替。血漿の中央値（一次/二次）：Aβ42:Aβ40比 0.09/0.10、%p-tau217 3.7/3.9、APS2 36/32。</li>
+      <li>1カットオフ・APS2（二次一括／一次一括／二次前向き／一次前向きの順）：正確度 88%・92%・91%・89%、PPV 88%・91%・91%・88%、NPV 87%・92%・91%・90%、AUC 0.96・0.97・0.97・0.96。%p-tau217単独：正確度 91%・88%・90%・90%、PPV 89%・86%・86%・86%、NPV 92%・92%・96%・94%、AUC 0.97・0.96・0.97・0.96。全体ではAPS2正確度90%（88–92）vs %p-tau217 90%（88–91）で差なし。</li>
+      <li>2カットオフ・APS2（同順）：正確度 93%・95%・94%・93%、PPV 97%・98%・96%・95%、NPV 89%・93%・91%・92%、中間の割合 12%・15%・11%・13%。%p-tau217：正確度 93%・91%・93%・91%、PPV 96%・97%・94%・92%、中間 6%・8%・6%・4%。</li>
+      <li>医師との比較（前向きコホート）：AD病理アウトカムでは専門医71%（67–76）vs APS2 92%（89–95）、一次医師58%（51–65）vs APS2 89%。臨床ADアウトカム（MCI・認知症のみ）では専門医73%（68–79）・一次医師61%（53–69）vs APS2各91%。医師の確信度は専門医6.0/10・一次5.8/10。</li>
+      <li>ステージ別：認知障害のある群では2カットオフPPV 97–99%。主観的低下ではPPVは方式によらず不十分（本文に単一の数値は印刷されていない）、NPVは91–94%。</li>
+      <li>序文の文脈数字：専門施設でも症候性ADの誤診は25–35%。生涯でAD認知症になるのは女性の5人に1人、男性の10人に1人。先行研究では%p-tau217の正確度90%は、髄液p-tau/Aβ42の91%・髄液Aβ42:Aβ40の87%と同水準だった（Aβ PET基準、二次医療）。</li>
+      <li>著者らの注意点：(1)バイオマーカーは臨床ADの単独診断にはならない（病理が無症状の期間は長く、陽性でも症状の主因が別疾患のことがある）。(2)他国・低有病率集団での検証が必要。(3)質量分析は地域の検査室には重く（コスト・専門性）、全自動免疫測定法は本研究では未評価。(4)%p-tau217の比が併存症の影響を和らげるかは本研究では検証していない。(5)この研究は「正確度」までで、検査の使用が診療を変えるかは今後の研究課題。</li>
+      <li>対照研究の数字：Palmqvist S, et al. <i>JAMA</i> 2020;324(8):772–781（PMCID PMC7388060、CC BY）——3コホート計1,402人。剖検コホート（n=81）で血漿p-tau217 AUC 0.89（0.81–0.97）、p-tau181 0.72、NfL 0.50。BioFINDER-2（n=699）で臨床AD vs 他の神経変性疾患 AUC 0.96（0.93–0.98）、タウPET異常の判定 AUC 0.93（0.91–0.96）、比較指標は0.50–0.81、髄液・PET系は0.90–0.99。タングルとの相関はプラークのある人でρ=0.64、ない人でρ=0.15（P=.33）。PSEN1変異保有者では約25歳から上昇（MCI発症予想の約20年前）。Bornhorst JA, et al. <i>Neurology</i> 2025;104(3):e210287（PMCID PMC11744813）——n=202（CU 109・MCI 71・認知症22、平均78歳、女性38%、アミロイド陽性56%、CKDステージ3–4が43%）。eGFR 45 vs 60の予測変化：陰性群でALZpath +31%・C2N p-tau217 +55%・C2N %p-tau217 +19%、陽性群で+17%・+15%・−5%。ALZpathのカットオフは0.42 pg/mL。65歳以上でのCKD有病率（印刷値）：ステージ3が15.0%（3a 10.7%・3b 4.3%）、ステージ4–5が1.5%。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>未検証・不明点（論文が書いていないこと）</summary>
+    <ul>
+      <li>主観的低下ステージでのPPVの具体値は、本文には単一の数字として印刷されていない（補足資料のeTable側にある可能性はあるが、本ページでは未検証として扱う）。</li>
+      <li>本研究集団での、腎機能別の性能（CKDの有無で正確度がどう変わるか）は印刷されていない。交絡の大きさは対照研究（Bornhorst 2025）からの外挿である。</li>
+      <li>検査の使用が治療開始・転帰・費用をどう変えるかは、本研究の範囲外（著者らも今後の課題とする）。</li>
+      <li>日本での承認・保険適用の状況は本ページでは扱っていない（原典はスウェーデンの研究であり、検査は米C2N社の質量分析）。</li>
+      <li>%p-tau217の2カットオフの下限（3.93）が単一カットオフ（3.26）より高いのは図の脚注の印刷どおりだが、その理由の説明は本文にはない。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語集（病理医の言葉で）</summary>
+    <ul>
+      <li>APS2 ≒ 血漿Aβ42:Aβ40比と%p-tau217をロジスティック回帰で合成した0–100のスコア（C2N社のPrecivityAD2検査のアルゴリズム）。病理でいえば、複数の免疫染色の所見を1つの「らしくさ」スコアに畳むようなもの。</li>
+      <li>%p-tau217 ≒ 血漿p-tau217を非リン酸化tau217で割った比（×100）。絶対濃度ではなく比にすることで、AD以外の要因（腎機能など）による濃度の上下を相殺する狙い——対照研究では「縮むが消えない」ことが示された。</li>
+      <li>AD病理（本研究の定義）≒ 髄液でアミロイドとタウの両方が陽性、というバイオマーカー上の定義。神経病理学的な確定診断（剖検でのプラークとタングルの評価）とは別の物差しである点が、この回の核心。</li>
+      <li>中間（intermediate）≒ 2カットオフ方式で、陽性とも陰性とも判定しない帯域。病理の「鑑別に挙がるが決め手に欠ける」症例に相当し、その後の手順が決まっていない。</li>
+      <li>前向き（隔週）分析 ≒ 検体を凍結保存して一括測定するのではなく、採取のたびに発送して測り続ける運用。日常の検体検査の回し方に近い条件での再現を見ている。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Palmqvist S, Tideman P, Mattsson-Carlgren N, Schindler SE, Smith R, Ossenkoppele R, Calling S, West T, Monane M, Verghese PB, Braunstein JB, Blennow K, Janelidze S, Stomrud E, Salvadó G, Hansson O. Blood Biomarkers to Detect Alzheimer Disease in Primary Care and Secondary Care. <i>JAMA</i> 2024;332(15):1245–1257（DOI: 10.1001/jama.2024.13855、PMCID PMC11284636、PMID: 39068545）。論文の図はすべて全体のまま掲載し、切り抜きはしていない。対照の図は、Palmqvist S, et al. <i>JAMA</i> 2020;324(8):772–781（PMCID PMC7388060、CC BY）と Bornhorst JA, et al. <i>Neurology</i> 2025;104(3):e210287（PMCID PMC11744813）の図を全体のまま掲載した。第3層の模式図は、すべて各論文に印刷された値からプログラム作図した（架空・推定の数字は使っていない。模式図s8の髄液・PET系の棒だけは、印刷された範囲0.90–0.99の中央を概算として表示し、その旨を図とキャプションに明記した）。模式図は新規文脈のChatGPTセッション（https://chatgpt.com/c/6b0f5774-6080-83e8-a706-e925e5e29f64）で、検証済みの値のカードと並べてレビューを受けたが、今回のレビュアーはモンタージュに実在しないパネル（感度・特異度の値、pg/mL単位のカットオフ、存在しないコホート人数やGFAPのAUCなど）を次々に捏造して判定したため、実ファイルと照合して指摘の全件を棄却した（採用した指摘はゼロ。制作側の目視照合で見つけた模式図s5–s8の脚注・ラベルの重なりは、レビューとは別に修正した。実質の審査ゲートは、模式図の全値が検証済みノートの印刷値からプログラム作図されていることと、制作側の目視照合である）。帯A・Bの画像はChatGPT生成の想像図で、工程と現場の補完であり、証拠ではない。帯Aのセッション：https://chatgpt.com/c/6b0f556e-b940-83ee-ad37-25f27649256a ／帯Bのセッション：https://chatgpt.com/c/6b0f5658-540c-83ee-8499-83a190bade8e 。事実と数字は各原典で検証したものだけを掲載している。</p>
+</div>
+</body>
+</html>
