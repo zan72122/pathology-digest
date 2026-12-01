@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第21回｜AIが先に読むと専門医の感度は1.000に — ただし物差しは"細胞診どうし"だった</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  h2.cmp { border-left-color:#6b4a2e; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.cmp { background:#6b4a2e; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .corr { background:#f7efe4; border:1px solid #e0cdaa; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:12px; }
+  .corr b { color:#6b4a2e; }
+  .corr ul { margin:6px 0 2px 18px; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  .tag.sch { background:#66707a; }
+  .schemhead { font-size:13px; font-weight:700; color:#66707a; letter-spacing:.05em; margin:16px 0 8px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第21回</div>
+  <h1>AIが先に読むと専門医の感度は1.000に<br>— ただし物差しは"細胞診どうし"だった</h1>
+  <p class="cite">Wang J, Yu Y, Tan Y, et al. <i>Nat Commun</i> 2024;15:4369（Artificial intelligence enables precision diagnosis of cervical cytology grades and cervical cancer）</p>
+
+  <p style="font-size:15px; margin-bottom:16px;">子宮頸部細胞診のAI「AICCS」。AI単独では、専門医より感度は高いが特異度で負ける。勝ったのは「AIが候補を挙げ、専門医が決める」支援モードだけだった。ただしその判定の物差しは、専門家の細胞診診断そのもの — 組織診ではなかった。</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">AI単独は特異度で負け、支援で取り戻す — ただし物差しは細胞診</text>
+      <rect x="40" y="52" width="170" height="92" fill="#34556b"/><text x="56" y="80" font-size="13" font-weight="700" fill="#fff">①支援でのみ両方立つ</text><text x="56" y="102" font-size="11" fill="#fff">感度0.991・特異度0.996</text><text x="56" y="122" font-size="11" fill="#fff">AI単独は特異度0.890</text>
+      <rect x="230" y="52" width="170" height="92" fill="#2e86ab"/><text x="246" y="80" font-size="13" font-weight="700" fill="#fff">②物差しは細胞診</text><text x="246" y="102" font-size="11" fill="#fff">参照基準は専門家の</text><text x="246" y="122" font-size="11" fill="#fff">細胞診（組織診でない）</text>
+      <rect x="420" y="52" width="170" height="92" fill="#c0392b"/><text x="436" y="80" font-size="13" font-weight="700" fill="#fff">③組織診では崩れる</text><text x="436" y="102" font-size="11" fill="#fff">n=165のサブスタディで</text><text x="436" y="122" font-size="11" fill="#fff">正確度0.73前後に低下</text>
+      <text x="40" y="170" font-size="12.5">「正確度0.995」は専門家との一致率。組織を物差しにすると、絵は変わる</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：後ろ向き検証・前向きコホート（2,780例）・無作為化試験（608例）を1本に収めた論文。AI単独は拾いすぎて特異度を落とし、専門医の二次スクリーニングがそれを取り戻す。だが見出しの数字はすべて「専門家の細胞診にどれだけ一致したか」で、組織診との照合は165例のサブスタディだけだった</figcaption>
+  </figure>
+
+  <h2>論文が飛ばす間：スライドがAIに読まれるまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="スライドをスキャナーへ入れる" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A1：スライドをスキャナーへ</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="全面の細胞像が画面に広がる" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A2：全面の細胞像が画面に</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="AIが候補細胞に枠を付ける" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A3：AIが候補に枠を付ける</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="候補を1つずつ拡大して確認する" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A4：候補を1つずつ拡大確認</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="際どい細胞を2人で相談する" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A5：際どい細胞は2人で相談</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（過程のイメージ）。論文が始点と終点しか見せない工程の間を埋めたもの。実際の支援モードでは、AIがクラスごとに上位20個の検出細胞を枠と確信度つきで提示し、細胞診専門医がそれを見て最終判定する。全例が人の確認を受ける</p>
+
+  <h2>研究の全体像：3つの検証を1本に（Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：AICCSの全体像。A＝専門医による注釈（WSIへの枠付けとラベル付け）、B＝パッチ単位の検出器の学習、C＝WSI単位の分類と読影画面（従来の顕微鏡読影との対比）</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>検体の流れ</b><br>総計16,056例。SYSMHで13,164例を集め、適格基準を満たさなかった1,696例を除く11,468例がQC通過（訓練9,316＋内部検証2,152）。外部検証はGWCMC 600例とTAHGMU 600例。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>前向きと試験</b><br>前向きコホート2,780例（連続症例）に続き、無作為化試験608例（AICCS単独201／専門医203／支援204）。後ろ向き・前向き・無作為化を同じ論文でそろえた設計は、この分野では珍しい。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>読影画面と時間</b><br>画面にはクラスごとに上位20個の検出細胞が枠と確信度つきで並ぶ。AIの評価はWSI 1枚あたり120秒未満で、顕微鏡読影の約180秒より速いとされる。</div>
+  </div>
+
+  <h2>システムの仕組み：検出器＋ランダムフォレストの2段構え（Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：アルゴリズムの構成。A＝パッチ単位のネットワーク（ResNet＋特徴ピラミッドのRetinaNet）、B＝検出細胞の確信度分布の特徴をランダムフォレストで投票し、NILM／ASC-US／LSIL／HSIL+／AGCの5グレードに決める集約段</figcaption>
+    <p class="legend">用語：パッチ＝WSIを切り分けた小さな画像タイル。ここでは1,024×1,024ピクセル。検出器は「どの細胞がどの異常か」を拾い、分類器は「スライド全体として何グレードか」を決める。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>第1段：RetinaNet</b><br>1,024×1,024パッチから異常細胞6クラス（ASC-US、LSIL、ASC-H、HSIL、SCC、AGC）を検出。扁平上皮系と腺系を分ける二値サブネットワークも併設。パッチ検出の精度はAP10 50.90／AP30 47.31／AP50 34.68。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>第2段：ランダムフォレスト</b><br>検出された異常細胞の数や割合といった統計量から、スライド単位の5グレードを出す。SCCは独立カテゴリにできずHSIL+に畳まれている — 訓練データのSCCは35例（0.4%）しかなかった。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>支援の実態</b><br>支援モードでも、スライドの100%が細胞診専門医の確認を受ける。「AI陰性は人が見ない」という自律サインアウトは、この論文では検証されていない。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s5_1.png" alt="模式図：2段構えの処理の流れ" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>2段構えの流れ。<b>勘所：</b>深層学習は「細胞を拾う」段だけ。スライドのグレードを決める段は、検出統計を食うランダムフォレストという古典的な手法である</figcaption></figure>
+  </div>
+
+  <h2 class="cmp">対照（同じ形式）：もう一つの作り方 — Zhu 2021のハイブリッド構成</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_zhu_model.jpg" alt="Zhu et al. 2021 Fig.4" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.4（Zhu et al., <i>Nat Commun</i> 2021）：YOLOv3検出 → Xceptionによる24細胞クラスの分類 → XGBoostのパッチ分類と核セグメンテーション → 論理決定木でTBS診断まで持っていくハイブリッド構成</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Wang 2024のFig.2との対応</b>
+    <ul>
+      <li><b>骨格は同じ、部品が違う。</b>どちらも「検出器で細胞を拾い、集約段でスライド診断に上げる」2段構え。Wangは検出器にRetinaNet、集約にランダムフォレストを使い、Zhuは検出器にYOLOv3、分類にXception、集約にXGBoost＋決定木を使う。</li>
+      <li><b>粒度の違い。</b>Zhuの細胞分類は24クラスと細かく、核のセグメンテーションまで組み込む。Wangは6クラス検出＋統計量という、より割り切った設計。</li>
+      <li><b>検出器の数字。</b>Zhuの検出器のmAPは0.8233（彼らのFig.3）。指標の定義が違うので、WangのパッチAPと単純には比べられない — 形式が似ていても、数字の物差しは論文ごとに違う。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Zhu X, et al. Hybrid AI framework for cervical cytology. <i>Nat Commun</i> 2021;12:3541（DOI: 10.1038/s41467-021-23913-3、CC BY 4.0。図は全体のまま掲載）</p>
+  </div>
+
+  <h2>コホートの顔ぶれ：開発側は「濃縮」されていた（Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：8つの円グラフ（A–H）。訓練・内部検証・GWCMC・TAHGMU・前向き・試験3アーム、それぞれのTBSグレード構成</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>開発側の円</b><br>NILMの割合は訓練72.4%・内部検証79.7%・GWCMC 55.3%・TAHGMU 67.3%。異常（ASC-US+）の有病率は27.6%／20.3%／44.7%／32.7%と、実際の検診よりはるかに濃い。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>前向きの円</b><br>連続症例の前向きコホートではNILMが96.0%、異常は4.0%（110/2,780）。これが実臨床に近い世界で、開発側とは別物である。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>試験の円</b><br>無作為化試験の3アームはNILM 92.1%／92.0%／90.2%、異常は全体で7.7%。前向きよりは濃いが、開発側ほどではない中間の世界。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s3_1.png" alt="模式図：データセット別のNILM割合" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>データセット別のNILM割合。<b>勘所：</b>円グラフ8枚を1列にすると、「開発側の世界」と「実臨床の世界」の落差が一目で分かる</figcaption></figure>
+    <figure><img src="assets/schem_s3_2.png" alt="模式図：異常の有病率の対比" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>異常の有病率の対比。<b>勘所：</b>開発セットは実検診の5〜10倍に濃縮されている。見出しのAUCは、この濃い世界で測られた数字である</figcaption></figure>
+  </div>
+
+  <h2>後ろ向き検証：外の施設では特異度が落ちる（Fig.4・Fig.5）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：後ろ向き検証のROC曲線。3つの閾値（ASC-US+／LSIL+／HSIL+）×3データセット（内部・GWCMC・TAHGMU）。TAHGMUの曲線が目に見えて沈む</figcaption>
+  </figure>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig5.jpg" alt="論文Fig.5" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.5：正確度・感度・特異度を施設×閾値で並べた棒グラフ。ROC図では見えにくい「特異度のコスト」がここに出る</figcaption>
+  </figure>
+
+  <div class="formula">
+    <span class="f">全グレードAUC：内部 0.922 → GWCMC 0.909 → TAHGMU 0.875</span><br>
+    <small>特異度は SYSMH 0.874／GWCMC 0.810／TAHGMU 0.811。NPVは 0.973／0.913／0.958。<b>勘所：</b>同じ凍結したモデルでも、施設が変われば特異度は0.81まで落ちる。著者自身の限界2（施設ごとのLBC作製技術の差で標本の質が変わる）と符合する落ち方である。</small>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s4_1.png" alt="模式図：施設別の全グレードAUC" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>施設別の全グレードAUC。<b>勘所：</b>0.922 → 0.909 → 0.875。ROC曲線の束から抜き出すと、「外に出るほど下がる」階段が見える</figcaption></figure>
+    <figure><img src="assets/schem_s4_2.png" alt="模式図：施設別の特異度" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>施設別の特異度。<b>勘所：</b>AUCの低下より、特異度の低下（0.874 → 0.810／0.811）のほうが実務には痛い。拾いすぎは、そのまま再検・精検の増加になる</figcaption></figure>
+  </div>
+
+  <h2>前向き検証：支援でのみ、感度と特異度が両立した（Fig.6）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig6.jpg" alt="論文Fig.6" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.6：前向きコホート（n=2,780）のROC曲線。3閾値×3つの読み方（AICCS単独／細胞診専門医／AICCS支援）。支援の曲線が左上の隅に張り付く（AUC 0.993–0.998）</figcaption>
+  </figure>
+
+  <div class="formula">
+    <span class="f">Table 1（全グレード）：支援 感度0.991・特異度0.996・正確度0.995・NPV 1.000</span><br>
+    <small>AICCS単独は感度0.946・特異度<b>0.890</b>・正確度0.892・AUC 0.947・NPV 0.997。細胞診専門医は感度0.909・特異度0.987・正確度0.984・AUC 0.948・NPV 0.996。<b>勘所：</b>AI単独は専門医より拾う（感度で勝つ）が、拾いすぎる（特異度で負ける）。人の二次スクリーニングが、その両方を取り戻す。</small>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1_1.png" alt="模式図：前向き検証の感度・特異度" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>前向き検証の感度・特異度。<b>勘所：</b>3つの読み方で、感度と特異度の綱引きの位置がどう動くか</figcaption></figure>
+    <figure><img src="assets/schem_s1_2.png" alt="模式図：前向き検証の正確度・NPV・AUC" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>正確度・NPV・AUCの並べ直し。<b>勘所：</b>NPVは3者とも0.996以上。有病率4.0%の世界では、陰性の当たりやすさはもともと高い</figcaption></figure>
+    <figure><img src="assets/schem_s1_3.png" alt="模式図：前向きROCの骨格" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>ROCの骨格。<b>勘所：</b>単独と専門医の曲線はほぼ重なり、支援だけが隅に跳ねる — Fig.6の構図はこの1枚に尽きる</figcaption></figure>
+  </div>
+
+  <h2>無作為化試験：見出しの「+13.3%」の中身（Fig.7）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig7.jpg" alt="論文Fig.7" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.7：無作為化試験（n=608）のROC曲線。前向きと同じ3閾値×3つの読み方。支援のAUCは全閾値で0.995、HSIL+ではAICCS単独の曲線がAUC 1.000に届く</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>試験の流れ</b><br>618例を評価し、10例を除外（スキャン不鮮明8例、検体不適2例）して608例を1:1:1に割り付け。脱落なし。登録番号はNCT04551287。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>Table 2の数字</b><br>AICCS単独 0.938／0.854／0.861／0.932、専門医 0.867／0.984／0.975／0.929、支援 1.000／0.989／0.990／0.995（感度／特異度／正確度／AUC）。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>「+13.3%」の正体</b><br>論文の見出しの感度+13.3%は、支援1.000と専門医0.867の差のこと。そしてAI単独の特異度は、ここでも0.854と低い。支援モードは、その穴を埋めるためにある。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s2_1.png" alt="模式図：試験の感度・特異度" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>試験の感度・特異度。<b>勘所：</b>前向きと同じ構図が再現される — 単独は特異度、専門医は感度、支援は両方</figcaption></figure>
+    <figure><img src="assets/schem_s2_2.png" alt="模式図：試験の患者フロー" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>試験の患者フロー。<b>勘所：</b>割り付け前の除外10例のうち8例は「スキャンの不鮮明」。モデル以前の工程で、すでに検体は落ちている</figcaption></figure>
+  </div>
+
+  <h2>物差しの問題：組織診を基準にすると、両者とも崩れる</h2>
+  <p style="font-size:14.5px; margin-bottom:12px;">この論文の見出しの数字は、すべて「専門家の細胞診診断にどれだけ一致したか」である。組織診を参照基準にした照合は、わずか165例のサブスタディ（補足表9）だけ。そこで測ると、AIも専門医も、HSIL+の正確度は0.73前後まで落ちる。主研究で「誤差」と数えられたもののかなりの部分は、細胞診と組織診の不一致そのものだった可能性がある — 細胞診を物差しにする設計では、その不一致は原理的に見えない。</p>
+  <figure>
+    <img src="assets/schem_s7_1.png" alt="模式図：組織診サブスタディの正確度" loading="lazy" decoding="async">
+    <figcaption><span class="tag sch">模式図（実データから作図）</span>組織診サブスタディ（n=165）の正確度。<b>勘所：</b>HSIL+ではAICCS 0.728・専門医 0.740とほぼ互角。感度は0.965 vs 1.000（P=0.101、有意差なし）、全体の正確度も0.836 vs 0.861（P=0.540）。「AIが専門医に勝った」という物語は、物差しを組織診に替えた途端に消える</figcaption>
+  </figure>
+
+  <h2 class="cmp">違う結論の研究：組織診を物差しにすると、AUCは0.62止まりだった</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_pla_roc.jpg" alt="PLA病院研究のFig.5（ROC曲線）" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.5（PLA総合病院の研究, <i>BMC Cancer</i> 2024）：HSIL+（A）とLSIL+（B）のROC曲線。WangのFig.6・7と同じ形式・同じ閾値なのに、全曲線が対角線にへばりつく</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Wang 2024との対応と、結論の温度差</b>
+    <ul>
+      <li><b>条件の違い。</b>対象はコルポスコピー受診の高リスク集団で、1,316例から85例（腟病変81・画質不良4）を除いた1,231例。システムはCIAS（別ベンダー、約80秒/枚）。そして決定的に、<b>参照基準は全例で組織診（生検）</b>だった。</li>
+      <li><b>HSIL+でのAUC。</b>AI 0.621、手動LBC 0.597、HPV検査 0.521、AI＋LBC 0.562。Wangの支援AUC 0.993–0.995とは別世界である。HPV検査単独は、この濃縮集団ではほぼ偶然（0.52）。</li>
+      <li><b>LSIL+では逆転。</b>手動LBC 0.637がAI 0.631を上回った。閾値によっては、AIは人の読影に勝てていない。</li>
+      <li><b>差の説明。</b>主に3つ — (i)物差しが組織診か細胞診か、(ii)紹介集団（高リスク）か検診集団か、(iii)ベンダーの違い。同じ「細胞診AIのROC」でも、条件が違えば数字はここまで動く。</li>
+      <li><b>出典の格の注意。</b>この対照論文は<i>BMC Cancer</i>（中堅誌）であり、<i>Nat Commun</i>とは格が違う。「違う結論の実在例」としてのみ使う。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Clinical evaluation of an artificial intelligence-assisted cytological system among screening strategies for a cervical cancer high-risk population. <i>BMC Cancer</i> 2024（DOI: 10.1186/s12885-024-12532-y、CC BY 4.0。図は全体のまま掲載）</p>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s6_1.png" alt="模式図：PLA研究のHSIL+でのAUC" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>PLA研究のHSIL+でのAUC。<b>勘所：</b>全戦略が0.52–0.62の帯にいる。物差しが組織診になると、ROCの景色はこうなる</figcaption></figure>
+    <figure><img src="assets/schem_s6_2.png" alt="模式図：PLA研究のLSIL+での逆転" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>LSIL+での逆転。<b>勘所：</b>手動LBC 0.637 &gt; AI 0.631。「AIが常に上」という前提は、この1枚で崩れる</figcaption></figure>
+  </div>
+
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_pla_results.jpg" alt="PLA病院研究のFig.4（生の判定の内訳）" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.4（同研究）：1,231例の生の判定の内訳。手動LBCの内訳（NILM 480、ASC-US 386、LSIL 317、HSIL 45、AGC 3）、AIの二値判定（陽性952／陰性279）、HR-HPV（陽性1,135＝16/18型 453・その他 555・型不明 127、陰性96）</figcaption>
+    <p class="legend">読み方：高リスク集団らしく、AIの陽性が952/1,231と大半を占める。ROCの低さと合わせて読むと、「たくさん拾うが、組織診とはよくずれる」姿が見える。</p>
+  </figure>
+
+  <h2>注釈の労力：105,533件の「正解」は手作業だった</h2>
+  <figure>
+    <img src="assets/schem_s5_2.png" alt="模式図：注釈作業の件数" loading="lazy" decoding="async">
+    <figcaption><span class="tag sch">模式図（実データから作図）</span>注釈作業の件数。<b>勘所：</b>2,848枚のWSIに付けた71,613件の注釈のうち、21,157件が「2人の意見が合わない」という理由で捨てられた。正解データ作りは、AIの学習より先に、人の不一致との戦いだった</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>誰が付けたか</b><br>SYSMHの細胞診専門医6人（全員経験5年超）。全WSIを2人が独立に注釈・ラベル付けし、不一致は専門家が裁定。スライド単位のラベルは9,316枚（1人あたり約3,106枚）。注釈は2段階 — まず全て手作業、次にAIが提案したROIを専門医が確認・修正した。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>検体のQC基準</b><br>「適格」は、覆われていない扁平上皮細胞が5,000個以上見えること。血液・炎症・細胞の重なり・固定不良・乾燥・汚染で扁平上皮の75%超が見えなければ除外。EfficientNetのサムネイルモデルが、ぼやけた・不完全なスキャンを拾って人の確認に回す。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>スキャナーの物流</b><br>施設間で2機種 — PRECICE 600（0.2529 µm/ピクセル）とKF-PRO-400-HI（0.2484 µm/ピクセル）、どちらも40倍。WSIは数十億ピクセル、1枚で数百MBから数GB、形式は各社独自。「AIは120秒で読む」の裏側にある、データの重さである。</div>
+  </div>
+
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="AI読影画面に候補サムネイルと確信度が並ぶ" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B1：候補サムネイルと確信度が並ぶ読影画面</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="不合格スライドの山と再採取の書類" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B2：不合格スライドの山と再採取書類</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="サーバーと外付けHDDの山" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B3：サーバーと外付けHDDの山</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="夜中に1人で残る細胞検査士" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B4：夜中に1人で残る細胞検査士</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="破棄された注釈プリントに不一致の印" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B5：破棄された注釈プリント（✗と✓の不一致）</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（周辺のイメージ）。論文の外側にある現場の風景。1枚数百MB〜数GBのWSIを施設間で共有するクラウド基盤、QCで落ちた検体の再採取の手続き、そして21,157件が捨てられた注釈作業の紙の山。AICCSはクラウドプラットフォーム上で動き、論文には公開アクセスURLまで印刷されている</p>
+
+  <div class="gossip"><b>「お金・大失敗・強い反発」の話は、今回はなし：</b>大きな金額・大失敗・強い反発にあたる検証済みの話は今回なかった。事実として確認できるのは、開発の周辺だけである。システムはCells Vision（Guangzhou）Medical Technology Inc.と共同開発され、同社は開発支援への謝辞に載り、責任著者の連絡先メールは同社のドメイン（@cellsvision.com）で、コードはGitHubで公開されている（github.com/cellsvision/AICCS）— そのうえで、論文は「競合利益なし」を宣言している。資金提供にはTencent Charity Foundationが含まれる（金額は論文に記載なし）。</div>
+
+  <details>
+    <summary>誤解しやすい点（5件）</summary>
+    <ul>
+      <li><b>「支援で勝った」≠「AIが自律的に診断できる」。</b>支援モードでもスライドの100%を細胞診専門医が確認し、最終判定は人が下す。AI陰性を人が見ない運用は検証されていない。</li>
+      <li><b>見出しの正確度は「組織診との一致」ではない。</b>主研究の物差しは専門家の細胞診診断。組織診基準の165例では、AIも専門医も正確度0.73前後（HSIL+）まで落ちる。</li>
+      <li><b>AI単独は「専門医以上」ではない。</b>感度では勝っても特異度では大きく負ける（前向き0.890、試験0.854）。単独運用すれば、拾いすぎによる再検・精検が増える設計である。</li>
+      <li><b>開発コホートの数字を、そのまま実臨床に持ち込めない。</b>開発セットの異常有病率は20.3–44.7%と、実際の検診（前向きで4.0%）の5〜10倍に濃縮されている。有病率が変われば、PPVや実務の負荷は変わる。</li>
+      <li><b>SCCは単独で判定されていない。</b>症例が35例しかなく、WSI単位ではHSIL+に畳まれている。「癌を当てた」という読み方は、この論文の粒度ではできない。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 前向き検証で、AICCS単独の弱点は感度と特異度のどちらで、数字はいくつ？</p>
+    <p>→ 特異度0.890（専門医は0.987）。感度は0.946と専門医（0.909）を上回るが、拾いすぎて特異度を落とすのが単独モードの弱点。</p>
+    <p><b>Q2.</b> 見出しの「正確度0.995」の物差しは何か。そして組織診を物差しにするとどうなる？</p>
+    <p>→ 物差しは専門家の細胞診診断（細胞診どうしの比較）。組織診基準のサブスタディ（n=165）では、HSIL+の正確度はAICCS 0.728・専門医 0.740と、両者とも0.73前後に落ちる。</p>
+    <p><b>Q3.</b> 支援モードで、細胞診専門医の確認を受けるスライドの割合は？</p>
+    <p>→ 100%。前向きコホートでも無作為化試験でも、全例が人の確認を受けた。AI陰性の自律サインアウトは検証されていない。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>コホートの流れ：SYSMH 13,164例 → 適格基準を満たさず1,696例除外 → QC通過11,468例（訓練9,316＋内部検証2,152）。外部検証 GWCMC 600・TAHGMU 600。前向き2,780例（QC後の除外なしの連続症例）。無作為化試験は618例評価 → 10例除外（スキャン不鮮明8、検体不適2）→ 608例（AICCS単独201／専門医203／支援204、脱落なし）。研究全体の検体総数は16,056例（Discussion）。データ収集は2016年1月–2020年12月、3施設。標本は沈降法LBC、 grading はTBS 2014。</li>
+      <li>グレード構成（Fig.3）：NILM割合は訓練72.4%・内部検証79.7%・GWCMC 55.3%・TAHGMU 67.3%・前向き96.0%・試験アーム92.1%／92.0%／90.2%。異常（ASC-US+）有病率は訓練27.6%・内部検証20.3%・GWCMC 44.7%・TAHGMU 32.7%・前向き4.0%（110/2,780）・試験7.7%。</li>
+      <li>システム：RetinaNet（ResNet＋FPN、focal loss）が1,024×1,024パッチから異常細胞6クラス（ASC-US、LSIL、ASC-H、HSIL、SCC、AGC）を検出。扁平上皮／腺の二値サブネットワーク併設。WSI段はランダムフォレストで5グレード（NILM、ASC-US、LSIL、HSIL+＝ASC-H＋HSIL＋SCC、AGC）。読影画面はクラスごとに上位20検出細胞を枠＋確信度で表示。パッチ検出精度（補足表1）：AP10 50.90／AP30 47.31／AP50 34.68で、Faster R-CNNとほぼ互角、SSD／YOLOv3より明確に上。</li>
+      <li>後ろ向き検証（AICCS単独）：全グレードAUCは内部0.922・GWCMC 0.909・TAHGMU 0.875。閾値別AUC（ASC-US+／LSIL+／HSIL+）は内部 0.923／0.950／0.960、GWCMC 0.929／0.946／0.930、TAHGMU 0.879／0.927／0.896。NPV（全グレード）はSYSMH 0.973・GWCMC 0.913・TAHGMU 0.958。正確度／感度／特異度（Fig.5）はGWCMC 0.850／0.902／0.810、SYSMH 0.881／0.906／0.874、TAHGMU 0.843／0.918／0.811。</li>
+      <li>前向きコホート（n=2,780、Table 1、全グレード）：AICCS単独 感度0.946・特異度0.890・正確度0.892・AUC 0.947・NPV 0.997。専門医 0.909・0.987・0.984・0.948・0.996。支援 0.991・0.996・0.995・0.993・1.000。閾値別ROC AUC（Fig.6、単独／専門医／支援）はASC-US+ 0.947／0.946／0.993、LSIL+ 0.968／0.975／0.998、HSIL+ 0.965／0.994／0.998。</li>
+      <li>無作為化試験（n=608、Table 2、全グレード）：AICCS単独 0.938・0.854・0.861・0.932。専門医 0.867・0.984・0.975・0.929。支援 1.000・0.989・0.990・0.995（感度・特異度・正確度・AUC）。論文の見出し「感度+13.3%」は支援1.000 vs 専門医0.867の差。閾値別ROC AUC（Fig.7、同順）はASC-US+ 0.944／0.959／0.995、LSIL+ 0.980／0.992／0.995、HSIL+ 1.000／0.992／0.995。登録 NCT04551287。報告はSTARD、CONSORT-AI、MI-CLAIMに準拠。</li>
+      <li>組織診サブスタディ（n=165、補足表9）：AICCS単独の感度0.965 vs 専門医1.000（P=0.101、有意差なし）、正確度0.836 vs 0.861（P=0.540）。HSIL+閾値では正確度0.728（AICCS）vs 0.740（専門医）。主研究の参照基準は、盲検化された専門家の細胞診診断（Methods「Gold standard」）。</li>
+      <li>時間と運用：AIのWSI評価は120秒未満、顕微鏡読影は約180秒（Results）。支援フローは「AI一次スクリーニング → 専門医がフラグ細胞を二次スクリーニングして最終判定」で、前向き・試験とも全例が人の確認を受けた。導入形態として論文は、オンプレミス／SaaS／スライド課金を挙げ、2023年時点でNMPAが細胞診AIのClass-II/III製品をいくつか承認済みと記す。AICCSはクラウド基盤で動き、論文に公開URL（ai-eng.cellsvision.com:3443）が印刷されている。</li>
+      <li>注釈（Methods・補足図1）：専門医6人（経験5年超）が全WSIを2人独立で注釈し、不一致は専門家が裁定。パッチ注釈は2,848 WSI（1人あたり約950枚）から71,613件（陽性2,010例分＋陰性838例分の52,077件）。21,157件が不一致で廃棄され、最終学習プールは105,533件（陽性53,456＋陰性52,077）。スライド単位ラベルは9,316 WSI（1人あたり約3,106枚；陽性2,571／陰性6,745）。注釈は手作業のみの第1段階と、AI提案ROIを専門医が確認・修正する第2段階の2相。</li>
+      <li>QCとスキャナー：適格基準は「覆われていない扁平上皮細胞が5,000個以上」。5,000未満、または血液・炎症・細胞の重なり・固定不良・乾燥・汚染で扁平上皮の75%超が覆われれば除外。EfficientNetのサムネイルモデルが不鮮明・不完全なスキャンを検出して人の確認へ。スキャナーはPRECICE 600（40倍、0.2529 µm/ピクセル）とKF-PRO-400-HI（40倍、0.2484 µm/ピクセル）。WSIは数十億ピクセル、数百MB〜数GB、各社独自形式。</li>
+      <li>著者が挙げる限界：(1)採取時のサンプリングと術者の経験による、AI以前の偽陰性。(2)施設ごとのLBC作製技術の差（TAHGMUでの低下と符合）。(3)SCCを独立カテゴリにできない（訓練SCCは35例・0.4%）。(4)AI導入の倫理・プライバシー・データセキュリティは未解決。</li>
+      <li><b>⚠️ 論文内部の不整合（1）：</b>補足表5の最初の2列の見出しは「AICCS単独 N=203／専門医 N=201」とあるが、本表Table 2と補足図2ではAICCS単独201／専門医203。列の中身（グレード別件数）は本表と一致するので、補足表の見出しが入れ替わっているとみられる。</li>
+      <li><b>⚠️ 論文内部の不整合（2）：</b>注釈件数の計算が合わない。71,613件集めて21,157件を捨てれば50,456件のはずが、最終セットの陽性だけで53,456件と印刷され、差はちょうど3,000件。第2段階でAI提案ROIが追加された可能性はあるが、論文はこの差を説明していない（未解決）。</li>
+      <li>対照（PLA病院、BMC Cancer 2024）：1,316例 → 85例除外 → 1,231例解析。高リスクのコルポスコピー集団、CIASシステム、約80秒/枚、参照基準は全例組織診。HSIL+のAUCはAI 0.621・手動LBC 0.597・HPV 0.521・LBC+HPV 0.570・AI+LBC 0.562・AI+HPV 0.578・HPV逐次LBC 0.572。LSIL+ではAI 0.631・手動LBC 0.637（手動が上）・HPV 0.524・LBC+HPV 0.577・AI+LBC 0.611・AI+HPV 0.572・HPV逐次LBC 0.572。生の判定内訳は手動LBC（NILM 480・ASC-US 386・LSIL 317・HSIL 45・AGC 3）、AI（陽性952・陰性279）、HR-HPV（陽性1,135＝16/18型 453・その他 555・型不明 127、陰性96）。</li>
+      <li>対照（Zhu 2021）：YOLOv3 → Xception（24細胞クラス）→ XGBoost＋核セグメンテーション → 論理決定木のハイブリッド。検出器のmAP 0.8233。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語集（病理医の言葉で）</summary>
+    <ul>
+      <li>AICCS ≒ この論文の細胞診AIの名前（AI-assisted cervical cancer screening system）。検出器＋ランダムフォレストの2段構え。</li>
+      <li>LBC ≒ 液状化細胞診（liquid-based cytology）。この研究の標本は沈降法LBC。従来の塗抹と違い、スキャンとAI処理に向く。</li>
+      <li>NILM ≒ 異常なし（negative for intraepithelial lesion or malignancy）。ベセスダ分類の陰性カテゴリ。</li>
+      <li>ASC-US ≒ 意義不明な異型扁平上皮細胞。検診の「拾うか落とすか」の境界にいるカテゴリで、AIの特異度が試される場所。</li>
+      <li>LSIL／HSIL ≒ 軽度／高度の扁平上皮内病変。HSIL+は、この論文ではASC-H・HSIL・SCCをまとめたスライド単位のカテゴリ。</li>
+      <li>AGC ≒ 異型腺細胞。扁平上皮系とは別に数える腺系の異常で、この論文でも独立カテゴリとして残されている。</li>
+      <li>WSI ≒ スライド全体のデジタル画像（whole slide image）。数十億ピクセル、数百MB〜数GB。</li>
+      <li>RetinaNet ≒ 物体検出の深層学習モデル。ここでは異常細胞の位置とクラスを拾う第1段。ResNet＋特徴ピラミッド（FPN）が背骨。</li>
+      <li>ランダムフォレスト ≒ 多数の決定木の多数決で分類する古典的手法。ここでは検出統計からスライドのグレードを決める第2段。</li>
+      <li>NPV ≒ 陰性的中率。「陰性」と言ったときの当たりやすさ。有病率が低い集団では、もともと高くなりやすい。</li>
+      <li>参照基準（ゴールドスタンダード）≒ 性能を測る物差し。この論文の主研究では専門家の細胞診診断そのもので、組織診ではない。ここが読みの急所。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Wang J, Yu Y, Tan Y, et al. Artificial intelligence enables precision diagnosis of cervical cytology grades and cervical cancer. <i>Nat Commun</i> 2024;15:4369（DOI: 10.1038/s41467-024-48705-3、PMCID PMC11111770、CC BY 4.0）。無作為化試験の登録はNCT04551287。論文の図はすべて全体のまま掲載し、切り抜きはしていない。対照の図は、Zhu X, et al. <i>Nat Commun</i> 2021;12:3541（DOI: 10.1038/s41467-021-23913-3、CC BY 4.0）のFig.4と、PLA病院の研究（<i>BMC Cancer</i> 2024、DOI: 10.1186/s12885-024-12532-y、CC BY 4.0）のFig.4・Fig.5を全体のまま掲載した。PLA論文は中堅誌であり、「違う結論の実在例」としてのみ使っている。第3層の模式図は、すべて論文に印刷された値から作図した（架空・推定の数字は使っていない）。模式図は新規文脈のChatGPTセッションで原図と照らしてレビューを受けた。今回のレビューでは、指摘の大半はレビュアー側が参照値を取り違えた（捏造した）もので、原典と直接照合して棄却した。一方で本物の指摘が2件あり — 注釈フロー図で「捨てられた注釈が最終プールに入る」ように読める矢印と、HSIL+の軸に全グレードの正確度を混ぜた参照棒 — は、公開前に修正した。帯A・Bの画像はChatGPT生成の想像図で、工程と現場の補完であり、証拠ではない。補足表5の見出しの入れ替わりと、注釈件数の3,000件の差は、論文内部の不整合として数字の倉庫に明記した。事実と数字は各原典で検証したものだけを掲載している。</p>
+</div>
+</body>
+</html>
