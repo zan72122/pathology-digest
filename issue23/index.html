@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第23回｜画像だけの剖検は、死因の3割を間違えた — 死後CT・MRIと通常剖検を182例で突き合わせた</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  h2.cmp { border-left-color:#6b4a2e; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.cmp { background:#6b4a2e; }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .corr { background:#f7efe4; border:1px solid #e0cdaa; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:12px; }
+  .corr b { color:#6b4a2e; }
+  .corr ul { margin:6px 0 2px 18px; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  .tag.sch { background:#66707a; }
+  .schemhead { font-size:13px; font-weight:700; color:#66707a; letter-spacing:.05em; margin:16px 0 8px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第23回</div>
+  <h1>画像だけの剖検は、死因の3割を間違えた<br>— 死後CT・MRIと通常剖検を182例で突き合わせた</h1>
+  <p class="cite">Roberts ISD, Benamore RE, Benbow EW, et al. <i>Lancet</i> 2012;379(9811):136–142（Post-mortem imaging as an alternative to autopsy in the diagnosis of adult deaths: a validation study）</p>
+
+  <p style="font-size:15px; margin-bottom:16px;">剖検への抵抗感から、「切らずに画像で死因を決められないか」という需要は昔からある。では全身CTとMRIを撮って、放射線科医に死因を書いてもらい、本物の剖検と突き合わせたら、どれだけ合うのか。検視例182例での答えは——死因が大きくずれる割合が、CTで32%、MRIで43%、両方の合意報告でも30%。ただし放射線科医が「自信あり、剖検は不要」と言えた症例に限れば16%まで下がった。この研究の急所は、精度そのものより「自分が当たっている症例を、自分で選べるか」にある。</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">画像単独は剖検の代わりにならない — だが「選べる症例」では話が違う</text>
+      <rect x="40" y="52" width="170" height="92" fill="#c0392b"/><text x="56" y="80" font-size="13" font-weight="700" fill="#fff">①不一致は3割</text><text x="56" y="102" font-size="11" fill="#fff">合意報告でも30%</text><text x="56" y="122" font-size="11" fill="#fff">CT 32%／MRI 43%</text>
+      <rect x="230" y="52" width="170" height="92" fill="#2e86ab"/><text x="246" y="80" font-size="13" font-weight="700" fill="#fff">②自信ありでは16%</text><text x="246" y="102" font-size="11" fill="#fff">「剖検不要」と言えた</text><text x="246" y="122" font-size="11" fill="#fff">88例では不一致16%</text>
+      <rect x="420" y="52" width="170" height="92" fill="#34556b"/><text x="436" y="80" font-size="13" font-weight="700" fill="#fff">③肺塞栓は全例見逃し</text><text x="436" y="102" font-size="11" fill="#fff">10例中10例</text><text x="436" y="122" font-size="11" fill="#fff">出血は全例検出と対照的</text>
+      <text x="40" y="170" font-size="12.5">著者らの結論は「置き換え」ではなく「剖検前のふるい分け＋症例ごとの選択」</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：死後画像（造影なしの全身CT＋MRI）は、通常剖検を基準にすると死因の大きな不一致が3〜4割。CTはMRIより正確だった。放射線科医の自信度は本物で、自信ありの症例では不一致が半分以下になる。弱点は血管系に集中し、肺塞栓は10例すべてを見逃した</figcaption>
+  </figure>
+
+  <h2>論文が飛ばす間：遺体がスキャナに届くまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="霊安室で書類を確認する病理医" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A1：霊安室で検視の確認</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="ボディバッグで遺体を運ぶ" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A2：放射線科へ運ぶ</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="CTスキャナに入る遺体" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A3：CTを撮る</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="MRIのコンソールと技師" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A4：MRIも撮る</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="モニタの前で話し合う医師" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A5：画像の前で死因を決める</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（過程のイメージ）。論文が始点と終点しか見せない工程の間を埋めたもの。実際の撮影は、生きた患者の診療を妨げないよう早朝7時前と夕方18時以降に行われ、遺体は密封されたボディバッグに入ったまま、仰向け・両腕を体側につけた姿勢で撮られた。剖検は画像の12時間以内</p>
+
+  <h2>方法の全体像：1例に報告書11通（Fig.1）</h2>
+  <figure>
+    <img src="assets/fig1.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.1：読影プロトコルの流れ。2人の一般放射線科医がCTとMRIを別々に独立読影→各モダリティの合意報告→4人で両方を見た合意報告（自信度と「剖検が必要か」を記録）。これに心臓専門放射線科医の報告（最初の100例）と神経放射線科医の報告が加わり、1例につき11通の報告書が作られた。読影者は剖検結果を知らされていない</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>無作為に近い症例選択</b><br>各研究日の「最初の検視例」を入れることで選択バイアスを避けた。除外は画像の同意が取れない例と、体重100kg超の高度肥満のみ。症例の顔ぶれは検視の日常そのもの（地域で発見された原因不明死が54%）。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>「大きな不一致」の定義</b><br>死因の病理タイプや臓器が違う場合を「大」、同じ系統内の揺れ（虚血性心疾患 vs 急性心筋梗塞など）を「小」とした。大の不一致は国の死亡統計を歪めるが、検視官の判断（自然死か否か）を必ずしも変えない——著者らがあえてこの定義を選んだ理由がここにある。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>剖検を「正解」と置く危うさ</b><br>基準は通常剖検。だが著者ら自身が考察で、剖検が絶対の正解とは限らないと書く（画像で見えた小脳梗塞を剖検が見逃した例が1例ある。英国の監査では剖検報告の4分の1が「不良・不十分」だった）。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s2_1.png" alt="模式図：症例の流れ" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>症例の目減り。<b>勘所：</b>208例のうち15例はスキャナの故障・データ不完全・ディスク障害で消えた。「画像で剖検を代替する」研究自体が、機械の故障で症例を落としている</figcaption></figure>
+    <figure><img src="assets/schem_s2_2.png" alt="模式図：剖検不要の割合" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>「剖検は不要」と言えた割合。<b>勘所：</b>CTとMRIを両方使った合意報告でも48%。つまり半分以上の症例では、放射線科医自身が「切って確かめてほしい」と言った</figcaption></figure>
+  </div>
+
+  <h2>難解な表を読む：不一致率の行列（Table 3）</h2>
+
+  <p class="schemhead">第3層：模式図で骨格を見る（Table 3の描き直し）</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1_1.png" alt="模式図：大きな不一致率" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>大きな不一致率と95%CI。<b>勘所：</b>MRI（43%）がCT（32%）より有意に悪い（差+10ポイント、p=0.0046）。軟部組織に強いはずのMRIが、死後変化の前ではCTに負けた</figcaption></figure>
+    <figure><img src="assets/schem_s1_2.png" alt="模式図：自信ありとなしの不一致" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>自信度で割った不一致率。<b>勘所：</b>この研究で一番大事な対比。「当たっている症例を自分で選べる」なら、不一致は16%まで下がる。逆に自信なしのMRIは59%——半分以上が大きくずれる</figcaption></figure>
+    <figure><img src="assets/schem_s5_2.png" alt="模式図：読影者間不一致" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>読影者同士の不一致。<b>勘所：</b>剖検との比較の前に、同じ画像を読む2人の放射線科医の間で既に約4分の1が大きくずれている。「画像の客観性」は読み手の再現性の上にしか立たない</figcaption></figure>
+    <figure><img src="assets/schem_s3_2.png" alt="模式図：死因の臓器別" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>剖検死因の臓器別構成。<b>勘所：</b>心臓・冠動脈が40%。つまりこの研究は実質的に「突然死の心臓を画像で読めるか」の研究であり、その心臓こそが画像の弱点だった</figcaption></figure>
+  </div>
+
+  <h2>死後の変化と、本物の病変（Fig.2）</h2>
+  <figure>
+    <img src="assets/fig2.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.2：死後変化と病変。A＝上腹部のCT。血管内のガス（腐敗による死後変化）と腹腔内の遊離ガス——死後変化のガスか、生前の穿孔か、区別がつかない。B＝頭部CT。頭蓋内のガスで灰白質と白質の区別がつかない。C＝腹部大動脈瘤破裂（本物の病変）と後腹膜出血。D＝T2強調MRI。心筋梗塞の破裂による心嚢血腫</figcaption>
+    <p class="legend">読み方：AとBが「死体であること」自体が作るノイズ、CとDが「それでも画像が捉える本物」。この研究の最初の10例は、放射線科医がこの死後変化に慣れるための訓練に使われ、解析から外された。<b>生きた患者の画像の読み方は、死体にはそのまま使えない</b>——それが訓練症例が必要だった理由</p>
+  </figure>
+
+  <div class="corr">
+    <b>対応関係（Fig.2と結果の数字）</b>
+    <ul>
+      <li>Dのような出血は画像の得意分野で、心嚢血腫10例・大動脈瘤破裂6例・頭蓋内出血4例は合意報告が全例検出した。</li>
+      <li>逆にAのガス問題は実害になった：穿孔した十二指腸潰瘍を1例見逃した（腐敗ガスと穿孔の区別がつかないため）。</li>
+      <li>死後の凝血塊と生前の血栓は断層像では区別できない——これが肺塞栓10例全例見逃しの機序として考察に書かれている。</li>
+    </ul>
+  </div>
+
+  <h2>何を当て、何を外したか（Table 5）</h2>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s3_1.png" alt="模式図：見逃しと過大評価" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Table 5の描き直し。<b>勘所：</b>肺塞栓は見逃し10/10（100%）。造影できない死後画像では、血管の中の血栓が原理的に見えない。一方、肺炎は心不全による肺水腫と読み間違えられることが多かった（見逃し32%）</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/fig3.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.3：一般放射線科医の死因の「定式化エラー」の頻度（最初の6バッチ）。死因診断書のIa・b・cの間に論理的な因果関係がない「順序エラー」と、根拠のない死の様式の記載が「大きな定式化エラー」。バッチを重ねるごとに定式化は改善した——しかし剖検との大きな不一致率は経験では下がらなかった（本文）。なおこの図の数値は本文に印刷されていないため、本ページでは値を読み取って使っていない</figcaption>
+  </figure>
+
+  <h2 class="cmp">第2層：同じ形式の実在図で読み比べる</h2>
+
+  <figure>
+    <img src="assets/cmp_wag_fig3.png" alt="Wagensveld 2019 Fig.3" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>Wagensveld IM, et al. <i>PLoS ONE</i> 2019（エラスムスMC、低侵襲剖検の実装研究、46例、CC BY 4.0）のFig.3。主要診断の検出率を、画像の確信度スコア（0＝検出できず〜3＝生検なしで確実）で積み上げた図。MRIは主要診断96件中82件（85.4%）、CTは65件（67.7%）を検出した</figcaption>
+  </figure>
+  <div class="corr">
+    <b>違う結論（ここが第2層の急所）</b>
+    <ul>
+      <li>Roberts 2012では、剖検との不一致率はCT 32%＜MRI 43%で「CTの勝ち」だった。Wagensveld 2019では、主要診断の検出率はMRI 85.4%＞CT 67.7%で順位が逆転する。</li>
+      <li>ただし測っているものが違う：Robertsは「死因が剖検と合うか」、Wagensveldは「低侵襲剖検が見つけた診断のうち、各モダリティがどれだけ拾ったか」。分母も基準も違う数字を、同じ「CT vs MRI」の勝敗表に載せてはいけない——という読み方自体が、この対比の学びである。</li>
+      <li>もう1つの違い：Wagensveldの低侵襲剖検にはCTガイド下生検が含まれる。臨床の質問84件への回答率は、CT単独40.5%・MRI単独71.4%に対し、生検を含む全体では84.5%。画像単独の弱さは、両研究で共通している。</li>
+    </ul>
+  </div>
+
+  <figure>
+    <img src="assets/cmp_wag_fig1.png" alt="Wagensveld 2019 Fig.1" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>同じWagensveld 2019のFig.1：低侵襲剖検の物流フロー図。検視の流れ図という形式はRobertsのFig.1（読影プロトコル）と同型で、「方法を図にする」とはどういうことかの対比になる。実装研究では、読影の段取りより先に「遺体と検体がどう流れるか」が図になる</figcaption>
+  </figure>
+
+  <p class="schemhead">第3層：対照研究の模式図</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s5_1.png" alt="模式図：Blokker 2018" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Blokker 2018（99例、生検付き低侵襲剖検 vs 通常剖検）。<b>勘所：</b>生検を足すと、死因の一致は通常剖検と並び（97% vs 95%、P=.73）、主要診断の検出では通常剖検を上回る（90% vs 78%）。「画像だけ」への Roberts の否定は、「画像＋生検」にはそのまま当てはまらない（原図は転載条件を確認できないため数字のみ使用）</figcaption></figure>
+    <figure><img src="assets/schem_s4_1.png" alt="模式図：Thayyil 2013の年齢別一致率" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Thayyil 2013（胎児・小児400例、低侵襲剖検 vs 通常剖検）。<b>勘所：</b>胎児では95%前後の一致が、1歳を超えた小児では53.6%まで落ちる（見逃しの中心は肺炎と心筋炎）。対象の年齢が答えを変える——成人182例の Roberts と並べると、「死後画像は使えるか」という問いの立て方自体が粗いことが分かる（原図は転載条件を確認できないため数字のみ使用）</figcaption></figure>
+    <figure><img src="assets/schem_s4_2.png" alt="模式図：CTとMRIの順位の逆転" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>CTとMRIの順位の逆転。<b>勘所：</b>灰色はRobertsの不一致率（低いほど良い）、青はWagensveldの検出率（高いほど良い）。同じ2つのモダリティでも、物差しを変えると勝者が入れ替わる</figcaption></figure>
+  </div>
+
+  <h2>論文の周辺：夜の放射線科と、検視の現場</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="夜の放射線科" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B1：夜の放射線科</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="死因診断書を書く" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B2：死因の「定式化」</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="剖検室" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B3：画像の後に剖検</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="検視官と書類" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B4：検視官への報告</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="遺族への説明" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B5：切らない選択肢</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（周辺のイメージ）。撮影は診療時間外、剖検はその12時間以内に6人の上級病理医が行った。英国では検視剖検が全死亡の22%に及ぶ一方、剖検報告の質への監査批判と、1990年代末の臓器保持スキャンダルをきっかけにした市民の抵抗感が、「切らない代替手段」への需要を押し上げていた——という制度の事情が、この研究の背景にある</p>
+
+  <div class="gossip">
+    <b>背景（ゴシップではなく、論文に印刷された事実）：</b>マンチェスターでは1990年代から、ユダヤ教徒コミュニティ、続いてより大きなイスラム教徒コミュニティの要望に応えて、死後MRIで死因を出すサービスが実際に運用されており、放射線科医の死因は90%の症例で検視官に剖検なしで受け入れられていた。つまりこのサービスは、精度が検証されるより先に社会の要請で走り始めていた。本研究は英国保健省の委託研究で、利害相反の申告はない。劇的な成功談・大金・大失敗といった「人間背景」は、一次資料で確認できるものがなかったため、この回では載せていない。
+  </div>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> CT・MRI・合意報告のうち、剖検との大きな不一致率が最も低かったのはどれで、何%？</p>
+    <p>→ 合意報告（CT+MRI）の30%。ただしCT単独（32%）との差は小さく、「両方撮れば劇的に良くなる」わけではない。両モダリティとも大きくずれたのに合意で直った症例は2例だけだった。</p>
+    <p><b>Q2.</b> 放射線科医が「自信あり、剖検は不要」とした合意報告の88例で、不一致率は何%まで下がった？</p>
+    <p>→ 16%（95%CI 10–25）。自信なしの症例の44%と比べて28ポイント低い。著者らは、この水準なら臨床の死亡診断書の誤り率と同程度で、法的医学的に受け入れ可能かもしれないと書く。</p>
+    <p><b>Q3.</b> 画像が全例検出したものと、全例見逃したものは？</p>
+    <p>→ 検出は出血（心嚢血腫10/10、大動脈瘤破裂6/6、頭蓋内出血4/4）。見逃しは肺塞栓（10/10）。死後の凝血塊と生前の血栓が断層像で区別できないことが、機序として考察されている。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>コホート：検視例208例を登録し、画像不完全（スキャナ故障・データ不完全・ディスク障害）15例と防腐処理済み1例を除外、最初の10例を訓練用として、182例を解析。症例は各研究日の最初の検視例で、除外基準は画像への同意なしと体重100kg超のみ。施設はオックスフォードとマンチェスター、2006年4月〜2008年11月。検視の経緯は地域で発見・原因不明99例（54%）、目撃あり突然死39例（21%）、病院死・原因不明25例（14%）、術後11例（6%）、外傷後4例、産業疾患疑い2例、薬物関連2例。</li>
+      <li>撮影条件：CTはオックスフォード8列・マンチェスター16列のMDCT（脳3.75mm連続、頭頂〜恥骨結合のボリューム撮影、120kV）。MRIは脳・頸部・胸部・腹部・骨盤の各シーケンスで、最初の30例の後に脳のdual echoをFLAIRに替え、心臓の短軸T2を追加。撮影は7時前・18時以降の時間外。剖検は画像の12時間以内に6人の上級病理医が実施し、必要に応じて組織・毒性検査。</li>
+      <li>読影の段取り：一般放射線科医2人が症例ごとにCTかMRIを交互に独立読影→モダリティ別の合意報告→4人で両モダリティの合意報告（自信度 definite/probable/possible/unascertained と「剖検が必要か」を記録）。心臓専門放射線科医は最初の100例（解析97例）、神経放射線科医は脳のみで死因は作らない。1例あたり報告書11通。合意報告の自信度の内訳はdefinite 88例（48%）、probable 52例（29%）、possible 29例（16%）、unascertained 13例（7%）。</li>
+      <li>主な結果（Table 3）：大きな不一致率はCT 32%（95%CI 26–40）、MRI 43%（36–50）、合意30%（24–37）。MRIはCTより10ポイント（3–17）悪く（p=0.0046）、合意より13ポイント（6–19）悪い。「剖検不要」とされた割合はCT 34%（62/182）、MRI 42%（76/182）、合意48%（88/182）。自信ありの場合の不一致率はCT 16%（9–27）、MRI 21%（13–32）、合意16%（10–25）で、自信なし（41%・59%・44%）との差はCT 25ポイント（p=0.0006）、MRI 37ポイント（p&lt;0.0001）、合意28ポイント（p&lt;0.0001）。</li>
+      <li>読影者間（Table 4）：2人の独立報告が揃ったのはCT 174/182、MRI 172/182。両者とも「未確定」はCT 14/174（8%）、MRI 12/172（7%）。両者が死因を出した症例での読影者間の大きな不一致はCT 34/131（26%）、MRI 27/124（22%）。</li>
+      <li>専門医：心臓専門放射線科医の不一致は30/97（31%）で一般の31/97（32%）と変わらず、自信あり36例中の不一致は5例（14%）。神経放射線の報告が求められたのは6例のみで、一般読影の死因を変えることはなかった（細菌性髄膜炎の1例は神経放射線でも正常とされた）。経験を積んでも大きな不一致率は下がらず、下がったのは死因の定式化の質だけだった。</li>
+      <li>当てたもの・外したもの：合意報告は心嚢血腫10例（心筋梗塞破裂6・大動脈瘤破裂／解離4）、大動脈瘤破裂6例、頭蓋内出血4例を全例検出。ただし心嚢血腫の2例は原因を大動脈側に誤帰属し、くも膜下出血3例中2例はCTで見えMRIで見えなかった。悪性腫瘍が死因の10例（気管支3・膵2・大腸2・中皮腫1・胆嚢1・咽頭1）では、大腸がんは画像で同定できず、胆嚢がんは十二指腸がんと誤認、膵がんも誤認があった。Table 5（合意報告）：冠動脈疾患は見逃し12/86（14%）・過大評価15/95（16%）、肺塞栓は見逃し10/10（100%）・過大評価1/1、気管支肺炎は見逃し9/28（32%）・過大評価4/28（14%）、腸梗塞は見逃し4/6（67%）・過大評価1/3（33%）。要旨の「よくある画像エラー」の件数（虚血性心疾患27・肺炎13・腹腔内病変16・肺塞栓11）は報告全体での合算で、Table 5の合意報告のみの数字とは別集計。</li>
+      <li>剖検死因の構成（Table 2、複数計上）：病理タイプでは血管性142/276（51%）、感染33（12%）、炎症・線維化25（9%）、解剖学的22（8%）、生化学・代謝19（7%）、腫瘍19（7%）、中毒7（3%）、外傷5（2%）、窒息4（1%）。臓器では心臓・冠動脈113/283（40%）、呼吸器58（20%）、消化管26（9%）、中枢神経19（7%）、大動脈・末梢動脈16（6%）、肝胆膵14（5%）、内分泌11（4%）、肺動脈10（4%）など。</li>
+      <li>工程の現実：撮影は生きた患者の診療と競合しない時間外に行われ、実サービス化の際の論点として著者ら自身が挙げている。MRIプロトコルは研究の途中で変更され、CTの列数は施設で違う。マンチェスターの放射線科医には死後MRIの経験があったが死後CTの経験はなく、オックスフォード側はどちらも未経験だった。症例の検討会議は13バッチ（10〜20例ずつ）で、2007年1月〜2010年11月に及んだ。</li>
+      <li>著者らの注意点：(1)剖検を絶対の基準と置く前提自体が揺らぐ（画像で見えた小脳梗塞を剖検が見逃した例、剖検報告の質のばらつき、再現性を測れない解剖という行為の性質）。(2)造影なしの断層像では動脈閉塞・梗塞の検出が原理的に弱く、死後血管造影が開発中。(3)死後の凝血塊と生前の血栓は区別できない。(4)生化学的・毒性学的な死因や窒息死は画像では診断できないため、病理医による外表検査を含む多職種の柔軟な運用を提案。(5)画像で剖検を置き換えれば、肺塞栓などの系統的な偏りが死亡統計に入る。(6)MRIは通常剖検より高くつくとされ、費用も論点（本論文に費用の数値は印刷されていない）。</li>
+      <li>対照研究の数字：Blokker 2018（Radiology、DOI: 10.1148/radiol.2018180924）は99例で、死因の一致は低侵襲（CT+MRI+生検）vs 通常剖検で91/99（92%）、合意死因との一致は97% vs 95%（P=.73）、主要診断（グループ化）288件の検出は90% vs 78%、臨床で疑われていなかった死因が17%、臨床の質問219件への回答は86% vs 83%（P=.35）。Wagensveld 2019（PLoS ONE）は46例で、主要診断96件の検出はCT 67.7%・MRI 85.4%、その49.0%が新規診断、臨床の質問84件への回答は全体84.5%（CT単独40.5%・MRI単独71.4%）、平均費用は低侵襲全体€1,296（脳生検なし€1,087）、CT €187、MRI €284。Thayyil 2013（Lancet）は400例で一致率89.3%（胎児≤24週94.6%・&gt;24週95.7%・新生児81.0%・乳児84.9%・小児1–16歳53.6%）、41%の症例では完全な剖検は不要と判断され、その部分集合での一致率は99.4%。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>未検証・不明点（論文が書いていないこと）</summary>
+    <ul>
+      <li>原典Fig.3（定式化エラーの頻度）のバッチごとの数値は本文に印刷されていない。本ページでは読み取り値を使っていない。</li>
+      <li>費用の数値は本論文に印刷されていない（MRIは通常剖検より高価という記述のみ）。費用の数字は対照研究Wagensveld 2019のもので、本編の数字と混同しないこと。</li>
+      <li>感度・特異度の形の集計（疾患ごとの2×2表）は、肺塞栓のサブセットなど一部を除き印刷されていない。Table 5の「見逃し／過大評価」が最も近い形。</li>
+      <li>「自信ありなら法的医学的に許容可能」という判断は、臨床の死亡診断書の誤り率との比較に基づく著者らの解釈であり、検証された閾値ではない。</li>
+      <li>Blokker 2018とThayyil 2013の原図は、転載条件を確認できないため本ページでは転載していない（数字のみ引用し、その旨を模式図のキャプションに明記）。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語集（病理医の言葉で）</summary>
+    <ul>
+      <li>検視（coronial）剖検 ≒ 死因が不明・不自然の可能性がある死に対して、検視官（coroner）の権限で行われる剖検。同意に基づく病院剖検とは制度が違う。本研究の症例はすべて検視例。</li>
+      <li>低侵襲剖検（minimally invasive autopsy, MIA）≒ 画像＋必要最小限の生検などで死因に迫る方式。画像のみで生検を含まない方式と、生検を含む方式は性能が違う（第2層の対比参照）。</li>
+      <li>大きな不一致（major discrepancy）≒ 本研究の定義では、画像と剖検で死因の病理タイプや臓器が違うこと。小さな不一致は同じ系統内の揺れ。</li>
+      <li>定式化エラー（formulation error）≒ 死因そのものの当たり外れとは別に、死亡診断書の書き方（因果の順序や根拠のない死の様式）の誤り。Fig.3の対象。</li>
+      <li>死後変化 ≒ 腐敗による血管内・頭蓋内のガス、死後の凝血塊など。生前の病変との区別が、死後画像読影の固有の難しさ。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Roberts ISD, Benamore RE, Benbow EW, Lee SH, Harris JN, Jackson A, Mallett S, Patankar T, Peebles C, Roobottom C, Traill ZC. Post-mortem imaging as an alternative to autopsy in the diagnosis of adult deaths: a validation study. <i>Lancet</i> 2012;379(9811):136–142（DOI: 10.1016/S0140-6736(11)61483-9、PMCID PMC3262166、PMID 22112684）。論文の図はすべて全体のまま掲載し、切り抜きはしていない。対照の図は、Wagensveld IM, et al. <i>PLoS ONE</i> 2019;14(7):e0219291（DOI: 10.1371/journal.pone.0219291、CC BY 4.0）のFig.1・Fig.3を全体のまま掲載した。Blokker BM, et al. <i>Radiology</i>（DOI: 10.1148/radiol.2018180924）とThayyil S, et al. <i>Lancet</i> 2013;382:223–233（DOI: 10.1016/S0140-6736(13)60134-8）は、転載条件の確認できない図を転載せず、印刷された数字のみを引用した。第3層の模式図は、すべて各論文に印刷された値からプログラム作図した（架空・推定の数字は使っていない。原典Fig.3については数値が印刷されていないため、描き直し自体を行っていない）。模式図は新規文脈のChatGPTセッションで原典の値のカードと並べてレビューを受けたが、今回のレビュアーはモンタージュに存在しない「感度・特異度のパネル群」を捏造し、それに対して合格・条件付き合格の判定を返したため、実ファイルと照合して判定の全件を棄却した（採用した指摘はゼロ。実質の審査ゲートは、模式図の全値が検証済みノートの印刷値からプログラム作図されていることと、制作側の目視照合である）。帯A・Bの画像はChatGPT生成の想像図で、工程と現場の補完であり、証拠ではない。事実と数字は各原典で検証したものだけを掲載している。</p>
+</div>
+</body>
+</html>
