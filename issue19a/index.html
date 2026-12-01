@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第19回 番外編｜同じ数字、違う顔（その2） — 図の形式で読みが変わる</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 6px; padding-left: 9px; border-left: 5px solid #34556b; }
+  .ds { font-size: 13px; color:#555; margin-bottom: 10px; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#66707a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第19回 番外編</div>
+  <h1>同じ数字、違う顔（その2）<br>— 図の形式で読みが変わる</h1>
+  <p class="cite">使う数字は第19回（Vlachogiannis G, et al. <i>Science</i> 2018、患者由来オルガノイド）と対照論文（Ooft 2019、Tiriac 2018）のものだけ。同じデータを、医学論文でよく見る別の形式に描き直した。これは元の論文の主張ではなく、「形式の読み方」のページ。ものの見方は3つ — ①大きく見える／小さく見える、②有意差があるように見える／ないように見える、③誌面の場所取りと注釈の付けやすさ。図中の赤字は「架空のデータ」の印で、目読み値にはその旨が書いてある。架空・推定の数字は、論文の結果として引用しないこと。</p>
+
+  <h2>① 「感度100%」は、どう見せるか</h2>
+  <p class="ds">データ：オルガノイドの反応と患者の反応の一致（21件の比較。感度100%／特異度93%／陽性的中率88%／陰性的中率100%）</p>
+  <div class="schem">
+    <figure><img src="assets/f1a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>横棒グラフ。長さで比べる基準の形。100%が2つ並ぶ迫力も、そのまま出る</figcaption></figure>
+    <figure><img src="assets/f1b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ。面積の誇張がなく、点の位置だけで比べる。100と88の差は、棒より静かに見える</figcaption></figure>
+    <figure><img src="assets/f1c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>アイコンアレイ。1アイコン＝1件。%の裏にある「21件」という分母が見える</figcaption></figure>
+    <figure><img src="assets/f1d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>軸を80%から始めると、88%が「半分以下」に見える。差の誇張の見本</figcaption></figure>
+    <figure><img src="assets/f1e.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>同じ88%でも、nが大きければひげは短い（n=210は仮の例）。%だけでは確かさは分からない</figcaption></figure>
+  </div>
+
+  <h2>② RB1の2×2表は、形式でこう変わる</h2>
+  <p class="ds">データ：RB1増幅（Log2R&gt;0.6）とパルボシクリブ感受性（生存率&lt;60%）。実数は 4／0／2／12、P&lt;0.005</p>
+  <div class="schem">
+    <figure><img src="assets/f2a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>モザイクプロット。2×2表を面積にした形。「0件」のセルは幅を持たない</figcaption></figure>
+    <figure><img src="assets/f2b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>件数の棒グラフ。4件と12件の差は正直に出るが、「割合」の話は消える</figcaption></figure>
+    <figure><img src="assets/f2c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>100%積み上げ棒。各群の中身の割合だけが残り、群の大きさ（4件と14件）は消える</figcaption></figure>
+    <figure><img src="assets/f2d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>バルーンプロット。円の面積が件数。0件は点にすらならない</figcaption></figure>
+    <figure><img src="assets/f2e.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>割合のフォレストプロット。ひげはnからの概算。4/4の「100%」にも、長いひげが付く</figcaption></figure>
+  </div>
+
+  <h2>③ 樹立率70%の見せ方</h2>
+  <p class="ds">データ：細胞量2+以上の生検でオルガノイドが育った割合（70%）。対照はOoft 2019の63%</p>
+  <div class="schem">
+    <figure><img src="assets/f3a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドーナツグラフ。70%の「大きさ」を面積で感じる形</figcaption></figure>
+    <figure><img src="assets/f3b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ワッフルチャート。100マスのうち70マス。割合と総量が同時に見える</figcaption></figure>
+    <figure><img src="assets/f3c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>2つの研究を並べる。70%と63%、「7ポイント差」は棒だとこの程度の差</figcaption></figure>
+    <figure><img src="assets/f3d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>細胞量ゲートの概念図。壊死が多くても落ちず、細胞量で決まった、という原図の構造を1枚に</figcaption></figure>
+  </div>
+
+  <h2>④ 変異の重なり 115・5・12</h2>
+  <p class="ds">データ：親腫瘍とオルガノイドの変異の重なり（共有115／組織のみ5／PDOのみ12。96%一致）</p>
+  <div class="schem">
+    <figure><img src="assets/f4a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>積み上げ棒。全体132件の中での内訳。5件の小ささがそのまま出る</figcaption></figure>
+    <figure><img src="assets/f4b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ツリーマップ。面積で読む形式。5件は、名前を書き込む場所にも困る</figcaption></figure>
+    <figure><img src="assets/f4c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドーナツグラフ。「96%一致」という数字の印象を、面積が後押しする</figcaption></figure>
+    <figure><img src="assets/f4d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドットグリッド。1点＝1変異。数え直せることが、この形式の強み</figcaption></figure>
+  </div>
+
+  <h2>⑤ 継代しても、どれだけ同じか（R²）</h2>
+  <p class="ds">データ：継代5〜13での親腫瘍との一致（変異 R²=0.96／コピー数 0.97／RNA発現 0.70）</p>
+  <div class="schem">
+    <figure><img src="assets/f5a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ。0.70だけがはっきり低く見える、基準の形</figcaption></figure>
+    <figure><img src="assets/f5b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ。点の位置だけ比べる。0.96と0.97の差は、ほぼ消える</figcaption></figure>
+    <figure><img src="assets/f5c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>レーダーチャート。3軸を1枚に。RNA発現の「へこみ」が、形として目立つ</figcaption></figure>
+    <figure><img src="assets/f5d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>散布図の模式。R²の裏にある点の散らばりを想像させるための見本（点は架空）</figcaption></figure>
+  </div>
+
+  <h2>⑥ 用量反応曲線の読み替え</h2>
+  <p class="ds">データ：F-014のパクリタキセル用量反応（原図Fig.2Bからの目読み。治療前と増悪時でGI50に約4倍の差）</p>
+  <div class="schem">
+    <figure><img src="assets/f6a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>対数軸の用量反応曲線。医学論文の標準形。曲線の開きが、感受性の差そのもの</figcaption></figure>
+    <figure><img src="assets/f6b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>曲線下面積（AUC）に色を付けた形。「効かなさの総量」として読む読み方もある</figcaption></figure>
+    <figure><img src="assets/f6c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ヒートマップ化。曲線が色の帯になる。正確な値は消え、パターンだけが残る</figcaption></figure>
+    <figure><img src="assets/f6d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スモールマルチプル。1曲線ずつ同じ軸で並べると、重なりの錯覚が消える</figcaption></figure>
+    <figure><img src="assets/f6e.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>GI50の推定値だけを抜き出した棒。曲線全体が、1つの数字に圧縮される</figcaption></figure>
+  </div>
+
+  <h2>⑦ 腫瘍量の推移（RECIST）をどう描くか</h2>
+  <p class="ds">データ：F-014の腫瘍量（原図Fig.2Aからの目読み。総腫瘍量 約100→79→112、標的病変 約41→25→38）</p>
+  <div class="schem">
+    <figure><img src="assets/f7a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スロープグラフ。3時点の上り下りが、線の傾きになる</figcaption></figure>
+    <figure><img src="assets/f7b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>変化率のウォーターフォール風。腫瘍学の定番の並べ方だと、1例でも「分布」に見えてくる</figcaption></figure>
+    <figure><img src="assets/f7c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>バレットグラフ。基準（治療前=100）との差を、1本の中で読む形式</figcaption></figure>
+  </div>
+
+  <h2>⑧ CD31スコア：「下がった」をどう見せるか</h2>
+  <p class="ds">データ：ゼノグラフトのCD31スコア（原図Fig.3Bからの目読み。効いた患者R-005は約7→約2でp=0.03、効かなかったR-009は約7→約5で有意差なし）</p>
+  <div class="schem">
+    <figure><img src="assets/f8a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ダンベルプロット。前後の2点を結ぶ。「下がった量」が線の長さになる</figcaption></figure>
+    <figure><img src="assets/f8b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>患者本人のCD31の推移をスロープで（治療前→奏効→増悪、目読み）。1人の時間軸になると、物語になる</figcaption></figure>
+    <figure><img src="assets/f8c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>変化量（Δ）だけの棒。−5と−2、「差の差」が主役になる</figcaption></figure>
+    <figure><img src="assets/f8d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>有意差ブラケットを付けるかどうかで、同じ棒の「差がありそう」度が変わる。p値の視覚的な演出</figcaption></figure>
+  </div>
+
+  <h2>⑨ 同じ患者、2つの病変（TAS-102）</h2>
+  <p class="ds">データ：R-019の2病変のオルガノイドの用量反応（原図Fig.4Bからの目読み。GI50に約8倍の差）</p>
+  <div class="schem">
+    <figure><img src="assets/f9a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>用量反応曲線。Seg 5（効いた病変）とSeg 2（効かなかった病変）の開きが、そのまま感受性の差</figcaption></figure>
+    <figure><img src="assets/f9b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>GI50比の対数ダンベル（推定）。「約8倍の差」は、対数軸ではこの距離になる</figcaption></figure>
+    <figure><img src="assets/f9c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>最高濃度での生存率だけの棒。曲線の途中経過は、全部消える</figcaption></figure>
+  </div>
+
+  <h2>⑩ 予測の当たり外れをAUCで比べる</h2>
+  <p class="ds">データ：Ooft 2019のオルガノイド予測テストのAUC（イリノテカン 0.96／5-FU＋オキサリプラチン 0.5556）</p>
+  <div class="schem">
+    <figure><img src="assets/f10a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ROC曲線。曲線は架空だが、AUCの値は論文のもの。0.96と0.56の違いを「面積の差」で見る形式</figcaption></figure>
+    <figure><img src="assets/f10b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>AUCのフォレストプロット。5-FU＋オキサリプラチンの信頼区間（0.1051–1.006）だけが論文の実値で、0.5をまたぐ</figcaption></figure>
+    <figure><img src="assets/f10c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ＋0.5の基準線。「偶然と同等」の線が1本あるだけで、0.56の読み方が変わる</figcaption></figure>
+  </div>
+
+  <h2>⑪ 生存の差をどう見せるか（Tiriac 2018）</h2>
+  <p class="ds">データ：オルガノイド由来の署名で分けた術後患者のPFS（中央値 772日 vs 373日、HR 0.54、n=55）</p>
+  <div class="schem">
+    <figure><img src="assets/f11a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>カプラン・マイヤー風。曲線は架空で、中央値だけが論文の値。階段の形は「それらしく」見える、ということへの注意</figcaption></figure>
+    <figure><img src="assets/f11b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>中央値だけの棒グラフ。772と373、「約2倍」が長さになる</figcaption></figure>
+    <figure><img src="assets/f11c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>22/66のドーナツ。標準化学療法5剤すべてに鈍感だったオルガノイドが、全体の33%</figcaption></figure>
+    <figure><img src="assets/f11d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>HR 0.54の単点フォレスト。1研究でも、フォレストの文法（1をまたぐかどうか）で読める</figcaption></figure>
+  </div>
+
+  <h2>⑫ 有意差があるように見える／見えない</h2>
+  <p class="ds">データ：第19回まわりのp値（細胞量ゲート χ² p&lt;0.0001、RB1 P&lt;0.005、CD31 p=0.03、生存 p=0.04）と、割合の信頼区間</p>
+  <div class="schem">
+    <figure><img src="assets/f12a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>−log10(p)の棒。p値の「桁の差」を長さに変える形式。小さいpほど、長くなる</figcaption></figure>
+    <figure><img src="assets/f12b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>エラーバーの三態。なし／SE／95%CIで、同じデータの「確かさ」の見え方が変わる</figcaption></figure>
+    <figure><img src="assets/f12c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>同じ100%でも、nで信頼区間の下限が違う（40/40は架空の例）。「全例」はnとセットで読む</figcaption></figure>
+  </div>
+
+  <h2>⑬ 紙面とレイアウトの視点</h2>
+  <p class="ds">医学の話ではなく、図が紙面でどう振る舞うかの話。</p>
+  <div class="schem">
+    <figure><img src="assets/f13a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>大きな円グラフは約1/2ページ。同じ内容は、3行の表ならはるかに小さく済む</figcaption></figure>
+    <figure><img src="assets/f13b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>3行の表。場所を取らず、値は正確そのまま。パターンを見る力ではグラフに負ける</figcaption></figure>
+    <figure><img src="assets/f13c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>小さい図でも、注釈が分母・出典・読み方まで担える</figcaption></figure>
+    <figure><img src="assets/f13d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>4パネルを1図に詰めれば紙面は節約できる。代わりに各パネルは小さく、読みにくくなる</figcaption></figure>
+  </div>
+
+  <h2>⑭ 複雑な形式の見本</h2>
+  <p class="ds">ここからは、実データだけでは描けない軸を「架空のデータ」と図中に明記して補った、形式の見本が中心。</p>
+  <div class="schem">
+    <figure><img src="assets/f14a.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>メタアナリシスのフォレストプロット。複数研究を1枚に並べ、下のダイヤモンドが統合値（研究は架空）</figcaption></figure>
+    <figure><img src="assets/f14b.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ファンネルプロット。効果とばらつきの左右の非対称から、出版バイアスを読む（架空の研究群）</figcaption></figure>
+    <figure><img src="assets/f14c.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>薬剤反応ヒートマップの模式。アンカー症例（ERBB2増幅例のラパチニブ反応など）の定性パターンを、色で並べた形</figcaption></figure>
+    <figure><img src="assets/f14d.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>バイオリンプロット。平均だけでなく分布の形まで見せる形式（架空の分布）</figcaption></figure>
+  </div>
+
+  <details>
+    <summary>図を読む前の自問（5項目）</summary>
+    <ul>
+      <li>軸は0から始まっているか。切れていたら、差は割り引いて読む。</li>
+      <li>nはいくつか。%が立派でも、nが小さければひげは長い。</li>
+      <li>エラーバーは何を表すか。SDか、SEか、95%CIか。そもそも描かれているか。</li>
+      <li>割合の分母は何か。同じ件数でも、分母で印象は大きく変わる。</li>
+      <li>その形式だと、何が大きく（小さく）見えるか。面積で読む形式か、長さで読む形式か。</li>
+    </ul>
+  </details>
+
+  <h2>この番外編はどうでしたか</h2>
+  <div class="fb">
+    <span>形式で読みが変わることが分かった</span>
+    <span>有意差の見え方の節が役に立った</span>
+    <span>紙面・レイアウトの視点が新鮮だった</span>
+    <span>もっと別の形式も見たい</span>
+    <span>第20回に進んで</span>
+  </div>
+
+  <p class="src">出典：Vlachogiannis G, et al. Science 2018;359(6378):920–926（PMC6112415、著者原稿）。Ooft SN, et al. Sci Transl Med 2019;11(513):eaay2574。Tiriac H, et al. Cancer Discov 2018;8(9):1112–1129（PMC6125219、著者原稿）。この番外編の図はすべて、上記論文に印刷された値から作図した「別形式への描き直し」であり、論文の図そのものではない。信頼区間は、図中に明記したものに限り、このページの作者がWilson score法でnから計算した概算（割合フォレストのひげ、同じ88%のn違いの比較など）。5-FU＋オキサリプラチンのAUCの信頼区間（0.1051–1.006）だけはOoft論文の実値。用量反応曲線・RECIST・CD31スコアの値は、原図から読み取った目読み値で作図した（図中に明記）。ROC曲線とカプラン・マイヤー風の曲線、メタアナリシスの研究群、バイオリンの分布、散布の点などは、この論文には存在しないデータを形式の見本として架空に作ったもの（図中に「架空のデータ」と明記）。架空・推定の図の数字は、論文の結果として引用できない。本編（第19回）は <a href="../issue19/">こちら</a>。</p>
+</div>
+</body>
+</html>
