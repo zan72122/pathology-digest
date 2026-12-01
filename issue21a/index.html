@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第21回 番外編｜同じ数字、違う顔（その4） — 図の形式で読みが変わる</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 6px; padding-left: 9px; border-left: 5px solid #34556b; }
+  .ds { font-size: 13px; color:#555; margin-bottom: 10px; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#66707a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第21回 番外編</div>
+  <h1>同じ数字、違う顔（その4）<br>— 図の形式で読みが変わる</h1>
+  <p class="cite">使う数字は第21回（Wang J, et al. <i>Nat Commun</i> 2024、子宮頸部細胞診AI「AICCS」）と対照研究（組織診を物差しにしたPLA病院の研究、BMC Cancer 2024）のものだけ。同じデータを、医学論文でよく見る別の形式に描き直した50形式の練習帳。これは元の論文の主張ではなく、「形式の読み方」のページ。ものの見方は3つ — ①大きく見える／小さく見える、②有意差があるように見える／ないように見える、③誌面の場所取りと注釈の付けやすさ。架空・推定・概算・計算値・換算で作った図には、図中にもその旨が書いてある。架空・推定の数字は、論文の結果として引用しないこと。</p>
+
+  <h2>① 3つの読み方（前向き）：感度と特異度の綱引き</h2>
+  <p class="ds">データ：前向きコホート（n=2,780、全グレード）の3モード — AICCS単独（感度0.946・特異度0.890）、細胞診専門医（0.909・0.987）、AICCS支援（0.991・0.996）</p>
+  <div class="schem">
+    <figure><img src="assets/f01.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>グループ棒。感度と特異度をモードごとに並べる基準の形。単独の特異度だけが一段低いことが見える</figcaption></figure>
+    <figure><img src="assets/f02.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ。点の位置だけで比べる形。0.89と0.99の差は、棒より静かに見える</figcaption></figure>
+    <figure><img src="assets/f03.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>100マスのアイコンアレイ（近似）。特異度を「陰性100例のうち何例を正しく陰性と言えたか」のマスで読む形</figcaption></figure>
+    <figure><img src="assets/f04.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>軸を切った棒との対比。0.85から始めると、0.89と0.99の差が大げさに開いて見える</figcaption></figure>
+    <figure><img src="assets/f05.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>信頼区間の幅の比較。感度0.991の95%CI（概算）は、土台の陽性例の数でこれだけ幅が変わる</figcaption></figure>
+  </div>
+
+  <h2>② 無作為化試験：指標ごとに主役が違う</h2>
+  <p class="ds">データ：無作為化試験（n=608、全グレード、Table 2）— 感度 0.938／0.867／1.000、特異度 0.854／0.984／0.989、正確度 0.861／0.975／0.990、AUC 0.932／0.929／0.995（AICCS単独／専門医／支援の順）</p>
+  <div class="schem">
+    <figure><img src="assets/f06.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>感度だけの棒。支援の1.000が天井に届く形。「全部拾えた」の派手さは、この形式が一番出す</figcaption></figure>
+    <figure><img src="assets/f07.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>特異度だけの棒。主役が入れ替わり、AI単独の低さが一番目立つ形になる</figcaption></figure>
+    <figure><img src="assets/f08.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>正確度だけの棒。感度と特異度を混ぜた1本では、どちらの勝ち負けかは見えなくなる</figcaption></figure>
+    <figure><img src="assets/f09.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>AUCだけの棒。単独と専門医がほぼ並び、支援だけが抜ける。閾値を動かした全体像の読み方</figcaption></figure>
+    <figure><img src="assets/f10.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>差の図。見出しの「+13.3%」を2点の距離として描く。ただし土台は陽性およそ47例 — 1例で約2%動く綱渡りの数字</figcaption></figure>
+  </div>
+
+  <h2>③ 有病率の違う世界：同じ性能でも、意味が変わる</h2>
+  <p class="ds">データ：データセット別のNILM割合と異常（ASC-US+）有病率（開発側 20.3–44.7%、前向き 4.0%、試験 7.7%）と、感度・特異度から計算したPPV（概算・計算値）</p>
+  <div class="schem">
+    <figure><img src="assets/f11.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>NILM割合の棒。8データセットを並べると、開発側と実臨床の世界の違いが長さで分かる</figcaption></figure>
+    <figure><img src="assets/f12.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>有病率の棒。「異常の濃さ」だけを抜き出すと、濃縮の度合いが主役になる</figcaption></figure>
+    <figure><img src="assets/f13.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ファネル。検体が検証の段を進むにつれて絞られていく流れを、漏斗の形で読む</figcaption></figure>
+    <figure><img src="assets/f14.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>100マスのアイコンアレイ（近似）。前向きの異常4.0%は、100マスのうち4マス。「薄さ」が数で見える</figcaption></figure>
+    <figure><img src="assets/f15.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ベイズ計算のPPV対比（概算・計算値）。同じ感度・特異度でも、有病率が変われば「陽性の意味」は別物になる</figcaption></figure>
+  </div>
+
+  <h2>④ 外部施設での低下：階段と傾きで読む</h2>
+  <p class="ds">データ：後ろ向き検証の施設別性能 — 全グレードAUC 0.922（内部）／0.909（GWCMC）／0.875（TAHGMU）、特異度 0.874／0.810／0.811、NPV 0.973／0.913／0.958</p>
+  <div class="schem">
+    <figure><img src="assets/f16.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>AUCの階段。施設を順に並べると、「外に出るほど一段ずつ下がる」段差が見える</figcaption></figure>
+    <figure><img src="assets/f17.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>閾値別のAUC。3閾値を並べると、TAHGMUの沈み方が全段に共通することが分かる</figcaption></figure>
+    <figure><img src="assets/f18.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>特異度の棒。AUCより実務に痛い落ち方をする指標を、単独で主役にする形</figcaption></figure>
+    <figure><img src="assets/f19.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>NPVの棒。0.97台と0.91台。陰性の当たりやすさも施設で揺れることが、並べると見える</figcaption></figure>
+    <figure><img src="assets/f20.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スロープチャート。内部検証からTAHGMUへの傾きで、どの閾値が一番落ちたかを線の角度で読む</figcaption></figure>
+  </div>
+
+  <h2>⑤ ROCの読み方：曲線は模式、AUCは実値</h2>
+  <p class="ds">データ：各研究の印刷されたAUC。曲線の形そのものは模式（f25は同じAUCで形の違うペアの架空の見本）</p>
+  <div class="schem">
+    <figure><img src="assets/f21.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>前向きROCの模式曲線。単独と専門医がほぼ重なり、支援だけが隅に跳ねる構図を曲線で</figcaption></figure>
+    <figure><img src="assets/f22.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>試験・HSIL+の模式曲線。AI単独がAUC 1.000に届いた図は、曲線が枠に張り付く形になる</figcaption></figure>
+    <figure><img src="assets/f23.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>対照研究の模式曲線。物差しが組織診だと、全曲線が対角線に張り付く。f21・f22との落差が読みどころ</figcaption></figure>
+    <figure><img src="assets/f24.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>AUCのはしご。全研究のAUCを1列に並べると、0.62から0.995までの幅が1枚に収まる</figcaption></figure>
+    <figure><img src="assets/f25.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>同じAUC・違う形のペア（架空）。面積が同じでも、臨床で使える閾値の場所は違いうる</figcaption></figure>
+  </div>
+
+  <h2>⑥ 組織診という物差し：基準を替えると差が消える</h2>
+  <p class="ds">データ：組織診基準のサブスタディ（n=165、Supp Table 9）と、対照のPLA研究（全例組織診、n=1,231）の生の判定</p>
+  <div class="schem">
+    <figure><img src="assets/f26.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>サブスタディの棒。物差しを組織診に替えた途端、AIと専門医の差がほぼ消える形</figcaption></figure>
+    <figure><img src="assets/f27.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>物差し違いの並置。左は組織診基準、右は細胞診基準。基準の違いが、棒の高さの違いより大きい</figcaption></figure>
+    <figure><img src="assets/f28.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>PLA研究の生の判定の内訳。高リスク集団でAI陽性が大半を占める様子を、そのままの件数で読む</figcaption></figure>
+    <figure><img src="assets/f29.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>LSIL+での逆転。手動LBCがAIを上回る。この0.5の偶然線との距離が、話の小ささを決める</figcaption></figure>
+  </div>
+
+  <h2>⑦ 時間と労力：速さの裏側の手作業</h2>
+  <p class="ds">データ：読影時間（AI 120秒未満／手動 約180秒）、注釈の件数（71,613件集め、21,157件を廃棄、最終プール105,533件）、QCの適格基準</p>
+  <div class="schem">
+    <figure><img src="assets/f30.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>時間の棒。2分未満と約3分。「速い」も、絶対値で並べると差は1分強だと分かる</figcaption></figure>
+    <figure><img src="assets/f31.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>注釈件数の棒。差し引きが合わない3,000件の隙間を、論文の数字のまま描いた形。帳尻の合わなさ自体が見える</figcaption></figure>
+    <figure><img src="assets/f32.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>1人あたりの労働量。総量を人数で割ると、「6人の専門医の手作業」という実感に変わる</figcaption></figure>
+    <figure><img src="assets/f33.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>QCの関門図。AI以前に落ちるスライドの基準と、試験での除外の内訳。性能の分母の外側の話</figcaption></figure>
+  </div>
+
+  <h2>⑧ 確からしさの幅：ひげの付け方で印象が変わる</h2>
+  <p class="ds">データ：割合の信頼区間は、このページの作者がWilson法などでnから計算した概算（図中に明記）。点の値はすべて論文の値</p>
+  <div class="schem">
+    <figure><img src="assets/f34.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>エラーバーの三態。ひげなし／±SE／95%CI（概算）。同じ感度0.991でも、「確かさ」の見え方が変わる</figcaption></figure>
+    <figure><img src="assets/f35.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>感度1.000の95%CI（概算）。土台が陽性およそ47例では、全問正解でも下限は0.92台まで下がる</figcaption></figure>
+    <figure><img src="assets/f36.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>同じ0.99、違うn。ひげの長さは、数字の大きさではなく分母の大きさで決まる</figcaption></figure>
+    <figure><img src="assets/f37.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>PLA研究のAUCの幅（概算）。0.62台の数字にも幅があり、偶然線との距離の読みが変わる</figcaption></figure>
+  </div>
+
+  <h2>⑨ 紙面とレイアウトの視点</h2>
+  <p class="ds">医学の話ではなく、図が紙面でどう振る舞うかの話。円グラフの数字はFig.3のNILM割合、複合図と表は前向き・試験の値で構成した見本。</p>
+  <div class="schem">
+    <figure><img src="assets/f38.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>大きな円のモック vs 1行の表。同じ構成が、誌面の半分と数行のどちらにもなる。場所取りと情報量は比例しない</figcaption></figure>
+    <figure><img src="assets/f39.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スモールマルチプル。8つの円を同じ大きさで並べ直すと、比べる作業は目に優しくなる</figcaption></figure>
+    <figure><img src="assets/f40.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>注釈つき小図。小さい図でも、引き出し線の注釈が分母や読み方まで担える</figcaption></figure>
+    <figure><img src="assets/f41.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>複合図のモック。4枚を1図に詰めれば紙面は節約できる。代わりに各パネルは小さく、読みにくくなる</figcaption></figure>
+    <figure><img src="assets/f42.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>全モード×全指標の表。図を全部やめて表に圧縮する形。正確さは最大、印象は最小になる</figcaption></figure>
+  </div>
+
+  <h2>⑩ 複雑な形式の見本</h2>
+  <p class="ds">ここからは、実データだけでは描けない軸を「架空のデータ」と図中に明記して補った形式の見本と、印刷された値からの換算・計算が中心。</p>
+  <div class="schem">
+    <figure><img src="assets/f43.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>試験3群のモザイク（換算）。感度・特異度と有病率の按分から症例数に換算し、面積に直した形</figcaption></figure>
+    <figure><img src="assets/f44.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>サンキー風フロー。支援ワークフローの流れ。AIがフラグを立てる件数は、感度・特異度からの計算値（概算）</figcaption></figure>
+    <figure><img src="assets/f45.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>感度×特異度の散布。9点すべて論文の値。右上に集まる条件ほど良い、という読み方ができる形式</figcaption></figure>
+    <figure><img src="assets/f46.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>Bland-Altmanプロット（架空）。AIと人の一致の「ずれ方」を見る形式の見本。点はこの論文にはないデータ</figcaption></figure>
+    <figure><img src="assets/f47.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>生存曲線風（架空）。診断までの時間をカプラン・マイヤーの文法で描く見本。時間のデータ自体は架空</figcaption></figure>
+    <figure><img src="assets/f48.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>モード×指標のヒートマップ。Table 1・Table 2の値を色で読む形。指標の顔ぶれが違う場所は、マスの欠けとして残る</figcaption></figure>
+    <figure><img src="assets/f49.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>フォレスト風の並置。3データセットのAUCをフォレストの文法で並べた見本。ひげは概算の95%CIで、統合値を出したわけではない</figcaption></figure>
+    <figure><img src="assets/f50.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ファンネルプロット（架空）。中心だけが前向きのAUCで、点は形式の見本として置いた架空の研究群</figcaption></figure>
+  </div>
+
+  <details>
+    <summary>図を見たら確かめること（12項目）</summary>
+    <ul>
+      <li>その性能の物差し（参照基準）は何か。細胞診どうしの一致か、組織診との一致かで、数字の意味は別物になる。</li>
+      <li>軸は0から始まっているか。切れていたら、差は割り引いて読む。</li>
+      <li>割合の分母はどれか。検体か、患者か、陽性例だけか。%の裏にある単位を確認する。</li>
+      <li>nはいくつか。「感度1.000」でも、土台が数十例なら信頼区間の下限は0.92台まで下がる。</li>
+      <li>有病率はいくつか。開発セットの濃縮された世界と、実検診の薄い世界では、同じ感度・特異度でもPPVが違う。</li>
+      <li>エラーバーは付いているか。付いていれば、それは何のCIか。SDか、SEか、95%CIか。そもそも描かれているか。</li>
+      <li>AUCと感度・特異度は別物。AUCが高くても、ある閾値での特異度が低いことはある。</li>
+      <li>ROCの曲線は実測か、模式か。AUCだけが実値で、曲線の形は描き直し、という図は少なくない。</li>
+      <li>その数字は後ろ向き・前向き・無作為化のどれか。デザインの格が違えば、同じ数字でも重みが違う。</li>
+      <li>別の研究・別の施設と並べるとき、物差しと集団は揃っているか。フォレストの形でも、統合値とは限らない。</li>
+      <li>図中の「架空」「推定」「概算」「計算値」「換算」の印を見落としていないか。</li>
+      <li>誌面の大きさに情報を盛っていないか。大きく載る図ほど、中身は割合だけ、ということがある。</li>
+    </ul>
+  </details>
+
+  <h2>この番外編はどうでしたか</h2>
+  <div class="fb">
+    <span>形式で読みが変わることが分かった</span>
+    <span>物差し（参照基準）の節が役に立った</span>
+    <span>有病率とPPVの関係が参考になった</span>
+    <span>もっと別の形式も見たい</span>
+    <span>第22回に進んで</span>
+  </div>
+
+  <p class="src">出典：Wang J, Yu Y, Tan Y, et al. Nat Commun 2024;15:4369（DOI: 10.1038/s41467-024-48705-3、PMCID PMC11111770、CC BY 4.0）。対照：Clinical evaluation of an artificial intelligence-assisted cytological system among screening strategies for a cervical cancer high-risk population. BMC Cancer 2024（DOI: 10.1186/s12885-024-12532-y、CC BY 4.0。中堅誌であり、「違う結論の実在例」としてのみ使っている）。この番外編の図はすべて、上記論文に印刷された値から作図した「別形式への描き直し」であり、論文の図そのものではない。図中に「架空のデータで作図（形式の見本）」と明記した図（ROCの形違いペア、Bland-Altman、生存曲線風、ファンネルプロットの点群など）は、この論文には存在しないデータを形式の見本として架空に作ったもの。「推定」「概算」と明記した信頼区間は、このページの作者がWilson法などでnから計算した概算。「計算値」と明記したPPVやAIフラグ件数は、印刷された感度・特異度・有病率から計算したもの。「換算」と明記したモザイクの症例数は、印刷された感度・特異度と有病率の按分から換算したもの。ROCの模式曲線は、形は模式で、AUCだけが論文の値。架空・推定・概算・計算値・換算の図の数字は、論文の結果として引用できない。なお本論文には内部の不整合が2件ある — 補足表5の列見出し（N=203/201）が本表Table 2と入れ替わっていることと、注釈件数の差し引きがちょうど3,000件合わないこと — は本編の数字の倉庫に明記した。本編（第21回）は <a href="../issue21/">こちら</a>。</p>
+</div>
+</body>
+</html>
