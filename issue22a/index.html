@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第22回 番外編｜同じ数字、違う顔（その5） — 図の形式で読みが変わる</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 6px; padding-left: 9px; border-left: 5px solid #34556b; }
+  .ds { font-size: 13px; color:#555; margin-bottom: 10px; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#66707a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第22回 番外編</div>
+  <h1>同じ数字、違う顔（その5）<br>— 図の形式で読みが変わる</h1>
+  <p class="cite">使う数字は第22回（Reeve J, et al. <i>JCI Insight</i> 2017、腎移植生検の分子原型分析）と対照研究（Madill-Thomsen 2020／Halloran 2018／Gauthier 2023／Weidmann 2025／Schachtner 2023／Einecke 2010）のものだけ。同じデータを、医学論文でよく見る別の形式に描き直した50形式の練習帳。これは元の論文の主張ではなく、「形式の読み方」のページ。ものの見方は3つ — ①大きく見える／小さく見える、②有意差があるように見える／ないように見える、③誌面の場所取りと注釈の付けやすさ。架空・推定・概算・換算で作った図には、図中にもその旨が書いてある。架空・推定の数字は、論文の結果として引用しないこと。</p>
+
+  <h2>① 構成比の顔：1,208件の分け方を変える</h2>
+  <p class="ds">データ：原型クラスターの件数（ANR 774・ATCMR 81・AMixed 27・AEABMR 139・AFABMR 136・ALABMR 51）と組織診断の内訳、対照研究の構成</p>
+  <div class="schem">
+    <figure><img src="assets/f01.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>円グラフ。ANRの64%が「ケーキの大きさ」で直感に届く一方、小さい群（27件）は角度ではほぼ読めない</figcaption></figure>
+    <figure><img src="assets/f02.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドーナツ（組織診断）。真ん中の穴に凡例を置けるのが円との違い。誌面では「場所取りは同じ、情報は中心に1つ増える」</figcaption></figure>
+    <figure><img src="assets/f03.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ワッフル（100件換算）。割合を「数えられるマス」に変える形。換算の四捨五入で合計が約100になることも込みで練習になる</figcaption></figure>
+    <figure><img src="assets/f04.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ツリーマップ。面積＝件数。大きい群の支配は伝わるが、139と136の差のような微差は面積では判別できない</figcaption></figure>
+    <figure><img src="assets/f15.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>モザイク（1行）。円より「境界の位置」が読みやすく、2%台の群も線の位置として残る</figcaption></figure>
+    <figure><img src="assets/f27.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ワッフル（実数51人）。Schachtner 2023の一致33・不一致18を、換算なしの実数マスで。nが小さい研究では実数ワッフルが一番正直</figcaption></figure>
+    <figure><img src="assets/f28.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>アイコン配列（100件換算）。ボーダーラインの行き先72・20・6・2を丸の数で。「2%」も2個の点として目に見える</figcaption></figure>
+    <figure><img src="assets/f29.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドーナツ（Madill-Thomsen 2020のMMDx診断1,679件）。NR 905とABMR 509の二大勢力が、ドーナツの弧で読める</figcaption></figure>
+    <figure><img src="assets/f30.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>横棒（同データ・大きい順）。同じ内訳でも、棒にすると21件のpTCMRまで順位が付けられる。並べ替えが読みを決める例</figcaption></figure>
+  </div>
+
+  <h2>② 大きさと順番：並べ方で物語が変わる</h2>
+  <p class="ds">データ：クラスター件数（第22回と同じ）</p>
+  <div class="schem">
+    <figure><img src="assets/f05.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（基準の形）。名前の順のまま並べると、大きさの物語は読み手が組み立てることになる</figcaption></figure>
+    <figure><img src="assets/f06.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>横棒（大きい順）。順位が一目瞭然になる代わり、「ABMRの3段階」という論文の並びは消える</figcaption></figure>
+    <figure><img src="assets/f39.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>面グラフ（並べただけ）。カテゴリ軸に面を使うと「推移」の錯覚が生まれる。面は時間軸でこそ意味を持つ、という反面教師</figcaption></figure>
+    <figure><img src="assets/f40.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ピラミッド型。中心にそろえると「階層」の印象が出る。上下の順序に意味を持たせすぎない注意が要る形</figcaption></figure>
+    <figure><img src="assets/f48.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>並び順の効果（名前順 vs 移植後日数順）。右は「時間の物語」が見える。並び順は編集者の主張である</figcaption></figure>
+    <figure><img src="assets/f50.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ダッシュボード（数字タイル）。要点だけを大きな数字で。速く読める代わり、分母も条件も全部落ちる</figcaption></figure>
+  </div>
+
+  <h2>③ 時間と機能：軸の取り方で差が伸び縮みする</h2>
+  <p class="ds">データ：クラスターごとの移植後日数の中央値（355〜2,804日）と平均GFR（32〜51）</p>
+  <div class="schem">
+    <figure><img src="assets/f09.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ（対数軸）。355日と2,804日を同じ画面に収めるには対数が要る。点の位置だけの静かな形</figcaption></figure>
+    <figure><img src="assets/f10.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドットプロット（GFR）。棒の面積がない分、32と51の差は「位置の差」として冷静に見える</figcaption></figure>
+    <figure><img src="assets/f19.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>散布図＋バブル（日数×GFR、大きさ＝件数）。3つの量を1枚に。ただしバブルの面積の読みは曖昧で、774件の円が画面を支配する</figcaption></figure>
+    <figure><img src="assets/f38.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>折れ線（模式）。Fig.3Aの本文記述だけから骨格を描いたもの。数値が印刷されていない図を「描き直す」とはどういうことか、の見本</figcaption></figure>
+    <figure><img src="assets/f44.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スモールマルチプル（GFR）。同じ軸・同じ形を6枚並べる。場所は取るが、1枚ずつに注釈を盛れる</figcaption></figure>
+    <figure><img src="assets/f47.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>線形軸 vs 対数軸。左では355日と487日の差が消え、右では見える。対数軸の棒は「長さ＝比」でないことも込みで注意</figcaption></figure>
+  </div>
+
+  <h2>④ 予測力と有意差：ひげと分母で印象が決まる</h2>
+  <p class="ds">データ：C統計量（0.60／0.65／0.73）、分類器AUCの範囲（0.82〜0.87）、不一致率の3研究、WeidmannとGauthierのP値</p>
+  <div class="schem">
+    <figure><img src="assets/f11.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>フォレスト風（点のみ）。信頼区間が論文にない以上、ひげは描けない——描かないことが情報になる形</figcaption></figure>
+    <figure><img src="assets/f12.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（軸は0から）。0.60と0.73の差は、棒の長さではこの程度。正直だが地味</figcaption></figure>
+    <figure><img src="assets/f13.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>軸を切った棒（0.55始点）。同じ差が約3倍の長さの差に見える。f12と並べて読むための見本</figcaption></figure>
+    <figure><img src="assets/f20.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ROCの帯。AUCが「範囲」でしか印刷されていないときは、曲線1本ではなく帯で描くのが誠実な形（形は模式）</figcaption></figure>
+    <figure><img src="assets/f25.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>フォレスト（不一致率の研究間比較）。区間は件数から計算。n=51の研究の区間の広さが、n=1,679との対比で見える</figcaption></figure>
+    <figure><img src="assets/f26.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（不一致率32・35・37%）。フォレストのひげを外すと「どれも同じ」に見える。ひげの有無が確からしさの表示である</figcaption></figure>
+    <figure><img src="assets/f33.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ（P値の−log10）。0.005と0.157の「桁の差」を位置で。0.05の線を越えるかどうかが読みの中心になる形</figcaption></figure>
+    <figure><img src="assets/f36.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（P値そのもの）。P=0.12の棒が一番高い——P値は「効果の大きさ」ではないことが、棒にすると露わになる</figcaption></figure>
+    <figure><img src="assets/f46.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>エラーバーの正体（見本）。SD・SE・95%CIでひげの長さが変わり、「0.65と重なるか」が変わる。ばらつきの数値は架空</figcaption></figure>
+    <figure><img src="assets/f49.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>分母の選び方。32%・54%・16%は同じ研究の「不一致」。分母の表示なしに割合だけを比べることの危うさ</figcaption></figure>
+  </div>
+
+  <h2>⑤ 不一致の中身：誰が誰とずれるのか</h2>
+  <p class="ds">データ：Table 5の本文記述、Weidmann 2025とGauthier 2023の印刷値</p>
+  <div class="schem">
+    <figure><img src="assets/f07.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>100%積み上げ棒（ボーダーラインの行き先）。72・20・6に「内訳なし2%」を足して初めて100%になる——残りの扱いが形式の誠実さを決める</figcaption></figure>
+    <figure><img src="assets/f08.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>積み上げ棒（クラスター内の組織診断）。本文にない分は灰色の「内訳なし」。空白を空白のまま見せる描き方</figcaption></figure>
+    <figure><img src="assets/f16.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ヒートマップ。濃さ＝割合。数字も併記する形なら、空白セル（本文にない組み合わせ）も情報として残る</figcaption></figure>
+    <figure><img src="assets/f18.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ダンベル（DSA割合とPRA割合）。2時点・2指標の対比に強い形。線の傾きが「抗体の広がり」を語る</figcaption></figure>
+    <figure><img src="assets/f31.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（Weidmannの分子的拒絶率）。陽性対照85.7%とTCMR疑い25.2%の落差が、この研究の主張そのもの</figcaption></figure>
+    <figure><img src="assets/f32.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ゼロの並び（純粋mTCMR件数）。「0件」を点の位置で並べる形。ゼロはデータであり、欠測ではないことの示し方</figcaption></figure>
+    <figure><img src="assets/f37.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>帯グラフ（DSA陰性74% vs 30〜50%）。相手が「範囲」のときは帯で描く。点推定どうしの比較に見せない工夫</figcaption></figure>
+  </div>
+
+  <h2>⑥ 過程と方法：解析の段取りを描く</h2>
+  <p class="ds">データ：コホートの流れ、IQRフィルタ（49,495→24,693）、スコア行列（1,208×7）、スクリープロット、Fig.2そのもの</p>
+  <div class="schem">
+    <figure><img src="assets/f14.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>漏斗（生検1,208件→患者1,045人→生存解析879人）。段ごとに減る量が幅で読める。生存解析の分母は生検数ではない</figcaption></figure>
+    <figure><img src="assets/f41.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（プローブセットの半減）。前処理の地味な一手も、数字にすれば「半分捨てた」ことが見える</figcaption></figure>
+    <figure><img src="assets/f42.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>行列の模式図（1,208×7）。色＝スコアの高さ（模式）。行列そのものを図にする形式は、機械学習の論文の共通語</figcaption></figure>
+    <figure><img src="assets/f43.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スクリープロット（模式）。残差の数値は論文に印刷されていないため、形だけの見本。「肘」の主観性も込みで読む</figcaption></figure>
+    <figure><img src="assets/f45.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>レイアウト比較（Fig.2の大・小）。同じ図でも、誌面の場所取りで読める解像度が変わる。小さい図は注釈を足す余地もない</figcaption></figure>
+  </div>
+
+  <h2>⑦ 喪失と遺伝子：生存を分けるものは何か</h2>
+  <p class="ds">データ：Einecke 2010（喪失関連遺伝子886、拒絶との重複82）と腎・心の主成分比較</p>
+  <div class="schem">
+    <figure><img src="assets/f17.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スロープチャート（腎 vs 心のPC）。PC2の線だけが急角度で落ちる。2つの集団の対比は線の傾きで読む形</figcaption></figure>
+    <figure><img src="assets/f34.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（886 vs 82）。「生存を分ける遺伝子の9割は拒絶の遺伝子ではない」というEineckeの主張は、この2本で言い切れる</figcaption></figure>
+    <figure><img src="assets/f35.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>割合の棒（リスク群の喪失48.1% vs 9.4%、換算）。件数の棒（25 vs 5）より割合の棒の方が「リスク」の顔をする。どちらで出すかは編集判断</figcaption></figure>
+  </div>
+
+  <h2>⑧ 架空の形式見本：この論文にない図の顔</h2>
+  <p class="ds">データ：すべて架空（図中に赤字で明記）。本論文には生存率の数値・治療反応・2法比較がないため、それらを要する形式は見本としてのみ描く</p>
+  <div class="schem">
+    <figure><img src="assets/f21.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>カプラン・マイヤー曲線（架空）。本物は第22回本編のFig.3B。数値が印刷されていない本論文では、KMの「描き直し」は架空になる——だから本編では描かなかった</figcaption></figure>
+    <figure><img src="assets/f22.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スイマープロット（架空）。症例ごとの時間軸が要る形式。集計だけの論文には作れない</figcaption></figure>
+    <figure><img src="assets/f23.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ウォーターフォール（架空）。治療反応の論文の顔。並べ替えと閾値線（±30%・+20%）が読みを誘導する仕掛けも込みで見る</figcaption></figure>
+    <figure><img src="assets/f24.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ブランド・アルトマン図（架空）。2つの測定法の一致を見る形式。「組織 vs 分子」の一致を本気で問うなら、本来この形が要る</figcaption></figure>
+  </div>
+
+  <details>
+    <summary>図を読むときのチェックリスト（この回の数字から）</summary>
+    <ul>
+      <li>割合の分母は何か。32%（全生検）・54%（拒絶関連のみ）・16%（拒絶なしのみ）は同じ研究の数字で、分母が違えば意味が違う。</li>
+      <li>軸は0から始まっているか。C統計量0.60と0.73は、軸を0.55で切ると「3倍の差」に見える。</li>
+      <li>ひげ（エラーバー）の正体は何か。SD・SE・95%CIで長さが違い、「重なる・重ならない」の結論が変わる。ひげ自体がない図（フォレスト風の点のみ）は、区間が報告されていないことの表れかもしれない。</li>
+      <li>対数軸の棒グラフは「長さ＝比」ではない。日数のような桁の違う量は、ドットやロリポップの方が正直なことが多い。</li>
+      <li>円・面積の形式は微差に弱い。139件と136件の差は、ツリーマップの面積では判別できない。</li>
+      <li>並び順は主張である。名前順・大きさ順・時間順で、同じ棒から違う物語が読める。</li>
+      <li>「描き直し」が可能なのは、数値が印刷されている図だけ。生存率のように数値のない曲線は、順番までしか再現できない。</li>
+      <li>空白・ゼロ・「内訳なし」をどう描くかで、図の誠実さが決まる。98%しか内訳のない構成比を、残り2%の表示なしに100%の円にしない。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>形式の違いで読みが変わることが分かった</span>
+    <span>チェックリストが役に立った</span>
+    <span>架空の見本は要らない</span>
+    <span>本編だけで十分だった</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Reeve J, et al. <i>JCI Insight</i> 2017;2(12):e94197（DOI: 10.1172/jci.insight.94197）。対照研究：Madill-Thomsen K, et al. <i>Am J Transplant</i> 2020（DOI: 10.1111/ajt.15752）、Halloran PF, et al. <i>JCI Insight</i> 2018;3(20):e123674、Gauthier PT, et al. <i>Am J Transplant</i> 2023（DOI: 10.1016/j.ajt.2023.06.003）、Weidmann L, et al. <i>Nephrol Dial Transplant</i> 2025（DOI: 10.1093/ndt/gfae147）、Schachtner T, et al. <i>Transplantation</i> 2023（DOI: 10.1097/TP.0000000000004284）、Einecke G, et al. <i>J Clin Invest</i> 2010（DOI: 10.1172/JCI41789）。すべての図はプログラム作図で、元データの具体値があるものはその値を使い、換算（100件換算・割合換算・Wilson区間）・模式（曲線の形）・架空（見本用データ）は図中に明記した。架空・模式の数字を論文の結果として引用しないこと。本編（第22回）と対で読むためのページで、単独では論文の要約にはならない。</p>
+</div>
+</body>
+</html>
