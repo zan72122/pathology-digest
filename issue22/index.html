@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第22回｜組織診断と3割ずれる「分子の顕微鏡」 — 腎移植生検1,208件を6つの原型に分け直した</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  h2.cmp { border-left-color:#6b4a2e; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.cmp { background:#6b4a2e; }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .corr { background:#f7efe4; border:1px solid #e0cdaa; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:12px; }
+  .corr b { color:#6b4a2e; }
+  .corr ul { margin:6px 0 2px 18px; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  .tag.sch { background:#66707a; }
+  .schemhead { font-size:13px; font-weight:700; color:#66707a; letter-spacing:.05em; margin:16px 0 8px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第22回</div>
+  <h1>組織診断と3割ずれる「分子の顕微鏡」<br>— 腎移植生検1,208件を、6つの「原型」に分け直した</h1>
+  <p class="cite">Reeve J, Böhmig GA, Eskandary F, et al. <i>JCI Insight</i> 2017;2(12):e94197（Assessing rejection-related disease in kidney transplant biopsies based on archetypal analysis of molecular phenotypes）</p>
+
+  <p style="font-size:15px; margin-bottom:16px;">腎移植生検の組織診断は、読み手とルール（Banff分類）の複雑さゆえに再現性が限られる。ならば生検の遺伝子発現を測り、診断を「6つの極端な原型への近さ（合計1.0のスコア）」として出し直したらどうなるか。13施設・1,208件で試した答えは——組織診断と32%ずれる。そして、そのずれの多くは組織側の「ノイズ」だと著者らは言う。</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">分子スコアは組織診断より生存をよく当てた — ただし土台は組織診断でできている</text>
+      <rect x="40" y="52" width="170" height="92" fill="#34556b"/><text x="56" y="80" font-size="13" font-weight="700" fill="#fff">①不一致は32%</text><text x="56" y="102" font-size="11" fill="#fff">原型クラスターとBanff分類が</text><text x="56" y="122" font-size="11" fill="#fff">3割ずれる</text>
+      <rect x="230" y="52" width="170" height="92" fill="#2e86ab"/><text x="246" y="80" font-size="13" font-weight="700" fill="#fff">②スコアが最も当てる</text><text x="246" y="102" font-size="11" fill="#fff">3年生存のC統計量</text><text x="246" y="122" font-size="11" fill="#fff">組織0.60／原型スコア0.73</text>
+      <rect x="420" y="52" width="170" height="92" fill="#c0392b"/><text x="436" y="80" font-size="13" font-weight="700" fill="#fff">③土台は組織診断</text><text x="436" y="102" font-size="11" fill="#fff">分類器の教師ラベルは</text><text x="436" y="122" font-size="11" fill="#fff">組織診断そのもの。外部検証なし</text>
+      <text x="40" y="170" font-size="12.5">「組織より正確」の根拠は生存予測。だが分類器は組織診断を教師に育ち、この論文に独立コホートでの外部検証はない</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：マイクロアレイの発現量から7つの分類器スコアを作り、その行列だけを教師なしの「原型分析」にかけると、拒絶なし／TCMR／混合／ABMR（早期・完成・晩期）の6原型が立つ。組織診断との不一致32%は、組織の再現性の低さと同程度の大きさだった</figcaption>
+  </figure>
+
+  <h2>論文が飛ばす間：生検が「分子の顕微鏡」に届くまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="超音波ガイド下の腎移植生検" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A1：超音波ガイド下に生検</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="生検コアを保存液のバイアルへ" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A2：コアを保存液のバイアルへ</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="保冷ボックスで検体を運ぶ" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A3：保冷輸送で中央へ</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="マイクロアレイをスキャナーに装填" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A4：マイクロアレイを読み取る</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="散布図の画面" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A5：点の雲が画面に</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（過程のイメージ）。論文が始点と終点しか見せない工程の間を埋めたもの。なお論文の本文は、検体の保存方法・輸送・中央ラボの運用の詳細を記していない（数字の倉庫の「未検証・不明点」参照）。組織を読むコアと、マイクロアレイに使うコアは別のコアである（著者ら自身が考察で触れている）</p>
+
+  <h2>方法の全体像：分類器を作ってから、原型を探す（Fig.1）</h2>
+  <figure>
+    <img src="assets/fig1.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.1：アルゴリズムの流れ。A＝7つの分類器それぞれの10倍交差検証（各回、訓練側だけで上位20プローブセットを選び直し、12アルゴリズムの中央値をスコアにする）。B＝1,208×7のスコア行列。C–E＝原型分析（1〜10個のモデルを作り、スクリープロットの「肘」で6個を選択）。Eの表は「典型データの例示で、実際の結果ではない」と図注が明記する</figcaption>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>漏れのない交差検証</b><br>特徴選択（差次的発現の上位20プローブセット）まで含め、すべて訓練フォールドの中でやり直す。「検体自身の情報が、その検体のスコア作りに漏れていない」ことが、この手の研究の急所。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>12法の中央値</b><br>分類器は1手法ではなく、LDA・ランダムフォレスト・SVM・ニューラルネット等12アルゴリズムの中央値。以前のTCMR／ABMR分類器（403件・1手法）からの拡張。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>「6個」の決め方</b><br>スクリーの肘に加え、5個に減らすとTCMRと混合が合体し、7個に増やすと早期ABMR似の小さな群が割れること、そして「既存の信念との一致」が基準。著者ら自身、クラスター数の選択は「やや主観的」と書く。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s2_2.png" alt="模式図：2段構えの計算" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>2段構えの流れ。<b>勘所：</b>教師なしの原型分析が食うのは生の発現量ではなく、組織診断を教師に育った7つの分類器スコア。ここがこの研究の強さでもあり、循環でもある</figcaption></figure>
+    <figure><img src="assets/schem_s2_1.png" alt="模式図：主成分の分散割合" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Fig.2の軸の意味。<b>勘所：</b>PC1（57%）＝拒絶の有無、PC2（35%）＝ABMR↔TCMR、PC3（5%）＝ABMRの進行段階。3軸で97%を説明する——つまりFig.2の平面は、7次元の情報をほぼ失わずに畳んだ姿</figcaption></figure>
+  </div>
+
+  <h2>難解な図を読む：1,208件の点の雲（Fig.2）</h2>
+  <figure>
+    <img src="assets/fig2.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.2：主成分プロット。A＝PC2対PC1、点の色は組織診断。矢印は7つの入力スコアと主成分の相関の向きと大きさ。B＝PC2対PC3（Aを横から見る）。C・D＝同じ点を原型クラスターで色分けし直したもの。大きな丸が6つの原型の中心</figcaption>
+    <p class="legend">読み方：点は連続的に広がり、くっきりした島には分かれていない。<b>診断カテゴリは「島」ではなく「勾配」</b>——それが、カテゴリではなく「合計1.0のスコア」で出すという設計の根拠になっている。Cで左端の黒い塊（ANR）から右上（FABMR）と右下（TCMR）へ扇形に広がる形が、このデータの全体像</p>
+  </figure>
+
+  <div class="corr">
+    <b>対応関係（Fig.2のAとCは同じ点）</b>
+    <ul>
+      <li>Aで「ABMR（青）」の点が集まる右上 ≒ CのFABMR（濃青）の丸の周辺。ただしAの色は組織診断、Cの色は分子クラスターで、同じ点でも色が違うものが3割ある——それが32%の不一致の姿。</li>
+      <li>Aで下に伸びる赤い点（組織TCMR）≒ CのTCMR（赤丸）。ただし組織TCMRのうち分子でもTCMRなのは43%だけ（Table 5の本文記述）。</li>
+      <li>D（PC3の面）では、ABMRの3段階が左（早期）→中（完成）→右（晩期）に並ぶ。PC3は「cg（移植糸球体症）成分の多い方へ」という軸。</li>
+    </ul>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1_1.png" alt="模式図：クラスターの大きさ" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>6クラスターの件数。<b>勘所：</b>全体の64%はANR（拒絶なし）。「拒絶の分子分類」の研究だが、母集団の主役は拒絶のない生検である</figcaption></figure>
+    <figure><img src="assets/schem_s1_2.png" alt="模式図：移植後日数の中央値" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>クラスターごとの移植後日数。<b>勘所：</b>完成ABMRは約5年、晩期ABMRは約8年。ABMRの「段階」は、同じ患者を追った観察ではなく、発症時期の違う患者の横断面から推定した並びである</figcaption></figure>
+    <figure><img src="assets/schem_s5_1.png" alt="模式図：平均GFR" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>平均GFR。<b>勘所：</b>最も低いのは混合型と晩期ABMR（32）。早期ABMRは51と最も高く、「早期に拾えば機能はまだ保たれている」という物語と合う</figcaption></figure>
+    <figure><img src="assets/schem_s5_2.png" alt="模式図：クラスターの中の組織診断" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>分子クラスターの中身。<b>勘所：</b>分子TCMRの19%は組織ではBKウイルス腎症——「BKがあるときはTCMRと診断しない」という病理医側の慣例が、不一致の一部を作っていると著者らは言う</figcaption></figure>
+  </div>
+
+  <h2>時間と生存：ABMRは年単位で姿を変える（Fig.3）</h2>
+  <figure>
+    <img src="assets/fig3.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.3：A＝移植後時間に対する平均原型スコアの推移（150件の移動ウィンドウ。スコア合計が1.0なので、平均スコア≒その時期の有病割合）。図注自身が「 mostly 異なる患者の集計で、同一患者内の真の時間経過ではない」と断る。B＝6クラスターのカプラン・マイヤー曲線（死亡打ち切り、879例・1人1生検、縦の短線は打ち切り）</figcaption>
+    <p class="legend">Aの読み方：縦軸は上段（SNR、0.4〜0.8）と下段（0〜0.25）で目盛りが違う二段構え。TCMR（赤）は約200日に山を作って消え、完成ABMR（濃青）は約10年に山、晩期ABMR（紫）はその後も増え続ける</p>
+  </figure>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s3_1.png" alt="模式図：C統計量の比較" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>3年生存の予測力。<b>勘所：</b>「クラスターに丸める」より「スコアのまま使う」方が当たる（0.65→0.73）。離散化は情報を捨てる、というこの論文の主張が数字になった場所</figcaption></figure>
+    <figure><img src="assets/schem_s3_2.png" alt="模式図：生存の順番" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Fig.3Bの順番だけを抜き出す。<b>勘所：</b>論文は生存率の数値（%）をどこにも印刷していない。曲線の「形の描き直し」はしない——順番と、早期失敗の偏りだけが本文で検証できる事実</figcaption></figure>
+    <figure><img src="assets/schem_s4_1.png" alt="模式図：不一致の内訳" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>不一致の分母の話。<b>勘所：</b>見出しの32%と、内訳が印刷された54%・16%は別の集計。32%の計算過程は論文のどこにも書かれていない</figcaption></figure>
+    <figure><img src="assets/schem_s4_2.png" alt="模式図：ボーダーラインの行き先" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>組織「ボーダーライン」の行き先。<b>勘所：</b>72%は分子では拒絶なし。残る場合も、TCMR（6%）よりABMR（20%）の方が多い。なおこのABMRは、早期・完成・晩期の3原型を合わせた集計（論文Table 5の本文記述に基づく）</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/table5.jpg" alt="論文Table 5" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の表</span>Table 5：組織診断（行）と原型クラスター（列）の突き合わせ表、そのもの。行ごとに「組織でこう読んだものが、分子ではどこへ行ったか」を読む。ボーダーラインの行と、組織ABMRの行（25%が分子ANR）が急所</figcaption>
+  </figure>
+
+  <h2 class="cmp">第2層：同じ形式の実在図で読み比べる</h2>
+
+  <figure>
+    <img src="assets/cmp_heart_fig2.jpg" alt="Halloran 2018 Fig.2" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>Halloran PF, et al. <i>JCI Insight</i> 2018（心臓移植、内膜心筋生検889件）のFig.2。同じ主成分プロット・同じ原型分析だが、心臓では原型は4つで、PC3はABMRの段階ではなく「傷害（injury）」だった</figcaption>
+  </figure>
+  <div class="corr">
+    <b>対応と相違（心臓 vs 腎臓）</b>
+    <ul>
+      <li>形式は同一：点＝生検、色＝原型クラスター、大きな淡い点＝原型の位置。腎のFig.2C/Dと並べて読める。</li>
+      <li>PC1の意味は共通（正常↔異常、腎57%／心62%）。しかしPC2は腎35%に対し心臓では6%しかなく、PC3は腎ではABMRの進行、心臓では傷害。</li>
+      <li>結論の違い：「第3の軸」の正体は臓器ごとに違う。プロットの形が似ていることは、生物学が同じことの証明にはならない。</li>
+    </ul>
+  </div>
+
+  <figure>
+    <img src="assets/cmp_gauthier_fig3.jpg" alt="Gauthier 2023 Fig.3" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>Gauthier PT, et al. <i>Am J Transplant</i> 2023（肺移植、経気管支生検896件、CC BY 4.0）のFig.3。主成分プロット（A・B）とUMAP（C）。肺では「NK細胞の多い拒絶らしい状態（NKRL）」という、腎のABMRに対応しそうな原型が立った</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cmp_gauthier_fig4.jpg" alt="Gauthier 2023 Fig.4" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>同じ論文のFig.4（生存解析）。BでNKRL（青）の曲線は「拒絶なし」（灰）とほぼ重なり、C・DでもNKRLは移植肺喪失と結びつかない（CLAD層別の3年比較でP=0.12）。TCMR/Mixed（赤）だけが明確に悪い</figcaption>
+  </figure>
+  <div class="corr">
+    <b>違う結論（ここが第2層の急所）</b>
+    <ul>
+      <li>腎の本論文では、分子ABMRの原型はすべて予後の重みを持ち、分子スコアは組織診断より生存をよく当てた（C 0.73 vs 0.60）。</li>
+      <li>肺のGauthier 2023では、分子クラスターの1つ（NKRL）が予後と結びつかなかった。著者らの結論は「臨床的意義はこれから確立すべきもの」。</li>
+      <li>つまり「原型が立つ」ことと「それが臨床的に重い病態である」ことは別の話。もう1つの反証：独立施設チューリッヒのWeidmann 2025では、組織がTCMRを疑った症例で純粋な分子TCMRは0件で、著者らは「MMDxのTCMRへの感度が低い」と結論した（下の模式図。原図は転載条件を確認できないため数字のみ使用）。</li>
+    </ul>
+  </div>
+
+  <p class="schemhead">第3層：対照研究の模式図</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s6_1.png" alt="模式図：腎と心の主成分比較" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>腎と心の分散割合の対比。<b>勘所：</b>PC2の重みが35%と6%で全く違う。同じ道具でも、臓器が変われば「地図の形」は変わる</figcaption></figure>
+    <figure><img src="assets/schem_s6_2.png" alt="模式図：Gauthier 2023の結論" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>NKRLのまとめ。<b>勘所：</b>DSA陰性74%で、臨床ではAMRと認識されていなかった「拒絶らしい」状態が、予後とは無関係だった</figcaption></figure>
+    <figure><img src="assets/schem_s6_3.png" alt="模式図：Weidmann 2025のゼロ件" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Weidmann 2025の純粋mTCMR件数。<b>勘所：</b>陽性対照では10件見つかるのに、組織疑いの群では0件。「組織が過剰に呼ぶ」のか「分子が拾えない」のか——本論文の物語とは逆向きの結論も実在する</figcaption></figure>
+  </div>
+
+  <h2>論文の周辺：分子レポートが病理医の机に届く風景</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="顕微鏡と分子レポート" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B1：顕微鏡の横の分子レポート</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="散布図の前で議論する医師" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B2：点の雲の前で議論</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="抗体検査の採血" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B3：DSA検査の採血</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="バイオバンクの冷凍室" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B4：検体の冷凍保管</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="夜の検査室" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B5：夜の中央ラボ</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（周辺のイメージ）。組織を読むコアと分子に使うコアは別、DSAは各施設の通常診療の検査（完成ABMRの11例ではDSAデータ自体が欠けていた）、という現場の条件が、数字の背景にある</p>
+
+  <div class="gossip">
+    <b>利害関係（ゴシップではなく、論文に印刷された事実）：</b>責任著者のHalloranは、分子診断に利害を持つTranscriptome Sciences Inc.の株式を保有すると論文に明記されている。研究費はGenome Canada、カナダ革新財団、ロシュ臓器移植研究財団、アルバータ大学病院財団など。劇的な成功談・大金・大失敗といった「人間背景」は、一次資料で確認できるものがなかったため、この回では載せていない。
+  </div>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 組織で「ボーダーライン」とされた109件は、分子では主に何になった？</p>
+    <p>→ 72%がANR（拒絶なし）。残りもTCMR（6%）よりABMR（20%）の方が多い。</p>
+    <p><b>Q2.</b> 3年生存の予測で、組織診断（0.60）より原型クラスター（0.65）より、さらに良く当てたのは何で、いくつ？</p>
+    <p>→ 原型スコアを連続量のまま使う方法で、C統計量0.73（他の2つとの差はP=0.000003）。クラスターへの丸め込みは情報を捨てる。</p>
+    <p><b>Q3.</b> 分類器の教師ラベルは何か。それが批判の対象とどう関係する？</p>
+    <p>→ 組織診断とその病変スコアそのもの。原型分析の段では組織診断を脇に置くが、その入力（7つの分類器スコア）は組織診断で訓練されている。だから「組織より正確」の証明は、組織との一致度ではなく生存予測の良さに求められた。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>コホート：腎移植生検1,208件、患者1,045人、13の国際施設、前向き収集、適応生検（unselected）。組織診断の内訳はABMR 215・TCMR 87・混合 41・移植糸球体症 40・ABMR疑い 24・ボーダーライン 109（拒絶関連の合計516）、拒絶なし692（「正常」ではなく、再発性糸球体腎炎などを含む heterogeneous な群と明記）。慢性活動性TCMRと診断された例は0。生存解析は追跡のある879人（1人1生検、無作為抽出）。</li>
+      <li>プラットフォーム：全例Affymetrix hgu219 PrimeView。うち529件は旧チップhgu133plus2で既報（GEO GSE36059／GSE48581）。RNAが残っていなかった174件の旧生検は除外。発現データはGEO GSE98320。IQRフィルタでプローブセットは49,495→24,693。</li>
+      <li>分類器：7つ（ABMR診断、TCMR診断、i&gt;1、t&gt;1、g&gt;0、cg&gt;0、ptc&gt;0。カットオフはBanffの診断閾値に合わせた）。各分類器は10倍交差検証、各訓練フォールド内で上位20プローブセット（limma の Bayesian t 検定）を選び直し、12アルゴリズム（lda／rda／mda／fda／gbm／SVM radial／SVM linear／random forest／C5.0／nnet／bayesglm／glmnet）の中央値をスコアとする。性能はAUC 0.82〜0.87（本文には範囲のみ。個別値は補足図1）。検証後は全1,208件で再学習した固定モデルを将来の生検用とする。</li>
+      <li>原型分析：入力は1,208×7行列のみ。原型スコアは各生検で合計1.0。1〜10個のモデルを比較し、6個の選択理由は(1)スクリーの肘、(2)5個ではTCMRと混合が合体・7個では早期ABMR似の小群が分離、(3)既存の信念との一致。クラスター件数はANR 774・ATCMR 81・AMixed 27・AEABMR 139・AFABMR 136・ALABMR 51（合計1,208と一致）。</li>
+      <li>主成分：PC1 57%（拒絶なし→拒絶）、PC2 35%（ABMR→TCMR）、PC3 5%（早期→完成→晩期ABMR）、合計97%。PCAは可視化専用で、原型分析自体は次元削減を使わないと明記。</li>
+      <li>クラスターの素性（本文の記述値）：移植後日数の中央値はANR 395日・ATCMR 355日・AMixed 360日・AEABMR 487日・AFABMR 1,865日・ALABMR 2,804日。平均GFRは51（AEABMR）が最高、32（AMixed・ALABMR）が最低。AMixedはヒアリン化（ah）スコアが全群で最も低く、著者らはカルシニューリン阻害薬の曝露不足＝服薬非遵守のサインと解釈し「非遵守クラスター」と呼ぶ案まで書く。AFABMRでは24%がDSA陰性・10%がPRA陰性（各施設の通常検査）、11例はDSAデータなし、C4d陽性48%、病変スコアはcg 1.50・ptc 1.74・g 1.32。ALABMRは蛋白尿の割合0.86が最高、ci 1.9・ct 1.7・ah 1.9。</li>
+      <li>クラスター内の組織診断：ATCMRは組織TCMR 46%・BKウイルス腎症 19%・ボーダーライン 9%。AEABMRは組織ABMR 35%・異常なし 14%・IFTA 14%・ボーダーライン 12%・TCMR 8%。AFABMRは組織ABMR 62%、組織で混合とされた17例（13%）のうち11例はv病変だけでTCMRとされていた。</li>
+      <li>不一致：見出しは32%（要旨・考察）。内訳のある集計では、組織で拒絶関連の516件のうち280件（54%）が分子と対立。組織ABMRの25%は分子ANR。組織の移植糸球体症は60%が分子的拒絶（多くはABMR）。組織の混合は分子でも混合が22%のみ。組織TCMRは分子TCMRが43%。組織ボーダーラインは分子ANR 72%・ABMR 20%・ATCMR 6%。組織で拒絶なしの692件のうち108件（16%）に分子的拒絶。組織で糸球体腎炎の20件に分子的拒絶、糖尿病性腎症の3件に分子ABMR。組織BKウイルス腎症の41%が分子ATCMR。</li>
+      <li>生存：879人、死亡打ち切りの移植腎生存。失敗が最も少ないのはANR、次がATCMR。生検後1年以内の早期失敗はAMixed・AFABMR・ALABMRに多く、AEABMRでは少ない。要旨では完成型と晩期型の生存が最低。3年生存のC統計量（ブートストラップ補正）は組織診断0.60・原型クラスター0.65・原型スコア0.73。スコア対他の2つはP=0.000003、診断対クラスターはP=0.06。ハザード比と生存率の数値は本文のどこにも印刷されていない。</li>
+      <li>時間推移（Fig.3Aの本文記述）：NRは早期の約75%から1年で約50%へ。TCMRは約200日に最多、7年以降は稀。混合は常に少なく（27件）約200〜1,000日に長いピーク。早期ABMRは約900日に主ピーク。完成ABMRは2年以降に増え約10年でピーク、その後減少。晩期ABMRは4年以前は稀で、その後、特に10年以降に増加。</li>
+      <li>工程の現実：529件は旧チップ既報の再測定で、「新しい参照集団」は一部が旧コホートの焼き直し。DSAは各施設の通常診療検査で、欠測もある。組織と分子で使うコアは別（著者らは自らの先行研究を引き、コア間の分子スコア変動は小さいとする）。中央での組織再読の記載は本文にない。</li>
+      <li>著者らの注意点（この論文に正式なLimitationsの節はない。以下は考察・方法に実際に書かれた留保）：(1)クラスター数の選択はやや主観的で、あらゆるデータに最適な教師なし手法は存在しない。(2)PCAプロットは7次元データの粗い近似にすぎない。(3)不一致の原因は多因子（組織の誤り、ガイドライン自体の問題、DSA判定の不統一、コア間差、分子スコアの残差変動、連続量をカテゴリに切る閾値の問題）。(4)Fig.3Aは同一患者の時間経過ではない。(5)分類器は組織ラベルで訓練されている（設計として明記）。独立コホートでの外部検証はこの論文には報告されていない。</li>
+      <li>対照研究の数字：Madill-Thomsen 2020（Am J Transplant）は1,679件で不一致37%（明確な不一致315件）、MMDx側の内訳はNR 905・ABMR 509・TCMR 123・混合 69・pABMR 52・pTCMR 21。Halloran 2018（心臓）は889件・4原型、PC1 62%・PC2 6%・PC3 4%。Gauthier 2023（肺）は896件・672人、NKRLはDSA陰性74%、移植肺喪失への影響なし（P&gt;0.05、CLAD層別の3年比較P=0.12）。Weidmann 2025（チューリッヒ、326件を評価し解析249件）は純粋な分子TCMRが尿細管炎のみ0/101・ボーダーライン0/9・動脈炎のみ0/37・炎症なし0/67、原型スコアR2・R3は炎症なし群と有意差なし（P=.157／P=.121）、分類器スコアのみ有意差（P=0.005）。Schachtner 2023は51人で一致65%・不一致35%、転帰で裏付けると「分子で拒絶なし・組織で拒絶」の15件中9件は組織側が外れ、6件（t≥2が主体）は組織側が当たっていた。Einecke 2010は喪失関連遺伝子886のうち拒絶関連との重複は82（9%）で、生存を分ける信号の主役は拒絶ではなく傷害だと示した。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>未検証・不明点（論文が書いていないこと）</summary>
+    <ul>
+      <li>見出しの「不一致32%」の分子・分母と計算過程は、本文のどこにも印刷されていない。内訳のある54%（516件中280件）とは別の集計であり、混同しないこと。</li>
+      <li>7つの分類器それぞれのAUCは本文になく（範囲0.82〜0.87のみ）、個別値は補足図1にある。</li>
+      <li>生存率の数値（1年・3年・5年で何%か）とハザード比は印刷されていない。Fig.3Bの曲線から読み取れるのは順番と開き方だけ。</li>
+      <li>13施設の名前と施設別件数は補足の謝辞に委ねられ、本文にない。</li>
+      <li>生検コアの保存方法・輸送条件・中央ラボの運用は本文に記載がない。帯Aの想像図はその空白を埋めるイメージであり、事実ではない。</li>
+      <li>臨床試験登録番号はPMC本文で「NTC1299168」と印刷されている（誤記とみられるが、本ページでは番号自体を引用しない）。</li>
+      <li>Table 1・3・4のセル値のうち、本文の記述で裏付けられないものは本ページで使っていない（表は画像のまま掲載）。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語集（病理医の言葉で）</summary>
+    <ul>
+      <li>MMDx ≒ Molecular Microscope Diagnostic System。生検の発現プロファイルを測り、機械学習で診断を返す中央集約型の分子診断。本論文はその腎臓版の原型分析の回。</li>
+      <li>原型（archetype）≒ データの分布の縁にある「極端で純粋な表現型」の仮説上の点。実在の患者ではない。各生検は6原型への近さ（合計1.0のスコア）で表される。</li>
+      <li>ABMR／TCMR ≒ 抗体関連型拒絶／T細胞性拒絶。本論文ではABMRを早期（E）・完成（F）・晩期（L）の3段階に分けるのが新しい。</li>
+      <li>Banff病変スコア ≒ i（間質炎）・t（尿細管炎）・g（糸球体炎）・ptc（尿細管周囲毛細血管炎）・cg（移植糸球体症）など。分類器の入力は、この病変の「ある・なし」を分子で予測したスコア。</li>
+      <li>DSA ≒ ドナー特異的抗HLA抗体。PRA ≒ パネル反応性抗体。C4d ≒ 補体分解産物の沈着染色。</li>
+      <li>C統計量 ≒ AUCと同義の予測の良さの指標。0.5が偶然、1.0が完全。</li>
+      <li>スクリープロット ≒ 原型の数を増やすごとに残差がどれだけ減るかの図。減り方が鈍る「肘」が選択の目安。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Reeve J, Böhmig GA, Eskandary F, Einecke G, Lefaucheur C, Loupy A, Halloran PF; MMDx-Kidney Study Group. Assessing rejection-related disease in kidney transplant biopsies based on archetypal analysis of molecular phenotypes. <i>JCI Insight</i> 2017;2(12):e94197（DOI: 10.1172/jci.insight.94197、PMCID PMC5470931、PMID 28614805）。論文の図・表はすべて全体のまま掲載し、切り抜きはしていない。対照の図は、Halloran PF, et al. <i>JCI Insight</i> 2018;3(20):e123674（DOI: 10.1172/jci.insight.123674、PMCID PMC6237487）のFig.2と、Gauthier PT, et al. <i>Am J Transplant</i> 2023;23(12):1922–1938（DOI: 10.1016/j.ajt.2023.06.003、CC BY 4.0）のFig.3・Fig.4を全体のまま掲載した。Madill-Thomsen 2020（DOI: 10.1111/ajt.15752）、Weidmann 2025（DOI: 10.1093/ndt/gfae147）、Schachtner 2023（DOI: 10.1097/TP.0000000000004284）、Einecke 2010（DOI: 10.1172/JCI41789）は、転載条件の確認できない図を転載せず、印刷された数字のみを引用した。第3層の模式図は、すべて各論文に印刷された値からプログラム作図した（架空・推定の数字は使っていない。生存曲線については、数値が印刷されていないため曲線の描き直し自体を行わず、順番のみを示した）。模式図は新規文脈のChatGPTセッションで原図と並べてレビューを受けた。今回のレビューでは、レビュアーがモンタージュのパネルを取り違え、存在しない7番目のクラスターの棒・累積線・円グラフ等を「誤り」として指摘したが、実ファイルと原図で照合して全件を捏造と判定し棄却した（唯一採用したのは、ボーダーライン集計の「ABMR」が3原型の合算である旨をキャプションで明示する点のみ）。帯A・Bの画像はChatGPT生成の想像図で、工程と現場の補完であり、証拠ではない。事実と数字は各原典で検証したものだけを掲載している。</p>
+</div>
+</body>
+</html>
