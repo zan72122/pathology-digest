@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第23回 番外編｜同じ数字、違う顔（その6） — 図の形式で読みが変わる</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 6px; padding-left: 9px; border-left: 5px solid #34556b; }
+  .ds { font-size: 13px; color:#555; margin-bottom: 10px; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#66707a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第23回 番外編</div>
+  <h1>同じ数字、違う顔（その6）<br>— 図の形式で読みが変わる</h1>
+  <p class="cite">使う数字は第23回（Roberts ISD, et al. <i>Lancet</i> 2012、死後画像と剖検の比較）と対照研究（Blokker 2018／Wagensveld 2019／Thayyil 2013）のものだけ。同じデータを、医学論文でよく見る別の形式に描き直した50形式の練習帳。これは元の論文の主張ではなく、「形式の読み方」のページ。ものの見方は3つ — ①大きく見える／小さく見える、②有意差があるように見える／ないように見える、③誌面の場所取りと注釈の付けやすさ。架空で作った図には、図中に赤字で「架空のデータで作図（形式の見本）」と書いてある。架空の数字は、論文の結果として引用しないこと。</p>
+
+  <h2>① 構成比の顔：割合をどう見せるか</h2>
+  <p class="ds">データ：大きな不一致率、自信度の内訳（88/52/29/13）、剖検不要の割合、検視の経緯、臓器・病理タイプの構成</p>
+  <div class="schem">
+    <figure><img src="assets/f01.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（縦）。基準の形。不一致率の順位（MRI＞CT＞合意）が一目で読める</figcaption></figure>
+    <figure><img src="assets/f02.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ（横）。同じ数字を横に倒すと、MRIの「長さ」が印象に残る。縦横の選択も編集判断</figcaption></figure>
+    <figure><img src="assets/f05.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>円グラフ。definite 48%が「半分弱」と直感に届く一方、13例（7%）のスライスは角度ではほぼ読めない</figcaption></figure>
+    <figure><img src="assets/f06.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドーナツ。中心の穴に凡例を置けるのが円との違い。場所取りは同じで、情報が1つ増える</figcaption></figure>
+    <figure><img src="assets/f07.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ワッフル。割合を「数えられるマス」に変える形。丸めで合計がずれることも込みで練習になる</figcaption></figure>
+    <figure><img src="assets/f08.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>100%積み上げ（1本×3行）。「剖検不要」と言えた割合と、言えなかった割合の対比が主役</figcaption></figure>
+    <figure><img src="assets/f12.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ツリーマップ。面積＝件数。心臓の支配は伝わるが、16と14のような微差は面積では判別できない</figcaption></figure>
+    <figure><img src="assets/f18.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>積み上げ横棒（1行）。検視の経緯の構成比。大きい塊（地域で発見99例）が全体を支配する</figcaption></figure>
+    <figure><img src="assets/f28.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>アイコンアレイ風（100点）。30%を「30個の赤い点」にすると、割合が数えられる量になる</figcaption></figure>
+    <figure><img src="assets/f34.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>円グラフ（病理タイプ）。血管性51%の支配は円でも読めるが、1–3%の項目はラベル頼みになる</figcaption></figure>
+    <figure><img src="assets/f35.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドーナツ（臓器別）。中心に総数283を置く形式。凡例が必須になる項目数（13）の多さも分かる</figcaption></figure>
+    <figure><img src="assets/f36.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>積み上げ縦棒。1本に積むと小さい項目は潰れる。凡例を下に逃がすレイアウトの練習も兼ねる</figcaption></figure>
+  </div>
+
+  <h2>② 有意差と区間：確からしさの描き方</h2>
+  <p class="ds">データ：Table 3の95%CI、印刷された差（+10/+13ポイント）、Thayyil 2013の一致率とCI</p>
+  <div class="schem">
+    <figure><img src="assets/f03.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドット＋95%CI。区間の重なり具合が「差がありそうか」を決める。棒より静かで、確からしさが主役になる形</figcaption></figure>
+    <figure><img src="assets/f04.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>フォレストプロット風。本文に印刷された差（+10、+13ポイント）だけを描く。印刷されていない差は描かない</figcaption></figure>
+    <figure><img src="assets/f13.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ヒートマップ。手法×指標の行列を濃さで。数字も併記する形なら、行列の「どこが高いか」が模様で読める</figcaption></figure>
+    <figure><img src="assets/f22.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>フォレストプロット（対照研究Thayyil）。年齢層ごとの一致率とCI。小児の区間の広さ（35.8–70.5）が、n=28の小ささを語る</figcaption></figure>
+    <figure><img src="assets/f37.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>CIの幅比べ。区間の幅は3手法とも13–14ポイント。「精度は似たり寄ったり」が幅で読める</figcaption></figure>
+    <figure><img src="assets/f38.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>差の棒。自信なし−自信ありの差（+25/+38/+28）。差だけを描くと水準（16%か41%か）は消える——差と水準は別の情報</figcaption></figure>
+    <figure><img src="assets/f46.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>分母の比較。30%（分母182）と100%（分母10）は重みが違う。割合どうしの比較の前に分母を見る練習</figcaption></figure>
+  </div>
+
+  <h2>③ 軸と並び：差の伸び縮み</h2>
+  <p class="ds">データ：不一致率、病理タイプ別件数、症例の目減り（208→182）</p>
+  <div class="schem">
+    <figure><img src="assets/f14.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>軸を切った棒 vs 切らない棒。同じ32/43/30%が、28始点では巨大な差に見える。並べて読むための見本</figcaption></figure>
+    <figure><img src="assets/f15.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>対数軸の棒。142件と4件を同じ画面に収める代償として、差は縮んで見える。対数軸の棒は長さ＝比ではない</figcaption></figure>
+    <figure><img src="assets/f17.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スロープチャート。CT→MRIの線の向きが、指標（不一致率か検出率か）で逆になる。2研究の対比は傾きで読む</figcaption></figure>
+    <figure><img src="assets/f19.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>流れ図（サンキー風）。208→182への目減りの内訳を幅と矢印で。過程を描く形式</figcaption></figure>
+    <figure><img src="assets/f26.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スモールマルチプル。同じ軸・同じ形を3枚並べる。場所は取るが、手法ごとの注釈を盛れる</figcaption></figure>
+    <figure><img src="assets/f27.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ステップ図。症例数の目減りを段差で。段の正体（除外16・訓練10）を一段ずつ書けるのが利点</figcaption></figure>
+    <figure><img src="assets/f49.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>件数と割合の二重表示。113件（40%）のように両方書くと、分母283を暗算しなくて済む</figcaption></figure>
+  </div>
+
+  <h2>④ 内訳と例外：何を当て、何を外したか</h2>
+  <p class="ds">データ：Table 5（見逃し／過大評価）、臓器別件数、対照研究（Blokker／Wagensveld）の数字</p>
+  <div class="schem">
+    <figure><img src="assets/f09.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>グループ棒。自信あり／なしを並べると、差の大きさが一目瞭然になる代わり、絶対水準は読み取りに注意</figcaption></figure>
+    <figure><img src="assets/f10.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ダンベル。2条件の差を線の長さで。CTは16→41、MRIは21→59と、跳ね幅自体が情報</figcaption></figure>
+    <figure><img src="assets/f11.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ。臓器別の件数。棒の面積がない分、113と1の差は位置の差として冷静に見える</figcaption></figure>
+    <figure><img src="assets/f16.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ダイバージング棒。見逃し（左）と過大評価（右）を背中合わせに。肺塞栓の100/100が両端に張り付く</figcaption></figure>
+    <figure><img src="assets/f20.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>散布図。見逃し率×過大評価率。肺塞栓は(100,100)の極端な点。ただし過大評価の分母は1件——点の重みは分母で違う</figcaption></figure>
+    <figure><img src="assets/f21.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>バブル。円の大きさ＝件数。3つの量（臓器・割合・件数）を1枚に載せる代わり、面積の読みは曖昧になる</figcaption></figure>
+    <figure><img src="assets/f23.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>対照研究の棒（Blokker）。生検を足した低侵襲剖検は、主要診断の検出で通常剖検を上回る（90% vs 78%）</figcaption></figure>
+    <figure><img src="assets/f24.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>対照研究の積み上げではなく単独棒（Wagensveld）。CT単独40.5%→全体84.5%へ。「単独では弱い」が読み取れる形</figcaption></figure>
+    <figure><img src="assets/f25.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>コストの棒（ユーロ）。桁の違う金額は棒の長さで。低侵襲全体€1,296とCT €187の差が一目で分かる</figcaption></figure>
+    <figure><img src="assets/f29.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>読影者間不一致の棒。26%と22%——「正解との差」とは別に、「読み手同士の差」も数字になる</figcaption></figure>
+    <figure><img src="assets/f30.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ドット列（全例検出）。10/10・6/6・4/4を点の数で。出血については画像が完璧だったことが点の数で伝わる</figcaption></figure>
+    <figure><img src="assets/f31.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>がん10例の内訳。大腸がん（赤）の2例は画像で全例見逃し。色で例外を立てる描き方</figcaption></figure>
+    <figure><img src="assets/f32.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>肺塞栓サブセット。一般0例 vs 心臓専門3例と、誤判定1例 vs 5例。「当てた数」と「外した数」を同じ画面に</figcaption></figure>
+    <figure><img src="assets/f33.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>専門医でも下がらない。31%と32%のほぼ同じ棒が、「専門化では解決しない」ことを言う</figcaption></figure>
+    <figure><img src="assets/f47.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>報告書11通の内訳。方法の手間を件数の棒で。「1例に11通」が、この研究の労力の正体</figcaption></figure>
+    <figure><img src="assets/f50.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>できる／できないの対比表。数字のまとめを表の形で。出血（全例検出）と肺塞栓（全例見逃し）の落差がこの研究の骨格</figcaption></figure>
+  </div>
+
+  <h2>⑤ 年齢で答えが変わる（対照研究）</h2>
+  <p class="ds">データ：Thayyil 2013の年齢層別一致率。折れ線以外の形式は f22（フォレスト）も参照</p>
+  <div class="schem">
+    <figure><img src="assets/f48.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>折れ線（年齢と一致率）。Thayyilの年齢 gradient は折れ線が一番素直。最後の点（53.6%）への落差が物語</figcaption></figure>
+  </div>
+
+  <h2>⑥ 架空の形式見本：この論文にない図の顔</h2>
+  <p class="ds">データ：すべて架空または形式のみ（図中に赤字で明記）。本論文にない解析の形式を、見本としてだけ描く</p>
+  <div class="schem">
+    <figure><img src="assets/f39.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ROC曲線（架空の見本）。本研究はROC解析をしていない。AUCの形式が要る場面の顔だけを示す</figcaption></figure>
+    <figure><img src="assets/f40.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>生存曲線（架空の見本）。剖検研究に生存曲線はない。階段の形と打ち切りの扱いが形式の要点</figcaption></figure>
+    <figure><img src="assets/f41.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>Bland–Altman図（架空の見本）。2法の一致を問うなら本来この形。「画像 vs 剖検」の一致も、本気で問えばこの土俵になる</figcaption></figure>
+    <figure><img src="assets/f42.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ファンネルプロット（架空の見本）。実在の研究の数字は使っていない。nと効果の散らばりで出版バイアスを読む形式</figcaption></figure>
+    <figure><img src="assets/f43.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スイマープロット（架空の見本）。症例ごとの時間軸が要る形式。集計だけの論文には作れない</figcaption></figure>
+    <figure><img src="assets/f44.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ウォーターフォール（架空の見本）。治療反応の論文の顔。並べ替えと色分け（改善／悪化）が読みを誘導する</figcaption></figure>
+    <figure><img src="assets/f45.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>定式化エラーの推移（形式のみ）。原典Fig.3の数値は本文に印刷されていないため、値は描かない。描かないことも情報</figcaption></figure>
+  </div>
+
+  <details>
+    <summary>図を読むときのチェックリスト（この回の数字から）</summary>
+    <ul>
+      <li>割合の分母は何か。肺塞栓の見逃し100%は分母10件、合意報告の不一致30%は分母182例。同じ「%」でも重みが違う。</li>
+      <li>軸は0から始まっているか。不一致率32%と43%は、軸を28で切ると数倍の差に見える（f14）。</li>
+      <li>ひげ（区間）の正体は何か。印刷されたCIがある数字だけがフォレストに描ける。印刷されていない差の区間は、引き算で作らない。</li>
+      <li>「自信あり」の部分集合だけを抜き出すと、不一致率は16%まで下がる。部分集合の数字は、全体の数字と並べて初めて意味を持つ。</li>
+      <li>円・面積の形式は微差に弱い。大動脈16件と肝胆膵14件の差は、ツリーマップの面積では判別できない。</li>
+      <li>指標が違えば順位は逆転する。CTとMRIの優劣は、不一致率（Roberts）ではCT、検出率（Wagensveld）ではMRIが上になる。</li>
+      <li>描き直しが可能なのは、数値が印刷されている図だけ。原典Fig.3（定式化エラー）の数値は印刷されていないため、形式のみを再現し値は描かなかった（f45）。</li>
+      <li>ゼロと全例は、どちらも強い形で描ける。0/7（一般読影の肺塞栓）と10/10（見逃し）は、点の列にすると一目で残る（f30・f32）。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>形式の違いで読みが変わることが分かった</span>
+    <span>チェックリストが役に立った</span>
+    <span>架空の見本は要らない</span>
+    <span>本編だけで十分だった</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Roberts ISD, et al. <i>Lancet</i> 2012;379:136–142（DOI: 10.1016/S0140-6736(11)61483-9、PMCID PMC3262166）。対照研究：Blokker BM, et al. <i>Radiology</i> 2019（DOI: 10.1148/radiol.2018180924、オンライン2018）、Wagensveld IM, et al. <i>PLoS ONE</i> 2019;14(7):e0219291（DOI: 10.1371/journal.pone.0219291、CC BY 4.0）、Thayyil S, et al. <i>Lancet</i> 2013;382:223–233（DOI: 10.1016/S0140-6736(13)60134-8）。すべての図はプログラム作図で、元データの具体値があるものはその値を使い、換算（100例換算など）・架空（見本用データ）は図中に明記した。架空の数字を論文の結果として引用しないこと。本編（第23回）と対で読むためのページで、単独では論文の要約にはならない。</p>
+</div>
+</body>
+</html>
