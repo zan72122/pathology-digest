@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第20回 番外編｜同じ数字、違う顔（その3） — 図の形式で読みが変わる</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 6px; padding-left: 9px; border-left: 5px solid #34556b; }
+  .ds { font-size: 13px; color:#555; margin-bottom: 10px; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#66707a; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第20回 番外編</div>
+  <h1>同じ数字、違う顔（その3）<br>— 図の形式で読みが変わる</h1>
+  <p class="cite">使う数字は第20回（Zhang J, et al. <i>Sci Transl Med</i> 2017、水滴で組織を測る「MasSpec Pen」）と対照研究（卵巣での検証 Sans 2019、祖先のiKnife Balog 2013、初のヒト術中報告 King 2021）のものだけ。同じデータを、医学論文でよく見る別の形式に描き直した50形式の練習帳。これは元の論文の主張ではなく、「形式の読み方」のページ。ものの見方は3つ — ①大きく見える／小さく見える、②有意差があるように見える／ないように見える、③誌面の場所取りと注釈の付けやすさ。架空・推定・概算・換算で作った図には、図中にもその旨が書いてある。架空・推定の数字は、論文の結果として引用しないこと。</p>
+
+  <h2>① 性能の顔：96%台は、どう見せるか</h2>
+  <p class="ds">データ：本家論文の全体性能（253検体、Lasso分類器、leave-one-patient-out交差検証。感度96.4%／特異度96.2%／正確度96.3%）</p>
+  <div class="schem">
+    <figure><img src="assets/f01.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>棒グラフ。長さで比べる基準の形。96%台が3本並ぶ「安定して高い」印象も、そのまま出る</figcaption></figure>
+    <figure><img src="assets/f02.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ。点の位置だけで比べる形。96.4と96.2の差は、棒よりさらに静かに見える</figcaption></figure>
+    <figure><img src="assets/f03.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>100マスのアイコンアレイ（近似）。割合をマスの数で読む形。%の裏にある「253検体」という分母を思い出させる</figcaption></figure>
+    <figure><img src="assets/f04.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>軸を切った棒との対比。90%から始めると、96%台どうしの小さな差が大げさに開いて見える</figcaption></figure>
+    <figure><img src="assets/f05.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>信頼区間の幅の比較。同じ96%台でも、n=253の概算CIと架空のn=25では、ひげの長さがまるで違う</figcaption></figure>
+  </div>
+
+  <h2>② 臓器別マトリクス：指標が増えると、顔が増える</h2>
+  <p class="ds">データ：臓器別の性能（乳腺 感度87.5%・特異度100%・正確度95.6%・AUC 1.00／卵巣HGSC 100%・89.7%・94.7%・0.98／肺 97.9%・95.7%・96.8%・0.97／甲状腺は正確度のみ PTC 97.8%・FTA 94.7%）</p>
+  <div class="schem">
+    <figure><img src="assets/f06.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>グループ棒。臓器ごとに3指標を並べる。乳腺の感度だけが一段低いことが見える</figcaption></figure>
+    <figure><img src="assets/f07.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ヒートマップ。臓器×指標を色で読む形。甲状腺は感度・特異度が論文になく、「データなし」のマスが残る</figcaption></figure>
+    <figure><img src="assets/f08.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>AUCの棒＋0.5の基準線。1.00・0.98・0.97。「偶然と同等」の線が1本あると、値の位置づけが変わる</figcaption></figure>
+    <figure><img src="assets/f09.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>乳腺のパラドックス。同じ乳腺で、感度87.5%の棒とAUC 1.00の棒。指標が違えば「完璧」と「取りこぼし」が同居する</figcaption></figure>
+    <figure><img src="assets/f10.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>亜型の正確度。肺の扁平上皮癌と腺癌、甲状腺のPTCとFTA。癌／正常の二値判定とは別の課題だという注記つき</figcaption></figure>
+  </div>
+
+  <h2>③ コホートの流れ：281から253へ</h2>
+  <p class="ds">データ：コホートの作られ方（281検体を集め、病理医が「実質的な異質性」を理由に28検体を除外して253検体。肺の内訳は95検体だが、性能の段落と図では96検体と印刷されている）</p>
+  <div class="schem">
+    <figure><img src="assets/f11.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ファネル。281検体から253検体へ。「除外の段」が1段あることが、漏斗の形になる</figcaption></figure>
+    <figure><img src="assets/f12.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>アトリションの棒。使えた253と、外れた28。除外が全体の約1割あることが、長さで分かる</figcaption></figure>
+    <figure><img src="assets/f13.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>臓器別の積み上げ棒。正常と癌の実数の内訳。甲状腺の「癌側」には、良性のFTAも混ざっている</figcaption></figure>
+    <figure><img src="assets/f14.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ワッフルチャート（割合換算の近似）。253検体の臓器構成をマスで読む。割合と総量が同時に見える</figcaption></figure>
+    <figure><img src="assets/f15.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>正常132 vs 癌側121の対比。ほぼ半々のコホートだということが、2本の棒で分かる</figcaption></figure>
+  </div>
+
+  <h2>④ PCA寄与率：「分かれた度合い」の数字</h2>
+  <p class="ds">データ：Fig.4の主成分分析で、第1〜第3主成分が説明する分散の割合（卵巣87%／乳腺77%／甲状腺69%／肺51%）</p>
+  <div class="schem">
+    <figure><img src="assets/f16.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>寄与率の棒。卵巣87%から肺51%まで、同じ方法でも臓器でこれだけ違う</figcaption></figure>
+    <figure><img src="assets/f17.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ロリポップ。点の位置だけの形。51%の「低さ」が、棒より落ち着いて見える</figcaption></figure>
+    <figure><img src="assets/f18.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>説明できる割合と「残り」の積み上げ。肺では半分近くが残りになる。分離の弱さは、残りの大きさでも読める</figcaption></figure>
+    <figure><img src="assets/f19.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>模式散布図のペア（架空）。寄与率が高いと群は締まり、低いと重なる、という想像の見本。点は架空</figcaption></figure>
+    <figure><img src="assets/f20.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>バブルチャート。検体数×寄与率を実値で。4臓器の「条件の違い」が、円の位置と大きさで1枚に</figcaption></figure>
+  </div>
+
+  <h2>⑤ 時間の顔：3秒と30分のあいだ</h2>
+  <p class="ds">データ：測定にかかる時間と液滴の条件（組織への接触3秒、全工程10秒以内。凍結切片は約30分という著者の主張。対照にiKnifeの0.7–2.5秒、King 2021の約15秒）</p>
+  <div class="schem">
+    <figure><img src="assets/f21.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>対数軸のタイムライン。3秒から約30分まで、桁の違う時間を1枚に入れる形</figcaption></figure>
+    <figure><img src="assets/f22.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>同じデータの線形軸。約30分の棒にスケールを合わせると、秒単位の棒は全部消える。軸の選び方が情報量を決める</figcaption></figure>
+    <figure><img src="assets/f23.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>液滴量と先端径。実測は2点だけ。2点を結ぶ線は「関係がありそう」に見えるが、根拠は2点</figcaption></figure>
+    <figure><img src="assets/f24.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>接触時間の比較。1秒・3秒・5秒を試して3秒を採用した、という方法の選択そのものを棒に</figcaption></figure>
+  </div>
+
+  <h2>⑥ 断端5領域：「全部当たった」をどう見せるか</h2>
+  <p class="ds">データ：切除検体の5領域を独立に判定した断端テスト（Fig.5。5領域すべて病理と一致。領域3は間質と癌が約半分ずつの混合）</p>
+  <div class="schem">
+    <figure><img src="assets/f25.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>表形式のチャート。5領域×病理／判定／照合。図ではなく、表の文法で読む形</figcaption></figure>
+    <figure><img src="assets/f26.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>アイコンアレイ。5領域すべて一致＝5/5。「全部当たった」がマスの数で見える</figcaption></figure>
+    <figure><img src="assets/f27.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>5/5の信頼区間（概算）。全問正解でも、n=5では下限は56.6%まで下がる。%の派手さと確かさは別物</figcaption></figure>
+    <figure><img src="assets/f28.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>領域3の構成バー。間質と癌が約半分ずつの混合領域で、その領域はCancerと判定された</figcaption></figure>
+    <figure><img src="assets/f29.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スペクトルの豊かさの模式（架空）。領域1は乏しく領域5は豊富、という原図の濃淡を模式化した見本</figcaption></figure>
+  </div>
+
+  <h2>⑦ 研究をまたぐ比較：並べるときの落とし穴</h2>
+  <p class="ds">データ：本家（Zhang 2017）、卵巣での検証（Sans 2019）、祖先のiKnife（Balog 2013）、初のヒト術中報告（King 2021）。ただし単位と条件は報告ごとに違う</p>
+  <div class="schem">
+    <figure><img src="assets/f30.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>4報告の表チャート。数字を並べつつ、単位・水準の違いは脚注で区別する形</figcaption></figure>
+    <figure><img src="assets/f31.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>感度–特異度の散布。4報告とも実値。右上に寄るほど良い、という読み方ができる形式</figcaption></figure>
+    <figure><img src="assets/f32.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>時間 vs 正確度・一致率の散布。速さと当たり具合が1枚で見える。ただし縦軸の定義は報告ごとに違う</figcaption></figure>
+    <figure><img src="assets/f33.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>規模の棒。253検体・192検体・81患者・18患者。単位が混ざったまま並べる危うさの見本でもある</figcaption></figure>
+    <figure><img src="assets/f34.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>バッチ効果の棒。Sans 2019では、別バッチにそのまま当てると特異度が75.0%まで落ちた。実験室の都合が性能に出る例</figcaption></figure>
+  </div>
+
+  <h2>⑧ 有意差・確からしさの見え方</h2>
+  <p class="ds">データ：割合の信頼区間は、このページの作者がWilson score法でnから計算した概算（図中に明記）。Sans 2019の訓練→検証→テストの流れは論文の実値</p>
+  <div class="schem">
+    <figure><img src="assets/f35.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>エラーバーの三態。ひげなし／±SE／95%CI（概算）。同じ96.4%でも、「確かさ」の見え方が変わる</figcaption></figure>
+    <figure><img src="assets/f36.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>King 2021の一致率93.8%。実在のn=64のCI（概算）と、架空のn=640では、ひげの幅がこれだけ違う</figcaption></figure>
+    <figure><img src="assets/f37.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>4報告の感度・特異度ペア。nの意味（検体か、患者か、スペクトルか）が報告ごとに違うことへの注記つき</figcaption></figure>
+    <figure><img src="assets/f38.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>Sansの訓練→検証→テスト（実値）。正確度98.3%→100%→92.3%。独立テストで落ちるのが、検証の本当の姿</figcaption></figure>
+  </div>
+
+  <h2>⑨ 紙面とレイアウトの視点</h2>
+  <p class="ds">医学の話ではなく、図が紙面でどう振る舞うかの話。</p>
+  <div class="schem">
+    <figure><img src="assets/f39.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>大きなドーナツのモック。臓器構成を誌面の半分で見せる形。場所を取る分、中身は割合だけ</figcaption></figure>
+    <figure><img src="assets/f40.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>数行の表のモック。同じ構成が、数行で正確に収まる。場所取りと情報量は比例しない</figcaption></figure>
+    <figure><img src="assets/f41.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スモールマルチプル。臓器別の正確度を、同じ軸で4枚並べる。比べやすさは、軸を揃えることで生まれる</figcaption></figure>
+    <figure><img src="assets/f42.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>複合2×2のモック。4形式を1図に詰めれば紙面は節約できる。代わりに各パネルは小さく、読みにくくなる</figcaption></figure>
+    <figure><img src="assets/f43.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>注釈つき小図。小さい図でも、引き出し線の注釈が分母や読み方まで担える</figcaption></figure>
+  </div>
+
+  <h2>⑩ 複雑な形式の見本</h2>
+  <p class="ds">ここからは、実データだけでは描けない軸を「架空のデータ」と図中に明記して補った形式の見本と、印刷された値からの換算が中心。</p>
+  <div class="schem">
+    <figure><img src="assets/f44.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ROC曲線。曲線は架空で、AUC（1.00／0.98／0.97）だけが論文の値。面積の差で性能を見る形式</figcaption></figure>
+    <figure><img src="assets/f45.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>乳腺の2×2モザイク。感度・特異度と内訳の件数から換算した TP 14／FN 2／TN 29／FP 0 を、面積に直した形</figcaption></figure>
+    <figure><img src="assets/f46.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>フォレスト風の並置。異なる研究をフォレストの文法で並べた見本。統合値を出したわけではなく、並べただけ</figcaption></figure>
+    <figure><img src="assets/f47.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>ファンネルプロット（架空）。中心線だけが本家の正確度で、点は形式の見本として置いた架空の研究群</figcaption></figure>
+    <figure><img src="assets/f48.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>スペクトルのヒートマップ（架空）。m/z×検体を色で読む形式の模式。本物のスペクトルではない</figcaption></figure>
+    <figure><img src="assets/f49.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>甲状腺スペクトルの線図。ピークの位置は原図Fig.2の実マーカー（ヨウ素など）、高さは模式。実在の軸に模式の高さを乗せた混成</figcaption></figure>
+    <figure><img src="assets/f50.png" loading="lazy" decoding="async"><figcaption><span class="tag">別形式</span>正確度の並べ替え棒。臓器・亜型を正確度の順に並べ、全体96.3%の参照線を引く。並べ替えると、主役が変わる</figcaption></figure>
+  </div>
+
+  <details>
+    <summary>図を見たら確かめること（12項目）</summary>
+    <ul>
+      <li>軸は0から始まっているか。切れていたら、差は割り引いて読む。</li>
+      <li>割合の分母はどれか。検体か、患者か、スペクトルか。%の裏にある単位を確認する。</li>
+      <li>nはいくつか。「5/5」「全例一致」でも、nが小さければ信頼区間の下限は低い。</li>
+      <li>エラーバーは付いているか。付いていれば、それは何のCIか。SDか、SEか、95%CIか。そもそも描かれているか。</li>
+      <li>AUCと感度・特異度は別物。AUC 1.00でも、ある閾値での感度が100%とは限らない。</li>
+      <li>「データなし」のマスはないか。測っていない指標を、あるように見せていないか。</li>
+      <li>対数軸か、線形軸か。桁の違うものを並べたとき、消えてしまった棒はないか。</li>
+      <li>面積で読む形式（円・ドーナツ・モザイク）では、差が長さで読むより大きくも小さくも見えがち。</li>
+      <li>その数字は訓練・検証・テストのどれか。独立テストで落ちていないか。</li>
+      <li>別の研究と並べるとき、単位と条件は揃っているか。フォレストの形でも、統合値とは限らない。</li>
+      <li>図中の「架空」「推定」「概算」「換算」の印を見落としていないか。</li>
+      <li>誌面の大きさに情報を盛っていないか。大きく載る図ほど、中身は割合だけ、ということがある。</li>
+    </ul>
+  </details>
+
+  <h2>この番外編はどうでしたか</h2>
+  <div class="fb">
+    <span>形式で読みが変わることが分かった</span>
+    <span>時間の見せ方の節が役に立った</span>
+    <span>研究をまたぐ比較が参考になった</span>
+    <span>もっと別の形式も見たい</span>
+    <span>第21回に進んで</span>
+  </div>
+
+  <p class="src">出典：Zhang J, et al. Sci Transl Med 2017;9(406):eaan3968（PMC5830136、著者原稿）。Sans M, et al. Clin Chem 2019;65(5):674–683（PMC7433751、著者原稿）。Balog J, et al. Sci Transl Med 2013;5(194):194ra93。King ME, et al. Proc Natl Acad Sci USA 2021;118:e2104411118。この番外編の図はすべて、上記論文に印刷された値から作図した「別形式への描き直し」であり、論文の図そのものではない。割合の信頼区間は、図中に明記したものに限り、このページの作者がWilson score法でnから計算した概算。乳腺の2×2表（TP 14／FN 2／TN 29／FP 0）は、印刷された感度・特異度と内訳の件数から換算したもの。ROC曲線の形、ファンネルプロットの点群、スペクトルのヒートマップ、模式散布図の点などは、この論文には存在しないデータを形式の見本として架空に作ったもの（図中に「架空のデータ」と明記）。甲状腺スペクトルの線図は、ピークの位置だけが原図Fig.2の実マーカーで、高さは模式。架空・推定・概算・換算の図の数字は、論文の結果として引用できない。なお肺の検体数は、論文の内訳列挙では95、性能の段落とFig.4では96と印刷されており、論文内で一致していない。本編（第20回）は <a href="../issue20/">こちら</a>。</p>
+</div>
+</body>
+</html>
