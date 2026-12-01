@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第24回｜同じ標本を8か月後にもう一度読むと、3回に1回は自分とずれる — メラノサイト病変187人の病理医で測った「診断の再現性」</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  h2.cmp { border-left-color:#6b4a2e; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.cmp { background:#6b4a2e; }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .corr { background:#f7efe4; border:1px solid #e0cdaa; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:12px; }
+  .corr b { color:#6b4a2e; }
+  .corr ul { margin:6px 0 2px 18px; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  .tag.sch { background:#66707a; }
+  .schemhead { font-size:13px; font-weight:700; color:#66707a; letter-spacing:.05em; margin:16px 0 8px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第24回</div>
+  <h1>同じ標本を8か月後にもう一度読むと、真ん中のクラスでは自分とすら一致しない<br>— メラノサイト病変の診断を187人の病理医で測った</h1>
+  <p class="cite">Elmore JG, Barnhill RL, Elder DE, et al. <i>BMJ</i> 2017;357:j2813（Pathologists' diagnosis of invasive melanoma and melanocytic proliferations: observer accuracy and reproducibility study）</p>
+
+  <p style="font-size:15px; margin-bottom:16px;">皮膚のメラノサイト病変の診断は、どれだけ「正確」で、どれだけ「再現性」があるのか。米国10州の病理医187人に240例のガラス標本を読んでもらい、8か月以上あけて同じ標本をもう一度読んでもらった。両端のクラス（良性の母斑と、厚い浸潤黒色腫）はよく一致する。だが真ん中——中等度異型、上皮内黒色腫、早期浸潤——では、専門医パネルの合意診断との一致が25〜43%、8か月後の自分との一致すら35〜63%しかなかった。この研究の急所は「病理医の腕」ではなく、「カテゴリーに分ける」という行為そのものの限界を、桁の大きな数字で示したことにある。</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">両端は合う。真ん中が合わない — それがこの領域の地形</text>
+      <rect x="40" y="52" width="170" height="92" fill="#2e7d4f"/><text x="56" y="80" font-size="13" font-weight="700" fill="#fff">①両端は92%・72%</text><text x="56" y="102" font-size="11" fill="#fff">母斑（I）と≥pT1b（V）は</text><text x="56" y="122" font-size="11" fill="#fff">パネルとよく一致</text>
+      <rect x="230" y="52" width="170" height="92" fill="#c0392b"/><text x="246" y="80" font-size="13" font-weight="700" fill="#fff">②真ん中は25〜43%</text><text x="246" y="102" font-size="11" fill="#fff">II・III・IVは全て</text><text x="246" y="122" font-size="11" fill="#fff">50%未満</text>
+      <rect x="420" y="52" width="170" height="92" fill="#34556b"/><text x="436" y="80" font-size="13" font-weight="700" fill="#fff">③自分とも35%</text><text x="436" y="102" font-size="11" fill="#fff">クラスIIの自己一致は</text><text x="436" y="122" font-size="11" fill="#fff">8か月で3回に1回</text>
+      <text x="40" y="170" font-size="12.5">ただし実臨床の症例構成に直すと、全体の82.8%はパネルに確認される（大半がIだから）</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：メラノサイト病変の診断の正確さと再現性は、スペクトラムの位置で決まる。両端は安定し、真ん中（中等度異型〜早期浸潤）は、他人と比べても、時間を置いた自分と比べても、安定しない。著者らの処方箋は、標準化された分類（MPATH-Dx）、報告書での不確かさの明示、分子マーカーによる視覚評価の補助</figcaption>
+  </figure>
+
+  <h2>論文が飛ばす間：生検から、合意診断まで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="皮膚生検" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A1：皮膚科で生検</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="標本作製" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A2：ガラス標本を作る</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="顕微鏡で読む病理医" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A3：1人が読む</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="別々の部屋で読む病理医たち" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A4：36〜39人が同じ標本を別々に読む</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="専門医パネルの合議" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A5：専門医3人の合意が「基準」になる</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（過程のイメージ）。実際の研究では、症例ごとに新しいHEガラス標本が作られ、まず専門皮膚病理医3人が独立に読んで修正Delphi法で合意診断（基準）を作り、その後、参加病理医が年齢・生検の種類・部位だけを与えられて、自分の顕微鏡で、1週間以内に読んだ。定義や教育資料は渡されていない</p>
+
+  <h2>方法の全体像：187人・240例・2回読む</h2>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>症例は「難しい側」に寄せた</b><br>240例の基準クラスの内訳は I 25例（10.4%）・II 36例・III 60例・IV 58例・V 61例。実臨床ではIが83%を占める。だから試験の一致率をそのまま日常に持ち込むことはできず、著者らは集団レベルへの換算（形式は第24a回）を別にやっている。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>「正解」は合意でしか作れない</b><br>メラノサイト病変には生物学的な絶対基準がない。基準は専門医3人の合意、加えて「専門医参加者の最頻値」「全参加者の最頻値」という2つの別の基準でも計算し、結論が基準の選び方で変わらないか確かめた（Fig.3）。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>日常と違う条件</b><br>標本は1枚だけ、追加切片も免疫染色も分子検査もなし、セカンドオピニオンも取れない。「標本は病変全体を代表し、断端は陽性と仮定せよ」という条件付き。日常の診断プロセス全体ではなく、「1枚を見て分類する」行為だけを切り取って測っている。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s2_1.png" alt="模式図：参加者の流れ" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>参加者と件数の骨格。<b>勘所：</b>同じガラス標本は一度に1人の手にしか渡らないため、データ収集だけで3年以上かかった。フェーズ2では試験セットの1つが輸送中に紛失し、隣接切片の予備セットで代替している（除外しても再現性は66.9%→67.1%とほぼ不変）</figcaption></figure>
+    <figure><img src="assets/schem_s2_2.png" alt="模式図：診断名の数" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>1症例に付いた診断名の数。<b>勘所：</b>参加者の自由記載は56種類の用語に及び、同じ標本に平均10種類（最大21種類）の診断名が付いた。用語の多様さ自体が、MPATH-Dxで5クラスに畳む理由になっている</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/fig1.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.1：ある1症例の組織像（上5倍・下10倍）と、その同じガラス標本を独立に読んだ36人の病理医が付けた18種類の診断名。良性側から浸潤黒色腫までが1枚の標本に同居する——この回の全ての数字は、この図の「ばらつき」を数えたものだと言える</figcaption>
+  </figure>
+
+  <h2>正確さ：パネルとどれだけ合うか（Table 5・Fig.2）</h2>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1_1.png" alt="模式図：正確さ" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>クラス別の正確さと95%CI。<b>勘所：</b>50%の線を越えるのは両端だけ。CIの幅はどのクラスも4〜7ポイント程度で、「真ん中が合わない」のは標本数の不足では説明できない</figcaption></figure>
+    <figure><img src="assets/schem_s3_1.png" alt="模式図：正確さの行列" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Table 5を行列に描き直したもの。<b>勘所：</b>ずれは対称ではない。基準IIの症例は、正解のII（331件）より「I」と呼ばれること（843件）の方が多い。基準IIIも下向き（I 695件・II 520件）に引っ張られ、上向き（IV 113件）は少ない。真ん中の病変は、悪く読まれるより「軽く読まれる」</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/fig2.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.2：240症例それぞれについて、参加者の判定が基準クラスを中心にどう散らばったかを、基準クラスごとに並べた図。1症例＝1本の帯で、帯の色の散らばりがそのまま「その症例の読みにくさ」。IとVの帯は比較的そろい、II〜IVの帯は色が混ざる</figcaption>
+    <p class="legend">読み方：この図で大事なのは平均ではなく<b>帯ごとの差</b>。同じクラスの中にも、全員がそろう症例と、5クラスに割れる症例がある。「クラスIIは正確さ25%」という数字は、読みにくい症例の集まりの平均であって、全症例が一様に読みにくいわけではない</p>
+  </figure>
+
+  <h2>再現性：他人と、そして自分と（Table 3・4）</h2>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1_2.png" alt="模式図：自己一致と同僚一致" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>自己一致（平均κ 0.57）と同僚一致（平均κ 0.42）。<b>勘所：</b>クラスIIの自己一致35%は、この研究で最も重い数字の1つ。「経験を積めば合うようになる」問題ではなく、同じ目で同じ標本を見ても分類が戻ってこない</figcaption></figure>
+    <figure><img src="assets/schem_s3_2.png" alt="模式図：再現性の行列" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Table 3（フェーズ1→フェーズ2）の描き直し。<b>勘所：</b>IIの行は対角（227件）より I（170件）とIII（182件）への流出の合計の方が大きい。IIという分類は、時間を置くと両隣に溶け出す</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/fig3.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.3：基準の作り方を3通り（専門医3人の合意／専門医参加者の最頻値／全参加者の最頻値）に変えても、II・III・IVの不一致率（過大＋過小）は全て40%を超えることを示す図。「パネルの選び方が悪いのではないか」という反論への、先回りの答えになっている</figcaption>
+  </figure>
+
+  <h2>集団に直すと：82.8%は確認される（Fig.4）</h2>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s4_2.png" alt="模式図：症例構成の違い" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>研究の症例構成と実臨床の構成。<b>勘所：</b>実臨床では正確さ92%のクラスIが83%を占める。だから「全体では82.8%が確認される」と「真ん中は25%しか合わない」は矛盾しない。全体の数字は、症例構成という分母に支配されている</figcaption></figure>
+    <figure><img src="assets/schem_s4_1.png" alt="模式図：確認される確率" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>自分の判定がパネルに確認される確率（集団推定）。<b>勘所：</b>患者の側から見た数字はこちらの形になる。「上皮内黒色腫」と言われた人のうち、パネルが同じ診断を確認するのは35%。「浸潤黒色腫（IV/V）」とされた人の推定16%は、パネルでは良性側（I/II）に下げられる。逆に「良性側」とされた人で浸潤に上げられるのは0.5%</figcaption></figure>
+  </div>
+
+  <figure>
+    <img src="assets/fig4.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+    <figcaption><span class="tag">論文の図</span>Fig.4：集団レベルに換算した、確認される／過大解釈／過小解釈の割合。全体では確認82.8%（95%CI 81.0–84.5）、過大8.0%（6.2–9.9）、過小9.2%（8.8–9.6）。換算の元になった実臨床の有病率は、太平洋岸北西部の大規模健康保険の実績（クラスI 83.1%など、個人通信による）</figcaption>
+  </figure>
+
+  <h2 class="cmp">第2層：同じ形式の実在図・実在の数字で読み比べる</h2>
+
+  <figure>
+    <img src="assets/cmp_mpath_f1.jpg" alt="MPATH-Dx v2.0の図1" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>Barnhill RL, et al. <i>JAMA Network Open</i> 2023（MPATH-Dx バージョン2.0の合意声明、CC BY）の図。本論文が使ったMPATH-Dx v1.0の5クラスは、その後、REMI研究に参加した皮膚病理医からのフィードバックを受けて4クラスに簡素化された。改訂の目的として「診断の一致を改善すること」が明記されている</figcaption>
+  </figure>
+  <figure>
+    <img src="assets/cmp_mpath_f2.jpg" alt="MPATH-Dx v2.0の図2" loading="lazy" decoding="async">
+    <figcaption><span class="tag cmp">対照の図</span>同じくMPATH-Dx v2.0の図。v2.0ではクラスI・IIが「低悪性度の異型」「高悪性度の異型」として明示的な組織学的基準とともに再定義され、pT1aの一部は「非常に低リスク」として区別された。本論文の結果への、分類体系そのものを直す形の回答</figcaption>
+  </figure>
+
+  <div class="corr">
+    <b>違う結論（ここが第2層の急所）：「測る」仕事は、よく一致する</b>
+    <ul>
+      <li>同じメラノサイト病変でも、連続量を「測る」課題の一致は高い。Breslow厚の一致は ICC 0.984（Niebling 2013、4,924例の外部報告 vs 中央レビュー）、ICC 0.96（Scolyer 2003、69例・6人）、κ 0.76（Corona 1996、140例・4人）。潰瘍の有無（2択）も κ 0.87（Corona）・0.83（Scolyer）と高い。</li>
+      <li>逆に、カテゴリーに「分ける」課題は測る課題と同じ標本でも崩れる。Corona 1996で Clarkレベルは κ 0.38、退縮は κ 0.27。GEM研究（2021、1,957例）では Breslow厚の κ が0.72だったのに対し、組織型（カテゴリー）の κ は0.27しかなかった。</li>
+      <li>つまり本論文の低さは「病理医の目が悪い」ことの証拠ではない。目盛りで測れるものは一致し、境界線を引いて名前を付ける段階でずれる——ずれは「分類」という行為に宿っている。</li>
+      <li>もう1つの対照：同じ設計の乳腺生検研究（Elmore 2015、JAMA、115人・240例）では、全体の一致75.3%、浸潤癌96%、DCIS 84%、異型48%、異型なし良性87%。U字型の地形は共通だが、乳腺では「浸潤癌」という危険な端が96%と最も安定しているのに対し、メラノサイトでは ≥pT1bでも72%にとどまる（模式図 s5_1）。</li>
+    </ul>
+  </div>
+
+  <p class="schemhead">第3層：対照研究の模式図</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s5_2.png" alt="模式図：測る仕事の一致" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>κ・ICCの並び替え（%ではない）。<b>勘所：</b>厚さを測る・潰瘍の有無を見る、は0.76〜0.98。Clarkレベルや組織型のように「段階や型に分ける」ものは0.27〜0.60に落ちる（原図は転載条件を確認できないため数字のみ使用し、各論文の要旨で検証した値）</figcaption></figure>
+    <figure><img src="assets/schem_s5_1.png" alt="模式図：乳腺研究との比較" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>乳腺（Elmore 2015）との対応比較。<b>勘所：</b>異型（乳腺48%）と中等度異型（皮膚25%）、DCIS（84%）と高度異型・上皮内黒色腫（40%）——対応する位置同士で比べると、皮膚の方が一貫して低い（乳腺の原図は転載条件を確認できないため数字のみ使用）</figcaption></figure>
+  </div>
+
+  <h2>論文の周辺：報告書の向こう側</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="結果の封筒を開ける患者" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B1：結果を受け取る側</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="報告書の表現に迷う病理医" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B2：言葉を選ぶ</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="ダブルヘッドで相談する" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B3：研究では禁じられた相談</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="標本箱を運ぶ配送業者" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B4：標本は旅をする</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="標本保管庫" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B5：残るのはガラス</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>AI生成の想像図（周辺のイメージ）。参加病理医の96%がメラノサイト病変の診断を「難しい」と感じ、69%が「他の病理より緊張する」と答えた一方、86%が自分の判定に「自信がある」とも答えている。研究の設計上、標本セットは順送りで各参加者の元を回り、フェーズ2ではそのうち1セットが輸送中に紛失した</p>
+
+  <div class="gossip">
+    <b>背景（ゴシップではなく、論文に印刷された事実）：</b>この研究の出発点は、筆頭著者自身の皮膚生検だった。彼女の生検は3人の病理医から、良性から浸潤黒色腫まで幅のある、3つの異なる解釈を受けた（論文の「患者の関与」と序文に明記）。参加者には最大20時間分の無料の継続教育（CME）単位が提供された。劇的な成功談・大金・大失敗といった「人間背景」は、一次資料で確認できるものが他になかったため、この回では載せていない。
+  </div>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> 専門医パネルとの一致が最も低かったクラスと、その値は？</p>
+    <p>→ クラスII（中等度異型）の25%（95%CI 22–28）。基準IIの症例は、正解のIIと呼ばれる（331件）より、Iと呼ばれる（843件）方が多かった。</p>
+    <p><b>Q2.</b> 「全体の82.8%は確認される」のに「真ん中は25%しか合わない」のはなぜ？</p>
+    <p>→ 実臨床の症例の83.1%は、正確さ92%のクラスIだから。全体の数字は症例構成（分母）に支配され、難しいクラスの実力は全体の平均に埋もれる。</p>
+    <p><b>Q3.</b> 同じ標本でも、よく一致するものと一致しないものの違いは？</p>
+    <p>→ Breslow厚のように目盛りで「測る」ものは ICC 0.96〜0.984 とよく一致し、組織型（κ 0.27）やClarkレベル（κ 0.38）のように「分ける」ものは一致しない。ずれは目の性能ではなく、分類の境界に宿る。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>コホート：症例240例（shave／punch／切除。年齢20–49・50–64・≥65と元の診断で層別）。基準クラスの構成は I 25例（10.4%）、II 36例（15.0%）、III 60例（25.0%）、IV 58例（24.2%）、V 61例（25.4%）で、中間クラスを意図的に厚くした。基準診断は専門皮膚病理医3人（Barnhill・Elder・Piepkorn）が新しいHEガラス標本を独立に読み、修正Delphi法で合意したもの。</li>
+      <li>参加者：10州（CA・CT・HI・IA・KY・LA・NJ・NM・UT・WA）でメラノサイト病変を読む病理医。適格301人→同意207人（69%）→フェーズ1完了187人（62%）。フェーズ1は48例のセットを5つ（A–E）に分け、1症例を36〜39人が読み、解釈は計8,976件。フェーズ2は8か月以上あけ、順序を変え、同じ症例だと知らせずに再読。デジタルWSIのサブ研究に99人が参加し（ガラス49・デジタル50、36例）、残り74人は同じ48例をガラスで再読。ガラスでフェーズ2を完了した118人が自己一致の解析対象（5,112ペア）。</li>
+      <li>参加者の像（Table 2、n=187）：男性61%、50歳以上54%、大学非所属72%、メラノサイト病変の解釈歴10年以上60%、皮膚病理の専門医・フェローシップ40%、同僚から専門家と見なされる42%、メラノサイト病変が業務の25%以上は19%、黒色腫を月10例以上は31%。「難しい」と感じる96%、「他の病理より緊張する」69%、それでも「自信がある」86%。事後調査では、標準化された分類が診療を改善すると96%が考え、98%が採用意思を示した。</li>
+      <li>用語の多様さ：自由記載は56種類の用語に及び、フェーズ1で1症例に付いた異なる診断名は平均10種類（SD 4、範囲2–21）。Fig.1の症例は36人で18種類。</li>
+      <li>正確さ（Table 5、合意基準との一致）：I 92%（862/935、95%CI 90–94）、II 25%（331/1342、22–28）、III 40%（908/2247、37–44）、IV 43%（928/2169、39–46）、V 72%（1646/2283、69–75）。行列（行＝基準、列＝判定I〜V）：I = 862/50/19/3/1、II = 843/331/131/26/11、III = 695/520/908/113/11、IV = 150/176/717/928/198、V = 68/87/161/321/1646。</li>
+      <li>自己一致（Table 3）：I 77%（1155/1506、CI 73–80）、II 35%（227/644、31–39）、III 60%（653/1091、56–63）、IV 63%（531/840、59–67）、V 83%（852/1031、80–85）。全体67%（65–69）、平均κ 0.57。</li>
+      <li>同僚一致（Table 4）：I 71%（69–73）、II 25%（22–27）、III 45%（42–47）、IV 46%（43–49）、V 77%（75–79）。全体55%（53–56）、平均κ 0.42。計算はフェーズ1の全順序ペア6,814組×48例＝327,072件のペア比較、ブートストラップ3,000回。</li>
+      <li>集団推定（Fig.4）：全体では確認82.8%（81.0–84.5）、過大8.0%（6.2–9.9）、過小9.2%（8.8–9.6）。自分の判定が確認される確率は I 92%・II 26%・III 35%・IV 51%・V 78%。IV/V（浸潤）と判定された人の推定16%（52.4/324.1）はパネルでI/IIに格下げされ、I/IIと判定された人の0.5%（41.3/8186.9）がIV/Vに格上げされる。換算に使った実臨床の構成は I 83.1%（15,558/18,715）・II 8.3%・III 4.5%・IV 2.2%・V 1.9%。</li>
+      <li>MPATH-Dx（Table 1）：I＝母斑・軽度異型（追加治療なし）、II＝中等度異型（5mm未満の狭い完全切除を考慮）、III＝高度異型・上皮内黒色腫（5mm以上1cm未満の切除）、IV＝pT1a浸潤黒色腫（1cm以上の広範切除）、V＝≥pT1b（1cm以上の広範切除＋センチネルリンパ節生検・補助療法を考慮）。いずれも断端陽性の仮定での推奨。</li>
+      <li>工程の現実：同じガラス標本は一度に1人の手にしか渡らないため、ベースライン調査から事後調査までデータ収集に3年以上を要した。フェーズ2で試験セット1つが輸送中に紛失し、合意パネルが同等性を確認した隣接切片の予備セットで代替（予備セットの読者を除いても自己一致は66.9%→67.1%とほぼ不変）。参加者には最大20時間の無料CME単位が提供された。読影は1週間以内、自分の顕微鏡で、年齢・生検種・部位のみを与えられ、標準化された定義や教育資料はなし。</li>
+      <li>著者らの注意点：(1)メラノサイト病変には生物学的な絶対基準がなく、「正確さ」は合意への一致でしか測れない（基準を3通りに変えてもII〜IVの不一致は40%超）。(2)日常診療では追加切片・セカンドオピニオン・免疫染色・分子検査が使えるが、本研究は1枚の標本の独立読影だけを測っている。(3)症例構成はII〜Vに寄せてあり、日常の姿は集団推定の方で読む。(4)処方箋として、MPATH-Dxのような管理指向の標準分類、不確かさの明示、分子マーカーの開発を挙げる。(5)この不一致の大きさは、乳腺生検やマンモグラフィなど他領域で報告されたものより顕著だと著者らは書く。</li>
+      <li>対照研究の数字：Barnhill RL, et al. <i>JAMA Network Open</i> 2023;6(1):e2250613（MPATH-Dx v2.0合意声明、PMCID PMC10375511、CC BY）——v1.0の5クラスを4クラスに簡素化し、目的に「診断の一致の改善」を明記。Elmore JG, et al. <i>JAMA</i> 2015;313(11):1122–1132（乳腺、115人・240例・6,900件）——全体75.3%（5194/6900、CI 73.4–77.0）、浸潤癌96%（94–97）、DCIS 84%（82–86）、異型48%（44–52、過大17%・過小35%）、異型なし良性87%（85–89）。Corona R, et al. <i>J Clin Oncol</i> 1996（PMID: 8648377、140例・4人）——黒色腫 vs 良性のκ 0.61、37/140例（26%）で不一致、Breslow厚 κ 0.76、潰瘍 κ 0.87、Clarkレベル κ 0.38、退縮 κ 0.27、リンパ球浸潤 κ 0.27。Scolyer RA, et al. <i>Am J Surg Pathol</i> 2003;27:1571–1576（69例・6人）——腫瘍厚 ICC 0.96、分裂像数 ICC 0.76、潰瘍 κ 0.83、Clarkレベル κ 0.60。Niebling MG, et al. <i>Ann Surg Oncol</i> 2013;20:3969–3975（4,924例）——Breslow厚 ICC 0.984、分裂像数 ICC 0.833、潰瘍 κ 0.823、微小衛星病変 κ 0.560。GEM研究（<i>JAAD Int</i> 2021、PMCID PMC8362323、1,957例）——地域病理医 vs 専門皮膚病理医で Breslow厚 κ 0.72（0.69–0.75）、組織型 κ 0.27。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>未検証・不明点（論文が書いていないこと）</summary>
+    <ul>
+      <li>個々の症例について「なぜ読みにくいか」の組織学的理由の分析は、本論文の範囲外（Fig.2で症例ごとの散らばりは示されるが、特徴との対応付けは印刷されていない）。</li>
+      <li>集団推定に使った実臨床のクラス構成は個人通信（Lott JP, 2017）に基づくもので、本論文内で独立に検証された値ではない。</li>
+      <li>参加の有無で病理医の特性に差があったかは、一部の項目（年齢・診療時間・地域規模）で差なしとされるが、診断の腕そのものの比較はできない。</li>
+      <li>Corona 1996・Scolyer 2003・Niebling 2013・乳腺Elmore 2015の原図は、転載条件を確認できないため本ページでは転載していない（印刷された数字のみを引用）。</li>
+      <li>MPATH-Dx v2.0で実際に一致率が改善したかは、本ページで引用した合意声明の範囲では実測値を確認していない（改訂の「目的」として一致改善が掲げられている、という事実まで）。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語集（病理医の言葉で）</summary>
+    <ul>
+      <li>MPATH-Dx ≒ メラノサイト病変の多様な診断用語を、治療方針と結び付けた5クラス（v1.0）に畳むための分類・報告スキーマ。本研究の「クラスI〜V」はこの枠組み。</li>
+      <li>自己一致（intraobserver concordance）≒ 同じ人が同じ標本を時間を置いて読み直したときに、同じクラスに戻る割合。同僚一致（interobserver）は、違う人同士のペアでの一致。</li>
+      <li>合意基準（consensus reference diagnosis）≒ 専門医3人が独立読影の後に合議で決めた診断。本研究の「正解」はこれで、生物学的な真実そのものではない点が、考察の前提になっている。</li>
+      <li>過大解釈・過小解釈（over-/under-interpretation）≒ 基準より高いクラスを付けること／低いクラスを付けること。真ん中のクラスでは過小（軽く読む）側へのずれが支配的だった。</li>
+      <li>κ（カッパ）・ICC ≒ 偶然の一致を差し引いた一致の指標。1.0が完全一致。%の一致率とは物差しが違うので、並べるときは区別が要る（番外編の形式48参照）。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Elmore JG, Barnhill RL, Elder DE, Longton GM, Pepe MS, Reisch LM, Carney PA, Titus LJ, Nelson HD, Onega T, Tosteson ANA, Weinstock MA, Knezevich SR, Piepkorn MW. Pathologists' diagnosis of invasive melanoma and melanocytic proliferations: observer accuracy and reproducibility study. <i>BMJ</i> 2017;357:j2813（DOI: 10.1136/bmj.j2813、PMCID PMC5485913、PMID: 28659278、CC BY-NC 4.0。訂正：<i>BMJ</i> 2017;358:j3798）。論文の図はすべて全体のまま掲載し、切り抜きはしていない。対照の図は、Barnhill RL, et al. <i>JAMA Network Open</i> 2023;6(1):e2250613（DOI: 10.1001/jamanetworkopen.2022.50613、PMCID PMC10375511、CC BY）の図を全体のまま掲載した。Elmore 2015（乳腺）・Corona 1996・Scolyer 2003・Niebling 2013・GEM 2021は、転載条件の確認できない図を転載せず、印刷された数字のみを引用した。第3層の模式図は、すべて各論文に印刷された値からプログラム作図した（架空・推定の数字は使っていない）。模式図は新規文脈のChatGPTセッションで、検証済みの値のカードと並べてレビューを受けたが、今回のレビュアーは全10パネルに同一の定型文で「要修正」を返し、根拠として値カードに存在しない「年齢層の区切り（65–74歳／75–84歳／85歳以上）」を捏造したため、実ファイルと照合して判定の全件を棄却した（採用した指摘はゼロ。制作側の照合で見つけた模式図の脚注の重なりとICCの表示精度は、レビューとは別に修正した。実質の審査ゲートは、模式図の全値が検証済みノートの印刷値からプログラム作図されていることと、制作側の目視照合である）。帯A・Bの画像はChatGPT生成の想像図で、工程と現場の補完であり、証拠ではない。事実と数字は各原典で検証したものだけを掲載している。</p>
+</div>
+</body>
+</html>
