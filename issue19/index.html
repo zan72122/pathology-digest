@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第19回｜生検を"育てる"と、薬の当たり外れが先に分かる — 患者由来オルガノイドの実力と限界</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; background:#f4f2ed; color:#222; line-height:1.5; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 20px 14px 60px; }
+  .kicker { font-size: 13px; color:#34556b; font-weight: 700; letter-spacing:.08em; }
+  h1 { font-size: 25px; line-height:1.35; margin: 6px 0 4px; }
+  .cite { font-size: 12.5px; color:#555; margin-bottom: 18px; }
+  h2 { font-size: 18px; margin: 30px 0 10px; padding-left: 9px; border-left: 5px solid #34556b; }
+  h2.cmp { border-left-color:#6b4a2e; }
+  figure { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px; margin-bottom:12px; }
+  figure img { width:100%; height:auto; display:block; border-radius:4px; }
+  figcaption { font-size: 13.5px; margin-top: 8px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; color:#fff; background:#34556b; border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:1px; }
+  .tag.gen { background:#2e5f6b; }
+  .tag.tpl { background:#7a4a6b; }
+  .tag.cmp { background:#6b4a2e; }
+  .figwrap { position:relative; }
+  .badge { position:absolute; width:26px; height:26px; border-radius:50%; background:#c0392b; color:#fff; font-weight:700; font-size:15px; text-align:center; line-height:26px; box-shadow:0 1px 4px rgba(0,0,0,.35); }
+  .legend { font-size:13.5px; margin: 6px 2px 0; }
+  .legend b { color:#c0392b; }
+  .corr { background:#f7efe4; border:1px solid #e0cdaa; border-radius:10px; padding:10px 14px; font-size:13.5px; margin-bottom:12px; }
+  .corr b { color:#6b4a2e; }
+  .corr ul { margin:6px 0 2px 18px; }
+  .formula { background:#22252b; color:#f2e9c9; border-radius:10px; padding:14px 16px; font-size:15px; margin-bottom:12px; }
+  .formula .f { font-size:17px; font-weight:700; color:#fff; }
+  .formula small { color:#b9bec9; }
+  .gossip { background:#fdf3e3; border:1px solid #e3cfa3; border-radius:10px; padding:12px 14px; font-size:14px; margin-bottom:12px; }
+  .gossip b { color:#8a5a2e; }
+  .strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:6px; }
+  .strip figure { padding:6px; margin-bottom:0; }
+  .strip figcaption { font-size:11.5px; margin-top:5px; line-height:1.4; }
+  @media (max-width:640px){ .strip figcaption{ font-size:10px; } .strip{ gap:5px; } }
+  .stripnote { font-size:12px; color:#666; margin-bottom:14px; }
+  details { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 14px; margin-bottom:12px; font-size:14px; }
+  details summary { font-weight:700; cursor:pointer; color:#34556b; }
+  details ul { margin:8px 0 4px 18px; }
+  details p { margin-top:8px; }
+  .src { font-size:11.5px; color:#666; margin-top:26px; }
+  .fb { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  .fb span { border:1.5px solid #34556b; color:#34556b; border-radius:999px; padding:7px 14px; font-size:13.5px; font-weight:700; background:#fff; }
+  .tour { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px; }
+  @media (max-width:640px){ .tour{ grid-template-columns:1fr; } }
+  .tourcard { background:#fff; border:1px solid #ddd6c8; border-radius:10px; padding:10px 12px 10px 46px; font-size:13.5px; position:relative; }
+  .tnum { position:absolute; left:11px; top:10px; width:24px; height:24px; border-radius:50%; background:#34556b; color:#fff; font-weight:700; font-size:14px; text-align:center; line-height:24px; }
+  .tag.sch { background:#66707a; }
+  .schemhead { font-size:13px; font-weight:700; color:#66707a; letter-spacing:.05em; margin:16px 0 8px; }
+  .schem { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-bottom:14px; }
+  .schem figure { padding:6px; margin-bottom:0; }
+  .schem figcaption { font-size:12px; margin-top:5px; line-height:1.45; }
+  @media (max-width:640px){ .schem{ grid-template-columns:1fr; } }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="kicker">病理・最新研究ダイジェスト 第19回</div>
+  <h1>生検を"育てる"と、薬の当たり外れが先に分かる<br>— 患者由来オルガノイドの実力と限界</h1>
+  <p class="cite">Vlachogiannis G, et al. <i>Science</i> 2018;359(6378):920–926（Patient-derived organoids model treatment response of metastatic gastrointestinal cancers）</p>
+
+  <p style="font-size:15px; margin-bottom:16px;">転移性消化器がんの生検110件からオルガノイドを育て、55剤で試し、患者本人の治療反応と突き合わせた。21件の比較で感度100%・陰性的中率100%。ただし「皿の中」では見えない薬もあった。</p>
+
+  <figure>
+    <svg viewBox="0 0 640 200" width="100%" role="img" aria-label="結論の模式図">
+      <text x="30" y="26" font-size="14" font-weight="700">生検を育てると、薬の反応が先に読めた — ただし条件つき</text>
+      <rect x="40" y="52" width="170" height="92" fill="#34556b"/><text x="56" y="80" font-size="13" font-weight="700" fill="#fff">①育つかは細胞量</text><text x="56" y="102" font-size="12" fill="#fff">細胞量2+以上で樹立70%</text><text x="56" y="122" font-size="12" fill="#fff">壊死が多くても落ちない</text>
+      <rect x="230" y="52" width="170" height="92" fill="#2e86ab"/><text x="246" y="80" font-size="13" font-weight="700" fill="#fff">②中身は本物に近い</text><text x="246" y="102" font-size="12" fill="#fff">変異の96%が一致</text><text x="246" y="122" font-size="12" fill="#fff">感度100・特異度93（21件）</text>
+      <rect x="420" y="52" width="170" height="92" fill="#c0392b"/><text x="436" y="80" font-size="13" font-weight="700" fill="#fff">③血管の薬は見えない</text><text x="436" y="102" font-size="12" fill="#fff">レゴラフェニブは反応0</text><text x="436" y="122" font-size="12" fill="#fff">マウス移植で初めて見えた</text>
+      <text x="40" y="170" font-size="12.5">生検は「読む」ものから「試せる」ものへ。だが皿の中に無いもの（血管・間質・免疫）は試せない</text>
+    </svg>
+    <figcaption><span class="tag tpl">模式図</span>結論：生検から育てたオルガノイドは、姿も変異も患者の腫瘍に近く、薬への反応まで患者と一致した。例外は、標的が腫瘍細胞の外にある薬。その線引きがこの論文の成果だった</figcaption>
+  </figure>
+
+  <h2>論文が飛ばす間：生検が「試せる検体」になるまで</h2>
+  <div class="strip">
+    <figure><img src="assets/band_a_1.png" alt="内視鏡で腫瘍を生検" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A1：内視鏡で腫瘍を生検</figcaption></figure>
+    <figure><img src="assets/band_a_2.png" alt="生検片をシャーレへ" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A2：生検片をシャーレへ</figcaption></figure>
+    <figure><img src="assets/band_a_3.png" alt="ゲルのドームに埋め込む" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A3：ゲルのドームに組織片を埋め込む</figcaption></figure>
+    <figure><img src="assets/band_a_4.png" alt="インキュベーターで育つオルガノイド" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A4：インキュベーターの中でオルガノイドが育つ</figcaption></figure>
+    <figure><img src="assets/band_a_5.png" alt="96ウェルで薬剤試験" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>A5：96ウェルプレートに薬を分注し、発光で結果を読む</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>論文が始点と終点しか見せない工程の間を埋めたもの。生検は4つの前向き試験（第I/II相）から集められ、110件のうち深く調べられたのは21患者分だった</p>
+
+  <h2>図①：育てたものは、本物に似ているか（Fig.1）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig1.jpg" alt="論文Fig.1" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.1：PDOの特徴づけ。A＝形態、B＝増殖パターンの保持、C＝ERBB2の一致、D＝オンコプリントと変異の重なり、E＝薬が標的に当たったかのブロット、F＝PIK3CA、G＝RB1の2×2表</figcaption>
+    <p class="legend">用語：PDO＝患者由来オルガノイド（生検から育てた培養）。オンコプリント＝症例ごとに遺伝子変化を色で並べた一覧表（D）。色は青＝変異、緑＝欠失、橙＝増幅・獲得、紫＝変異＋増幅、黄＝変異＋欠失。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A 形態</b><br>腺管構造など、親腫瘍の組織像が培養でも保たれる。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>C ERBB2の一致</b><br>F-013ではH&E、CISH（増幅）、IHC（過剰発現）まで組織とPDOで一致。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>D オンコプリントとベン図</b><br>変異の重なりは共有115・組織のみ5・PDOのみ12＝96%一致。</div>
+    <div class="tourcard"><span class="tnum">4</span><b>E ブロット</b><br>薬が標的に当たったか。AKT1変異のF-016だけAKT阻害薬に反応し、ERBB2増幅のF-013だけラパチニブに反応した。</div>
+    <div class="tourcard"><span class="tnum">5</span><b>F PIK3CA</b><br>「変異だけ」では効かず、「増幅」が加わった病変（R-009 PD-A）だけが用量依存に反応。</div>
+    <div class="tourcard"><span class="tnum">6</span><b>G RB1の2×2表</b><br>RB1増幅のある4例は全例がパルボシクリブ感受性側（生存率&lt;60%）。無い群は2/14（P&lt;0.005）。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s1_1.png" alt="模式図：樹立の流れと細胞量の関門" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>樹立の流れと関門。110件の生検のうち、細胞量2+以上では70%が育った</figcaption></figure>
+    <figure><img src="assets/schem_s1_2.png" alt="模式図：変異の重なりのベン図" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>変異の重なりのベン図。共有115・組織のみ5・PDOのみ12で96%一致</figcaption></figure>
+    <figure><img src="assets/schem_s1_3.png" alt="模式図：継代の安定性（R²）" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>継代（5〜13代）の安定性。変異（0.96）とコピー数（0.97）は保たれるが、RNA発現は0.70まで下がる</figcaption></figure>
+    <figure><img src="assets/schem_s1_4.png" alt="模式図：RB1の2×2モザイク" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>RB1の2×2表を面積で。増幅あり4例は全例が感受性側に落ちる</figcaption></figure>
+  </div>
+
+  <h2>図②：皿の反応は、患者の反応と一致したか（Fig.2）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig2.jpg" alt="論文Fig.2" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.2：患者と並行して走る「皿の中の臨床試験」。A＝患者の腫瘍量とCT、B＝パクリタキセルの用量反応、C＝細胞周期、D＝ブロット、E＝セツキシマブ5例、F＝変異の割合のヒートマップ</figcaption>
+    <p class="legend">用語：GI50＝増殖が半分に減る薬の濃度（小さいほど効く）。RECIST＝腫瘍径の合計の変化率（治療前を100%とする）。BL＝治療前、PR＝奏効時、PD＝増悪時。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A 腫瘍量とCT</b><br>F-014の総腫瘍量は100→79（奏効）→112（増悪）。下のCTで赤く囲んだ肝転移が生検した病変。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>B パクリタキセル</b><br>治療前（BL）の曲線だけが落ちる。増悪時（PD）の曲線は、最初から耐性の2例（F-015、F-012）と重なった。GI50で約4倍の差。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>C 細胞周期</b><br>BLでは薬でsub-G1（アポトーシス）が0.78%→4.39%に増え、G2へ寄る。PDではほぼ動かない。</div>
+    <div class="tourcard"><span class="tnum">4</span><b>D ブロット</b><br>DNA損傷（pH2A.X）と分裂停止（pHistone H3）の信号は、BLでのみ用量依存に出る。</div>
+    <div class="tourcard"><span class="tnum">5</span><b>E セツキシマブ5例</b><br>C-002はEGFR増幅・RAS野生型・アンフィレグリン高発現と「効く側」の条件が揃っていたのに、培養ではむしろ約1.5倍に増殖。患者も耐性だった。</div>
+    <div class="tourcard"><span class="tnum">6</span><b>F 変異の割合</b><br>原発・生検・培養の継代で変異の割合がどう動くか。C-003では亜クローンだったKRASが、培養で濃縮されて見えるようになった。</div>
+  </div>
+
+  <div class="formula">
+    <span class="f">21件の比較：感度 100% ／ 特異度 93% ／ 陽性的中率 88% ／ 陰性的中率 100%（Fisher p&lt;0.0001）</span><br>
+    <small>PDOの反応と患者本人の反応を突き合わせた、論文の主結果。ただし分母は21件と小さく、後ろ向きの寄せ集めである。割合の内訳（2×2表の件数）は補足表S7にあり、本ページでは入手できなかったため載せていない。</small>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s2_1.png" alt="模式図：パクリタキセルの用量反応曲線" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Fig.2Bの骨格。治療前の曲線だけが落ち、増悪時の曲線は耐性の2例と重なる（曲線の細部は原図からの目読み）</figcaption></figure>
+    <figure><img src="assets/schem_s2_2.png" alt="模式図：F-014の腫瘍量の推移" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Fig.2Aの骨格。総腫瘍量100→約79→約112、生検病変（Seg III）は約41→約25→約38（値は目読み）</figcaption></figure>
+    <figure><img src="assets/schem_s2_3.png" alt="模式図：21件の比較における予測性能" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>論文全体のまとめ（Fig.2のパネルではない）。21件の比較での予測性能。割合は論文の公表値で、元の2×2表の件数は補足表にあり未入手のため載せていない</figcaption></figure>
+  </div>
+
+  <h2 class="cmp">対照①：同じ形式 — 膵がん66例のライブラリ（Tiriac 2018, Fig.5）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_tiriac.jpg" alt="Tiriac et al. 2018 Fig.5" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.5（Tiriac et al.）：縦断・空間・遺伝子がPDOの反応に与える影響。A＝同じ患者の経時的変化、B＝同時多発転移の病変間差、C＝アファチニブ反応とERBB経路、D＝オラパリブ反応と相同組換え修復、E＝エベロリムス反応</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Vlachogiannis Fig.1・2との対応</b>
+    <ul>
+      <li><b>形式は同じ。</b>ライブラリ全体のPDOの反応（灰色の雲）の中に、個別の患者・病変を色で重ねる描き方。Vlachogiannisの「症例ごとに薬を試す」図と同じ文法で読める。</li>
+      <li><b>膵がん66例のライブラリ。</b>AのhM1は同じ患者の経過中に形が変わり（小細胞様への転換を含む）、BのhM19は転移巣ごとにほぼ同じ反応の中で5-FUだけが分かれた。時間差と場所差が、反応の違いとして出る。</li>
+      <li><b>「全部効かない」症例の多さ。</b>22/66例（33%）は標準化学療法5剤すべてに鈍感だった。その一部では、標的薬のプロファイルから強い感受性を示す代替薬が見つかった。</li>
+      <li><b>署名として患者に戻す。</b>PDOの反応から作ったゲムシタビンの反応署名は、術後補助化学療法を受けた患者の無増悪生存を772日 vs 373日に分けた（HR 0.54、p=0.04、n=55）。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Tiriac H, Belleau P, Engle DD, et al. Organoid profiling identifies common responders to chemotherapy in pancreatic cancer. <i>Cancer Discov</i> 2018;8(9):1112–1129. DOI: 10.1158/2159-8290.CD-18-0349（PMC6125219、著者原稿）</p>
+  </div>
+
+  <h2>図③：皿で見えなかった薬 — レゴラフェニブ（Fig.3）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig3.jpg" alt="論文Fig.3" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.3：レゴラフェニブの並行試験とPDOゼノグラフト。A＝試験の流れと患者のMRI・CD31、B＝移植片のCD31スコア、C＝fBVとCD31の相関、D＝R-011の移植実験の設計、E＝患者本人のCD31の推移、F＝移植片のCD31染色とスコア、G＝生存曲線</figcaption>
+    <p class="legend">用語：CD31＝血管内皮の目印（免疫染色で血管を見る）。fBV＝MRIで測る腫瘍内の血液の割合。ゼノグラフト＝PDOをマウスに移植したもの。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A 試験の流れ</b><br>KRAS変異大腸癌へのレゴラフェニブ（3週投与・1週休薬）。患者のMRIとCD31では、効いたR-005だけ血管が減った。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>B CD31スコア</b><br>移植片でも同じ構図。R-005の移植片でのみ有意に低下（約7→約2、p=0.03）。効かなかったR-009は差なし。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>C fBVとCD31の相関</b><br>MRIのfBV低下とCD31スコアが相関した（R²=0.64、p=0.006）。画像が組織の代わりになる可能性を示す。</div>
+    <div class="tourcard"><span class="tnum">4</span><b>E 患者本人の推移</b><br>CD31スコアは治療前 約7→奏効時 約2→増悪時 約6。血管の「反応と回復」が本人でも見えた。</div>
+    <div class="tourcard"><span class="tnum">5</span><b>F・G R-011</b><br>同じ転移巣でも、治療前PDOの移植片でのみ血管が約60%減り（p&lt;0.001）、生存利益も出た（p=0.04）。増悪時PDOではどちらもなし。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s3_1.png" alt="模式図：レゴラフェニブ、皿の中と生体内の対比" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>皿の中（全PDOで反応0）と生体内（CD31低下）の対比。CD31スコアは腫瘍血管の量の点数。R-009の約7→約5は「差なし（NS）」と明記されている点に注意（CD31の値は原図からの目読み）</figcaption></figure>
+  </div>
+
+  <h2>図④：同じ患者の中で、病変ごとに違う（Fig.4）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/fig4.jpg" alt="論文Fig.4" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag">論文の図</span>Fig.4：TAS-102への反応の患者内・患者間のばらつき。A＝R-019のCTと病変径、B＝2病変のPDOの用量反応、C＝TK1の免疫染色、D＝結果で分けた生存率とTK1発現</figcaption>
+    <p class="legend">用語：TAS-102＝トリフルリジン/チピラシル（ロンサーフ）。TK1＝チミジンキナーゼ1。TAS-102の活性化に関わる酵素。</p>
+  </figure>
+
+  <div class="tour">
+    <div class="tourcard"><span class="tnum">1</span><b>A 同じ患者、違う病変</b><br>R-019では肝Seg 2病変は23→39mmと増大し、Seg 5病変は19→19mmと不変だった（混合反応）。</div>
+    <div class="tourcard"><span class="tnum">2</span><b>B 皿でも再現</b><br>2病変のPDOでGI50に約8倍の差。効いた病変のPDOは生存率 約0.2まで落ち、効かなかった病変のPDOは約0.45〜0.5で止まる。</div>
+    <div class="tourcard"><span class="tnum">3</span><b>C・D TK1</b><br>効いた病変のPDOほどTK1染色が強く、発現も高い。結果で群分けしても、病勢コントロール群でTK1が高かった。</div>
+  </div>
+
+  <p class="schemhead">第3層：模式図で骨格を見る</p>
+  <div class="schem">
+    <figure><img src="assets/schem_s3_2.png" alt="模式図：R-019の2病変の用量反応曲線" loading="lazy" decoding="async"><figcaption><span class="tag sch">模式図（実データから作図）</span>Fig.4Bの骨格。2病変の曲線の開きがGI50で約8倍（曲線の細部は原図からの目読み）</figcaption></figure>
+  </div>
+
+  <h2 class="cmp">対照②：違う結論 — 前向き試験では外れたレジメン（Ooft 2019, Fig.4）</h2>
+  <figure>
+    <div class="figwrap">
+      <img src="assets/cmp_ooft.jpg" alt="Ooft et al. 2019 Fig.4" loading="lazy" decoding="async">
+    </div>
+    <figcaption><span class="tag cmp">別論文の図</span>Fig.4（Ooft et al.）：「PDOの薬剤感受性は、5-FU/カペシタビン＋オキサリプラチンの反応を予測しない」。A＝13例のRECIST最良反応のウォーターフォール、B＝奏効群と増悪群のGRスコアの重なり、C＝ROC曲線、D＝6つの指標すべてのAUCと信頼区間</figcaption>
+  </figure>
+  <div class="corr">
+    <b>Vlachogiannisの21件との対応と、結論の違い</b>
+    <ul>
+      <li><b>同じ物差し、前向きで検証した。</b>オランダの多施設前向き研究TUMOROID（転移性大腸癌）。イリノテカン単剤では同じ形式のテストがAUC 0.96と当たり、5-FU＋イリノテカンでもAUC 0.89だった。</li>
+      <li><b>この図のレジメンでは外れた。</b>5-FU/カペシタビン＋オキサリプラチンでは、奏効した病変と増悪した病変のPDOのスコアが重なり（B、n.s.）、ROCのAUCは0.5556（95%CI 0.1051–1.006）。Dの6指標すべてで信頼区間が0.5を跨いだ。</li>
+      <li><b>実務の数字。</b>培養成功率は63%。生成からスクリーニング結果までは21日以内に届けられた。遺伝子パネル検査の所要時間と同程度で、PDXモデル（2〜6か月）よりはるかに速い。ただし機能検査は「急がせない」性質のものだ、と著者らは書く。</li>
+      <li><b>著者らの説明。</b>培養には間質・免疫がないこと、薬の効き方の違い。検証がLOOCV（1例ずつ抜く交差検証）のみで症例数も少ないことは、著者ら自身が限界として挙げている。</li>
+    </ul>
+    <p style="margin-top:6px; font-size:12.5px; color:#555;">出典：Ooft SN, Weeber F, Dijkstra KK, et al. Patient-derived organoids can predict response to chemotherapy in metastatic colorectal cancer patients. <i>Sci Transl Med</i> 2019;11(513):eaay2574. DOI: 10.1126/scitranslmed.aay2574（図はTU Delftリポジトリで公開された出版PDFから全体のまま抽出）</p>
+  </div>
+
+  <h2>周辺：卓越した読者が頭の中で補うもの</h2>
+  <div class="strip">
+    <figure><img src="assets/band_b_1.png" alt="氷上で扱うゲル" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B1：ゲルは氷上で扱う（温まると固まる）</figcaption></figure>
+    <figure><img src="assets/band_b_2.png" alt="冷凍庫の増殖因子バイアル" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B2：増殖因子の小さいバイアルが並ぶ冷凍庫</figcaption></figure>
+    <figure><img src="assets/band_b_3.png" alt="正常組織のオルガノイドに覆われる培養皿" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B3：正常組織のオルガノイドに覆われる培養皿</figcaption></figure>
+    <figure><img src="assets/band_b_4.png" alt="プレートの山と管理表" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B4：プレートの山と付箋だらけの管理表</figcaption></figure>
+    <figure><img src="assets/band_b_5.png" alt="治療開始の期限と培養の競争" loading="lazy" decoding="async"><figcaption><span class="tag gen">想像図（ChatGPT生成）</span>B5：治療開始の期限と培養の競争</figcaption></figure>
+  </div>
+  <p class="stripnote"><span class="tag gen">想像図（ChatGPT生成）</span>論文の外側にある現場の風景。培養法の土台は腸管幹細胞の培養（Sato et al., <i>Nature</i> 2009）で、単一のLgr5幹細胞をゲルに埋め、EGF・R-spondin・Nogginを加える処方から始まった。同じ生検から正常上皮のオルガノイドが育って腫瘍を覆う問題は、この分野の宿題として知られる（Drost &amp; Clevers, <i>Nat Rev Cancer</i> 2018）</p>
+
+  <div class="gossip"><b>「今年の方法」に選ばれた直後の論文だった：</b>この論文が出たのは2018年2月。その数週間前、オルガノイドは <i>Nature Methods</i> の「Method of the Year 2017」に選ばれていた。培養法の発明者 Hans Clevers は、オルガノイド技術の特許（オランダ王立芸術科学アカデミー保有）の発明者であり、非営利の受託研究機関 HUB（Hubrecht Organoid Technology）の設立者で、その最高科学責任者（無給）を務めた。後に Roche の研究開発部門（pRED）のトップに就いている。いずれも論文や開示資料で確認できる経歴の範囲である。</div>
+
+  <details>
+    <summary>誤解しやすい点（3件）</summary>
+    <ul>
+      <li><b>「感度100%」は21件の後ろ向き比較の数字。</b>前向き多施設試験（Ooft 2019）では、5-FU/オキサリプラチンで予測が外れた（AUC 0.56）。レジメンが変われば、予測の成績も変わる。</li>
+      <li><b>「変異あり＝効く」ではない。</b>PIK3CA変異だけではGDC-0980は効かず、増幅が加わった病変だけが反応した。C-002はEGFR増幅・RAS野生型・アンフィレグリン高発現と、マーカーが全部「効く側」でも耐性だった。</li>
+      <li><b>「皿で効かない＝薬が効かない」ではない。</b>血管が標的の薬は、血管のない皿の中では原理的に判定できない。レゴラフェニブはその典型で、効果はマウス移植で初めて見えた。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>クイズ（3問）</summary>
+    <p><b>Q1.</b> オルガノイド樹立の成否を分けたのは何か？</p>
+    <p>→ 細胞量。細胞量2+以上の生検では70%が育った（χ² p&lt;0.0001）。壊死が20%以上あっても、樹立率は落ちなかった。</p>
+    <p><b>Q2.</b> 症例C-002で、患者の結果と一致したのはどちらか？</p>
+    <p>→ PDOの反応。遺伝子マーカーは全部「効く側」だったが、培養ではむしろ増殖し、患者も耐性だった。分子病理だけより培養の反応が当たった例として、論文自身が位置づけている。</p>
+    <p><b>Q3.</b> レゴラフェニブが培養で全例無反応だった理由は？</p>
+    <p>→ 効き方の中心が抗血管新生で、純粋な上皮オルガノイドの皿の中には血管がないから。効果はPDOをマウスに移植して初めて測れた。</p>
+  </details>
+
+  <details>
+    <summary>数字の倉庫（原典で確認したものだけ）</summary>
+    <ul>
+      <li>対象：転移性消化器がんの新鮮生検110件・71患者、4つの前向き第I/II相試験（PROSPECT-C、PROSPECT-R、PROSPECT-CHを含む）から、2014年10月〜2017年2月に処理。</li>
+      <li>深く調べられたPDO：21患者（転移性大腸癌16、胃食道癌4、胆管癌1）。生検経路は超音波ガイド20件・CTガイド7件・内視鏡2件。転移部位は肝・骨盤・腹膜・リンパ節。</li>
+      <li>樹立：細胞量≥2+の生検の70%でPDOが育った（細胞量との相関 χ² p&lt;0.0001）。壊死≥20%でも樹立率は下がらなかった。腫瘍割合が低くNGSの品質管理で落ちる検体からも、培養では育ち得た。</li>
+      <li>忠実度：151遺伝子パネル（PDO n=23）。変異スペクトルの重なり96%（共有115・組織のみ5・PDOのみ12）。継代5〜13代の安定性は変異 R²=0.96、コピー数 R²=0.97、RNA発現 R²=0.70。</li>
+      <li>スクリーニング：55剤のライブラリ（第I〜III相試験中または臨床使用中の薬）。3連で19回実施し、評価期間は2週間。</li>
+      <li>予測性能：21件の比較で感度100%・特異度93%・陽性的中率88%・陰性的中率100%（Fisher p&lt;0.0001）。2×2表の件数は補足表S7にあり未入手のため、ここにも載せない。</li>
+      <li>パクリタキセル（F-014）：治療前PDOのGI50は増悪時PDOより約4倍低く、増悪時PDOの曲線は最初から耐性の2例と重なった。5-FU＋シスプラチンでは感受性群と耐性群でGI50に約10倍の差（fig. S11B）。</li>
+      <li>セツキシマブ：C-003（KRAS変異）とC-004（BRAF変異）は培養でも患者でも一次耐性。C-002は培養で約1.5倍に増殖し、患者も耐性。C-001は軽度の反応。R-007は患者が抗EGFR治療を受けておらず判定不能。</li>
+      <li>レゴラフェニブ：培養スクリーニングでは全例無反応（fig. S9A）。PDO移植片では、効いた患者R-005でのみCD31が有意に低下（p=0.03）。fBVとCD31スコアの相関 R²=0.64（p=0.006）。R-011では治療前PDOの移植片でのみ微小血管が約60%減り（図では p&lt;0.001、本文では p=0.001）、生存利益も治療前側のみ（p=0.04、n=5/群）。</li>
+      <li>TAS-102：6つのPDO・4患者。R-019の2病変でGI50に約8倍の差。病変径はSeg 2が23→39mm、Seg 5が19→19mm。効いた病変のPDOでTK1が高かった。</li>
+      <li>対照論文の数字：Ooft 2019＝培養成功率63%、結果は21日以内、イリノテカン AUC 0.96、5-FU＋イリノテカン AUC 0.8889、5-FU/オキサリプラチン AUC 0.5556（95%CI 0.1051–1.006）。Tiriac 2018＝膵がんPDO 66例、22/66例が標準化学療法5剤すべてに鈍感、ゲムシタビン署名でPFS 772日 vs 373日（HR 0.54、p=0.04、n=55）。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>用語集（病理医の言葉で）</summary>
+    <ul>
+      <li>PDO（患者由来オルガノイド）≒ 生検の「培養できる分身」。固定して読む代わりに、生かしたまま薬を試せる標本。</li>
+      <li>GI50 ≒ 増殖が半分に減る薬の濃度。用量反応曲線の位置の物差しで、小さいほど効く。</li>
+      <li>RECIST ≒ 標的病変の径の合計の変化率。この論文のFig.2Aでは治療前を100%として並べている。</li>
+      <li>CD31 ≒ 血管内皮の免疫染色マーカー。ここではそのまま「腫瘍血管の量」の点数化に使われた。</li>
+      <li>fBV ≒ MRIで測る腫瘍内の血液の割合（fractional blood volume）。切片なしで血管の変化を見る物差し。</li>
+      <li>TK1 ≒ チミジンキナーゼ1。TAS-102（トリフルリジン）の活性化に関わる酵素で、多い病変ほど薬が効いた。</li>
+      <li>TAS-102 ≒ トリフルリジン/チピラシル（ロンサーフ）。切除不能大腸癌などの標準治療の一つ。</li>
+      <li>ゼノグラフト ≒ ヒト由来の腫瘍（ここではPDO）をマウスに移植したもの。血管ごと育て直して薬を試す方法。</li>
+      <li>オンコプリント ≒ 症例×遺伝子の変化を色のマスで並べた一覧表。Fig.1Dの主体。</li>
+      <li>細胞量（cellularity）≒ 生検に腫瘍細胞がどれだけ含まれているか。針生検の「当たり」の度合いで、樹立の成否を分けた。</li>
+      <li>Matrigel（ゲル）≒ 細胞を包むゲル状の足場。冷やすと液体、温まると固まるので、氷の上で扱う。</li>
+    </ul>
+  </details>
+
+  <h2>この回はどうでしたか</h2>
+  <div class="fb">
+    <span>難解な図が、解きほぐされて読めた</span>
+    <span>因数分解・抽出は良いが、まだ難しい所がある</span>
+    <span>クイズや誤解チェックが役に立った</span>
+    <span>論文の内容自体は既に知っていた</span>
+    <span>次は全く別の分野で視野を広げて</span>
+  </div>
+
+  <p class="src">出典：Vlachogiannis G, Hedayat S, Vatsiou A, et al. Patient-derived organoids model treatment response of metastatic gastrointestinal cancers. <i>Science</i> 2018;359(6378):920–926（DOI: 10.1126/science.aao2774）。本文と図はPMC6112415の著者原稿で確認した（著者原稿であり、CCライセンスのオープンアクセス記事ではない）。対照の図は Tiriac et al. <i>Cancer Discov</i> 2018（PMC6125219、著者原稿）と、Ooft et al. <i>Sci Transl Med</i> 2019（TU Delftリポジトリで公開された出版PDFから、図を全体のまま抽出）。論文の図はすべて全体のまま掲載し、切り抜きはしていない。模式図は、論文に印刷された値から作図し、原図の形式と具体的な値の理解に役立つかを確認したものだけを載せた。曲線や棒の細部の目読み値は原図の形の再現であり、論文の値として引用しないこと。21件の比較の割合（感度100%など）は論文の公表値であり、その内訳の2×2表は補足表S7にあって入手できなかったため、件数は載せていない。帯A・Bの画像はChatGPT生成の想像図で、工程と現場の補完であり、証拠ではない。事実と数字は各原典で検証したものだけを掲載している。</p>
+</div>
+</body>
+</html>
