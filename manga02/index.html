@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>組織は年齢を記録している ― 組織時計の漫画解説</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #b3543f; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>組織は年齢を記録している</h1>
+  <p class="sub">亡くなった983人・25,713枚のスライドから、AIが臓器ごとの「組織年齢」を読み取った研究（Nature Medicine, 2026）を、全26話の4コマ漫画で解説します。論文の原文・図は掲載せず、内容を漫画として描き直したものです。数字はすべて論文で確認した値です。</p>
+  <div class="src">
+    出典：Abila E, Buljan I, Zheng Y, et al. Histological aging signatures for monitoring tissue-specific aging and disease. <i>Nature Medicine</i> 2026;32(9):3466–3476. DOI: <a href="https://doi.org/10.1038/s41591-026-04566-5">10.1038/s41591-026-04566-5</a>（2026年8月14日オンライン公開、CeMM／LBI-NetMed、ウィーン）。なお論文内にはスライド総数の表記揺れがあります（要旨等 25,712枚／Results本文 25,713枚）。本ページでは本文の値を用いました。
+  </div>
+
+  <section><h2>第1話　老化という最大のリスク</h2><p class="lead">同じ60歳でも、組織の老け方は人それぞれ。その差を測れないか？</p><img src="assets/m01.jpg" alt="第1話"></section>
+  <section><h2>第2話　材料はGTEx：983人の献体</h2><p class="lead">米国GTExプロジェクト。死後すぐに全身の組織を採取する「迅速剖検」が材料です。</p><img src="assets/m02.jpg" alt="第2話"></section>
+  <section><h2>第3話　25,713枚のスライド</h2><p class="lead">29臓器・40組織。全スライドを病理医が検鏡し、潜在病変まで記録済み。</p><img src="assets/m03.jpg" alt="第3話"></section>
+  <section><h2>第4話　1億6000万枚のタイル</h2><p class="lead">スライドを小画像に切り分け、AIに形態を数値化させると、最も強い信号は「年齢」でした。</p><img src="assets/m04.jpg" alt="第4話"></section>
+  <section><h2>第5話　組織時計の作り方</h2><p class="lead">形態の数値から実年齢を当てる回帰モデルを、臓器ごとに1つずつ。</p><img src="assets/m05.jpg" alt="第5話"></section>
+  <section><h2>第6話　精度：平均誤差4.88年</h2><p class="lead">40組織全体で平均絶対誤差4.88年。ただし4つの時計は検体不足。</p><img src="assets/m06.jpg" alt="第6話"></section>
+  <section><h2>第7話　モデル対決</h2><p class="lead">一般画像AI（8.67年）、病理基盤モデル（5.74年）、著者らのモデル（4.88年）。</p><img src="assets/m07.jpg" alt="第7話"></section>
+  <section><h2>第8話　年齢ギャップという考え方</h2><p class="lead">予測年齢−実年齢。この差が「生物学的な老け具合」を表します。</p><img src="assets/m08.jpg" alt="第8話"></section>
+  <section><h2>第9話　テロメアとの照合</h2><p class="lead">組織年齢は、実年齢よりもテロメアの短縮とよく一致しました。</p><img src="assets/m09.jpg" alt="第9話"></section>
+  <section><h2>第10話　ギャップが大きい組織は病変も多い</h2><p class="lead">小脳の髄鞘喪失、大動脈の壁肥厚。年齢ギャップは潜在病変の量とも連動。</p><img src="assets/m10.jpg" alt="第10話"></section>
+  <section><h2>第11話　AIは何を見ているのか</h2><p class="lead">150の病理用語で画像を言語化。増えるのは萎縮・線維化・微小血管の減少。</p><img src="assets/m11.jpg" alt="第11話"></section>
+  <section><h2>第12話　臓器ごとの"老け方"の絵</h2><p class="lead">骨格筋の脂肪浸潤、子宮の微小血管減少、末梢神経の萎縮。目視でも確認できました。</p><img src="assets/m12.jpg" alt="第12話"></section>
+  <section><h2>第13話　先行者：メチル化時計</h2><p class="lead">DNAメチル化で年齢を読む「時計」が先行していました。987検体で直接対決。</p><img src="assets/m13.jpg" alt="第13話"></section>
+  <section><h2>第14話　対決の結果：勝敗は項目ごと</h2><p class="lead">併存疾患では組織時計、テロメアでは互角。そして2つのギャップはほぼ無関係（r=0.09）。</p><img src="assets/m14.jpg" alt="第14話"></section>
+  <section><h2>第15話　同じブロックで測り直すと</h2><p class="lead">肺の検証集団では同じ組織ブロックから両方を測定し、相関は0.30〜0.47に。</p><img src="assets/m15.jpg" alt="第15話"></section>
+  <section><h2>第16話　遺伝子の側から見た老化</h2><p class="lead">17,382検体のRNA解析。組織年齢の方が、実年齢より分子の変化を強く映しました。</p><img src="assets/m16.jpg" alt="第16話"></section>
+  <section><h2>第17話　場違いな遺伝子たち</h2><p class="lead">脂肪で増えるEYA4、副腎で増えるIGFBP2。老化で臓器の「専門」が崩れる？</p><img src="assets/m17.jpg" alt="第17話"></section>
+  <section><h2>第18話　人によって老け方はバラバラ</h2><p class="lead">全臓器が若い人、1臓器だけ老けた人、全身が老けた人。</p><img src="assets/m18.jpg" alt="第18話"></section>
+  <section><h2>第19話　腎不全の意外な余波</h2><p class="lead">腎不全で最も老化が進んでいたのは腎臓ではなく、脂肪・下垂体・脾臓・神経でした。</p><img src="assets/m19.jpg" alt="第19話"></section>
+  <section><h2>第20話　確認できた関連、新しい関連</h2><p class="lead">呼吸器疾患→肺、糖尿病→膵臓は順当。けいれん↔小脳、高血圧↔前立腺は新しい顔ぶれ。</p><img src="assets/m20.jpg" alt="第20話"></section>
+  <section><h2>第21話　血液から臓器年齢を読む</h2><p class="lead">血液の遺伝子発現から、各臓器の年齢ギャップを予測するモデルを作りました。</p><img src="assets/m21.jpg" alt="第21話"></section>
+  <section><h2>第22話　血液予測の検証：1,205人</h2><p class="lead">独立した9集団で検証。脳卒中では脳、クローン病では消化管、という具合に。</p><img src="assets/m22.jpg" alt="第22話"></section>
+  <section><h2>第23話　病気ごとの"老化の地図"</h2><p class="lead">7つの慢性疾患すべてで、少なくとも1臓器の老化加速が見られました。</p><img src="assets/m23.jpg" alt="第23話"></section>
+  <section><h2>第24話　まだ"予測"とは言えない</h2><p class="lead">検証は既に病気の人だけ。発症前にギャップが上がるかは、これからの前向き研究で。</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <section><h2>第25話　注意点：材料と方法の限界</h2><p class="lead">男女比1:2、死後の自己融解、横断データゆえ因果は言えない、など。</p><img src="assets/m25.jpg" alt="第25話"></section>
+  <section><h2>第26話　まとめ：組織は年齢を記録している</h2><p class="lead">組織の形は、その人の時間の記録でした。著者らは関連特許も出願しています。</p><img src="assets/m26.jpg" alt="第26話"></section>
+
+  <footer>
+    本ページは論文の内容を漫画で描き直した解説です。論文の原文・図版は掲載していません。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
