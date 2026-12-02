@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>細胞診を「数えられる科学」に ― 3次元まるごと細胞診の漫画解説</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #b3543f; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>細胞診を「数えられる科学」に</h1>
+  <p class="sub">スライド1枚を40層の3次元でまるごと撮り、その場で圧縮してAIが全細胞を数える「全スライド・エッジ・トモグラフィー」の研究（Nature, 2026）を、全24話の4コマ漫画で解説します。論文の原文・図は掲載せず、内容を漫画として描き直したものです。数字はすべて論文で確認した値です。</p>
+  <div class="src">
+    出典：Nitta N, Sugiyama Y, Sugimura T, et al. Clinical-grade autonomous cytopathology through whole-slide edge tomography. <i>Nature</i> 2026;651(8105):472–481. DOI: <a href="https://doi.org/10.1038/s41586-025-10094-y">10.1038/s41586-025-10094-y</a>（2026年2月18日オンライン公開）。臨床検証の中心は子宮頸部の液状化細胞診で、他臓器の標本は撮像例としての提示が中心です（第24話参照）。
+  </div>
+
+  <section><h2>第1話　細胞診という仕事</h2><p class="lead">1枚のスライドに1万〜100万個の細胞。その核の立体的な形と並び方を読む仕事です。</p><img src="assets/m01.jpg" alt="第1話"></section>
+  <section><h2>第2話　弱点は「人によるばらつき」</h2><p class="lead">主観、疲労、重なり合う細胞。見落としが大きな問題になった事例もあります。</p><img src="assets/m02.jpg" alt="第2話"></section>
+  <section><h2>第3話　従来のAIは「一部だけ」</h2><p class="lead">2次元画像と一部の細胞だけでは、厚みのある細胞診全体は捉えきれません。</p><img src="assets/m03.jpg" alt="第3話"></section>
+  <section><h2>第4話　答えは「その場で撮って、その場で処理」</h2><p class="lead">スライド全体を3次元で撮り、機械のそば（エッジ）で圧縮・解析まで一気に。</p><img src="assets/m04.jpg" alt="第4話"></section>
+  <section><h2>第5話　機械の中身</h2><p class="lead">LED光源、XYステージ、Zステージ＋CMOSセンサー、FPGAによる実時間制御。</p><img src="assets/m05.jpg" alt="第5話"></section>
+  <section><h2>第6話　40層を撮る</h2><p class="lead">深さを変えて40層、毎秒最大50コマ。区画数はSurePath 173／ThinPrep 485。</p><img src="assets/m06.jpg" alt="第6話"></section>
+  <section><h2>第7話　途方もないデータ量</h2><p class="lead">1枚で約140〜391ギガボクセル。動画式の圧縮で、10層分を約1GB〜170MBに。</p><img src="assets/m07.jpg" alt="第7話"></section>
+  <section><h2>第8話　速さ：1枚 約3〜8分</h2><p class="lead">10層で約3分、40層でも約8分。画面表示の応答も多くが100ミリ秒以内。</p><img src="assets/m08.jpg" alt="第8話"></section>
+  <section><h2>第9話　解像度：細胞の中まで</h2><p class="lead">横220ナノメートル、深さ1マイクロメートル。核小体や核膜まで見えます。</p><img src="assets/m09.jpg" alt="第9話"></section>
+  <section><h2>第10話　立体で見えた6つの標本</h2><p class="lead">扁平上皮癌、腺癌、線維腺腫、甲状腺の濾胞性腫瘍。重なった集団の中まで。</p><img src="assets/m10.jpg" alt="第10話"></section>
+  <section><h2>第11話　まず核を見つける</h2><p class="lead">注釈付きの核242,669個で学習。人のカウントとほぼ一致（R²=0.95）しました。</p><img src="assets/m11.jpg" alt="第11話"></section>
+  <section><h2>第12話　細胞を10種類に分ける</h2><p class="lead">学習168,569枚・検証50,222枚。全クラスで特異度98%超、ただし腺系と化生は難題。</p><img src="assets/m12.jpg" alt="第12話"></section>
+  <section><h2>第13話　CMD：形態の「血液型検査」</h2><p class="lead">形態の確率10次元をマーカーにするCMD。フローサイトメトリーのような集団解析です。</p><img src="assets/m13.jpg" alt="第13話"></section>
+  <section><h2>第14話　集団として見る面白さ</h2><p class="lead">散布図とUMAPの地図に、分化の軌跡と異常細胞の居場所が浮かびます。</p><img src="assets/m14.jpg" alt="第14話"></section>
+  <section><h2>第15話　臨床検証：まず1施設318人</h2><p class="lead">がん研有明病院の子宮頸部液状化細胞診318人。1枚の細胞数は数千〜数十万。</p><img src="assets/m15.jpg" alt="第15話"></section>
+  <section><h2>第16話　50歳を境に変わる細胞の顔ぶれ</h2><p class="lead">50歳以降、化生細胞と傍基底細胞の割合が増えます。年齢で「普通」が違う。</p><img src="assets/m16.jpg" alt="第16話"></section>
+  <section><h2>第17話　「異常なし」なのにAIが見つけた</h2><p class="lead">NILM標本でAIが検出した異常細胞は、HPV陽性例で有意に多い結果でした。</p><img src="assets/m17.jpg" alt="第17話"></section>
+  <section><h2>第18話　「数」で判定する：AUC 0.84と0.89</h2><p class="lead">異常細胞の数をスコアにすると、LSIL以上で0.84、HSIL以上で0.89。</p><img src="assets/m18.jpg" alt="第18話"></section>
+  <section><h2>第19話　4施設・1,124枚へ</h2><p class="lead">がん専門病院、大学病院、検診センター。4施設で合計1,124枚を検証。</p><img src="assets/m19.jpg" alt="第19話"></section>
+  <section><h2>第20話　間違いから学ぶ：舟形細胞</h2><p class="lead">LSILに似た舟形細胞を11番目のクラスとして教えると、誤検出が減りました。</p><img src="assets/m20.jpg" alt="第20話"></section>
+  <section><h2>第21話　施設が変わっても AUC 約0.9</h2><p class="lead">施設別のAUCは0.86〜0.97。しきい値や標本作製法が変わっても安定。</p><img src="assets/m21.jpg" alt="第21話"></section>
+  <section><h2>第22話　人の判定との勝負（HPV陽性を物差しに）</h2><p class="lead">814枚で、AIはASC-US以上の判定を上回り、LSIL以上には全体で少し及ばず。</p><img src="assets/m22.jpg" alt="第22話"></section>
+  <section><h2>第23話　期待される未来（まだ実証ではない）</h2><p class="lead">技師不足の助け、地方への普及、迅速評価、分子解析との連携。いずれも将来像です。</p><img src="assets/m23.jpg" alt="第23話"></section>
+  <section><h2>第24話　正直な注意点とまとめ</h2><p class="lead">腺系細胞は弱点、臨床検証は子宮頸部が中心。それでも「数えられる科学」への一歩です。</p><img src="assets/m24.jpg" alt="第24話"></section>
+
+  <footer>
+    本ページは論文の内容を漫画で描き直した解説です。論文の原文・図版は掲載していません。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
