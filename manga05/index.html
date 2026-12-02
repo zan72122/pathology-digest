@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラベルは1%で足りた ― 甲状腺細胞診と自己教師あり学習の漫画解説</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #b3543f; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ラベルは1%で足りた</h1>
+  <p class="sub">甲状腺の穿刺吸引細胞診の画像を、診断ラベルなしで先に学ばせる「自己教師あり学習」で分類する研究（Communications Medicine, 2026）を、全24話の4コマ漫画で解説します。ラベル付きデータを100分の1に減らしても、自己教師あり学習のモデルは性能を保ち、写真1枚の診断では細胞検査士4人を上回りました。論文の原文・図は掲載せず、内容を漫画として描き直したものです。数字はすべて論文で確認した値です。</p>
+  <div class="src">
+    出典：Abe M, Suzuki A, Kamada K, et al. Automated acquisition of thyroid cytology image features using self-supervised learning and application to image classification. <i>Commun Med</i> 2026. DOI: <a href="https://doi.org/10.1038/s43856-026-01874-2">10.1038/s43856-026-01874-2</a>（2026年10月6日公開、Article in Press版で確認）。検体は神戸・隈病院の甲状腺結節で、著者らに開示すべき利益相反はないとされています。注意点が2つあります。(1) 結節数について、出版社のウェブ要旨には393結節とありますが、全文（要旨・方法とも）では530結節と記載されており、本ページは全文の530を採用しました。(2) DINOv1のPRAUCは本文の値とTable 1の値がわずかに異なるため、本ページの第14・15話はTable 1の値を用い、その旨を第14話に明記しました。また第3話と第5話には、指定外の汎用ラベル（良性／悪性）が小さく描かれています（数値や表ではありません）。
+  </div>
+
+  <section><h2>第1話　甲状腺のしこり</h2><p class="lead">首の超音波で見つかったしこり。手術の前に、針で細胞を取って調べます。</p><img src="assets/m01.jpg" alt="第1話"></section>
+  <section><h2>第2話　細胞診の強み</h2><p class="lead">組織を取るより負担が小さく、費用も抑えられる。補助技術で正確さも上がってきました。</p><img src="assets/m02.jpg" alt="第2話"></section>
+  <section><h2>第3話　AIの壁は「ラベル付け」</h2><p class="lead">AIの学習には診断名付き画像が大量に要りますが、付けられる専門家は限られています。</p><img src="assets/m03.jpg" alt="第3話"></section>
+  <section><h2>第4話　ラベルなし画像は毎日たまる</h2><p class="lead">ラベルのない画像は毎日たまっていく。その山をそのまま学習に使えないか？</p><img src="assets/m04.jpg" alt="第4話"></section>
+  <section><h2>第5話　自己教師あり学習とは</h2><p class="lead">正解なしで特徴を学び、少量のラベルで仕上げる。性能が落ちにくいかを試します。</p><img src="assets/m05.jpg" alt="第5話"></section>
+  <section><h2>第6話　材料は隈病院の530結節</h2><p class="lead">神戸・隈病院の530結節。22ゲージ針で吸引し、パパニコロウ染色。典型的な症例を選びました。</p><img src="assets/m06.jpg" alt="第6話"></section>
+  <section><h2>第7話　撮影と14万枚のパッチ</h2><p class="lead">20倍で撮影した960×1280ピクセルの画像を15個のパッチに分け、合計142,158枚に。</p><img src="assets/m07.jpg" alt="第7話"></section>
+  <section><h2>第8話　分けるのは8種類</h2><p class="lead">濾胞性腫瘍からリンパ腫、非腫瘍性病変まで8クラス。元のラベルは切除標本の組織診断です。</p><img src="assets/m08.jpg" alt="第8話"></section>
+  <section><h2>第9話　3つの学び方とViT</h2><p class="lead">DINOv1、iBOT、MAE。土台はViT-Smallで、ラベルなし142,158枚で事前学習しました。</p><img src="assets/m09.jpg" alt="第9話"></section>
+  <section><h2>第10話　DINOの仕組み</h2><p class="lead">同じ画像の違う切り取りを先生と生徒に入力し、出力が似るように学ぶ自己蒸留です。</p><img src="assets/m10.jpg" alt="第10話"></section>
+  <section><h2>第11話　MAEとiBOT</h2><p class="lead">MAEは隠した部分の復元、iBOTは自己蒸留とマスク学習の両方。ただしiBOTは複雑です。</p><img src="assets/m11.jpg" alt="第11話"></section>
+  <section><h2>第12話　ラベルを100分の1まで減らす</h2><p class="lead">育てた「見る目」は固定し、最後の分類層だけを学習。ラベルは100%・10%・1%で比べます。</p><img src="assets/m12.jpg" alt="第12話"></section>
+  <section><h2>第13話　物差しはPRAUC</h2><p class="lead">病変ごとに枚数が違うため評価はPRAUC。同じ結節が学習とテストに分かれないよう分割しました。</p><img src="assets/m13.jpg" alt="第13話"></section>
+  <section><h2>第14話　結果① ラベル全部では</h2><p class="lead">PRAUC（Table 1）は iBOT 0.954、DINOv1 0.950、ImageNet 0.930。全部使えばどれも高い。</p><img src="assets/m14.jpg" alt="第14話"></section>
+  <section><h2>第15話　結果② ラベル1%でも</h2><p class="lead">iBOT 0.899、DINOv1 0.871に対し、ImageNetは0.707まで崩れました。</p><img src="assets/m15.jpg" alt="第15話"></section>
+  <section><h2>第16話　F1スコアでも同じ傾向</h2><p class="lead">マクロF1でも、ラベル1%での落ち方は ImageNet（0.860→0.657）が突出していました。</p><img src="assets/m16.jpg" alt="第16話"></section>
+  <section><h2>第17話　MAEと他の方法</h2><p class="lead">MAEはラベルが減ると下がりやすく、MoCov2・SimCLR・MoCov3もDINOv1より低めでした。</p><img src="assets/m17.jpg" alt="第17話"></section>
+  <section><h2>第18話　難物の低分化癌が上がった</h2><p class="lead">低分化癌の正確さは ImageNet 0.58 から DINOv1 0.78へ。予後が違う型を拾う意味は大きい。</p><img src="assets/m18.jpg" alt="第18話"></section>
+  <section><h2>第19話　ラベルなしで「群れ」ができた</h2><p class="lead">特徴を二次元に広げると、ラベルを教えていないのに病変ごとの群れができました。</p><img src="assets/m19.jpg" alt="第19話"></section>
+  <section><h2>第20話　パッチの端が弱点</h2><p class="lead">腫瘍細胞がパッチの端にあると非腫瘍性と間違えやすい。切り分け方そのものが弱点でした。</p><img src="assets/m20.jpg" alt="第20話"></section>
+  <section><h2>第21話　写真1枚を診断するパイプライン</h2><p class="lead">写真を20パッチに分け、各判定をLightGBMで集計。テスト写真1,842枚で人間と比べました。</p><img src="assets/m21.jpg" alt="第21話"></section>
+  <section><h2>第22話　人間との対決：0.94対0.74</h2><p class="lead">細胞検査士4人は0.48〜0.74、AIは0.94。AIを加えた多数決では0.75→0.79に上がりました。</p><img src="assets/m22.jpg" alt="第22話"></section>
+  <section><h2>第23話　速さと、人間が苦戦した理由</h2><p class="lead">人間は平均13.7秒/枚、AIはGPUで0.1秒/枚。人間は写真1視野だけで判定していました。</p><img src="assets/m23.jpg" alt="第23話"></section>
+  <section><h2>第24話　正直な注意点と結論</h2><p class="lead">単一施設・典型例のみで、多施設検証はまだ必要。それでも「ラベルなしの山」を使う道筋が示されました。</p><img src="assets/m24.jpg" alt="第24話"></section>
+
+  <footer>
+    本ページは論文の内容を漫画で描き直した解説です。論文の原文・図版は掲載していません。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
