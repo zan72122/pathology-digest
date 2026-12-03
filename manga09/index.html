@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FFPEの「作り方」でDNAとRNAの運命が決まる ― 固定・虚血・保管を総ざらいした前分析の検証を漫画解説</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>FFPEの「作り方」で、DNAとRNAの運命が決まる</h1>
+  <p class="sub">がんゲノムプロファイリング（CGP）の成否は、シークエンサーにかける前の「前分析」で大きく左右されます。ホルマリンの濃さ、固定の長さ、検体の大きさ、固定までの待ち時間（冷虚血）、薄切したスライドの保管方法——これらをブタ組織とヒトの臨床検体で総ざらいした検証研究（Pathology International, 2026）を、全24話の図解漫画で解説します。結論は実務的です：小さい検体は10%中性緩衝ホルマリンで24時間以内、ブロックは新しいものを、薄切は検査の直前に、置くなら4℃以下へ。そして膵臓のように、臓器によって「待てる時間」はまったく違いました。論文の原文・図は掲載せず、内容を漫画として描き直したものです。数字はすべて論文で確認した値です。</p>
+  <div class="src">
+    出典：Kunita A, Shinozaki-Ushiku A, Nagumo S, Ushiku T. Preanalytical Determinants of DNA and RNA Quality in FFPE Tissues: Practical Recommendations for Molecular Testing. <i>Pathology International</i> 2026;76(5):e70118. DOI: <a href="https://doi.org/10.1111/pin.70118">10.1111/pin.70118</a>（Wiley Online Libraryの全文で確認）。注意点が3つあります。(1) 固定条件の実験はブタの正常組織で行われており、腫瘍（細胞量・壊死・間質の違い）や骨転移・肺転移・肉腫のような検体では別途検証が必要です。(2) この研究が測ったのはDIN・断片長・DV200といった品質指標であり、CGP検査そのものの成否（測序深度や変異検出）は直接測っていません（DV200 60%の合格ラインは先行する検証研究に基づく値です）。(3) 図のみに示された条件別の正確な数値は読み取りが確実でないため使わず、本文で有意差や方向が明記された結果だけを描きました。第13話の深部ラベルは「表面から10 mmの深さ」の意味です。
+  </div>
+
+  <section><h2>第1話　CGPの土台は「固定」にある</h2><p class="lead">FFPEはCGPの出発点。でもホルマリンの架橋と時間による劣化が、DNAとRNAを少しずつ傷めます。</p><img src="assets/m01.jpg" alt="第1話"></section>
+  <section><h2>第2話　変数は山ほどあるのに、まとめて測られていなかった</h2><p class="lead">濃度・大きさ・固定時間・虚血時間・保管。病理学会ガイドラインは組織片0.5〜1 cmを推奨しますが、大きさ横断の検証は不足していました。</p><img src="assets/m02.jpg" alt="第2話"></section>
+  <section><h2>第3話　測る物差し：DNAは3つ、RNAは2つ</h2><p class="lead">DNAはDIN・断片長・ΔΔCq（42 bpと123 bpの増幅差）、RNAはDV200とRIN。CGPの合格ラインはDV200 60%です。</p><img src="assets/m03.jpg" alt="第3話"></section>
+  <section><h2>第4話　実験はブタ：肝臓と膵臓、3つの大きさ</h2><p class="lead">針（直径2 mm）・小片（直径12 mm）・大（厚さ50 mm）。犠死後30分以内に採取した新鮮な臓器で比べます。</p><img src="assets/m04.jpg" alt="第4話"></section>
+  <section><h2>第5話　濃度比べ：10%と20%の中性緩衝ホルマリン</h2><p class="lead">2濃度×3サイズ×固定1・3・7日、各条件n=3の総当たりです。</p><img src="assets/m05.jpg" alt="第5話"></section>
+  <section><h2>第6話　濃度の結果（DNA）：小さい検体では10%が勝つ</h2><p class="lead">針と小片では10%の方がDIN・断片長が良好。大検体ではDINに差がなく、断片長はむしろ20%が長い結果でした（p&lt;0.05）。</p><img src="assets/m06.jpg" alt="第6話"></section>
+  <section><h2>第7話　濃度の結果（RNA）：濃さには鈍いが、7日目に差が出る</h2><p class="lead">RNAは濃度の影響を受けにくいものの、7日固定では小片と大で10%のDV200が高く残りました。</p><img src="assets/m07.jpg" alt="第7話"></section>
+  <section><h2>第8話　時間比べ：固定1日・3日・7日</h2><p class="lead">長く浸けるほど組織は硬くなり、中の核酸は短く切れていきます。</p><img src="assets/m08.jpg" alt="第8話"></section>
+  <section><h2>第9話　時間の結果（DNA）：量は増えても、中身は壊れる</h2><p class="lead">7日固定でDNA量は増える条件もありましたが、DIN・断片長は全サイズで低下。大検体の7日目では断片長が測定不能になりました。</p><img src="assets/m09.jpg" alt="第9話"></section>
+  <section><h2>第10話　時間の結果（RNA）：大きな検体ほど時間に弱い</h2><p class="lead">長時間固定でRNA量とDV200が下がるのは主に大きな検体。針と小片では低下が見られませんでした。</p><img src="assets/m10.jpg" alt="第10話"></section>
+  <section><h2>第11話　大きさの結果（DNA）：1日固定では針生検が一番良い</h2><p class="lead">針（1日固定）がDNA量・DIN・断片長のすべてで最高。大検体はDNA量が低く、時間とともに一番急に劣化します。</p><img src="assets/m11.jpg" alt="第11話"></section>
+  <section><h2>第12話　大きさの結果（RNA）：量は大が多く、合格ラインは全員クリア</h2><p class="lead">RNA量は大検体が最多。DV200は小片が最良で、全サイズとも60%の合格ラインを超えていました。</p><img src="assets/m12.jpg" alt="第12話"></section>
+  <section><h2>第13話　大きな検体の内側：表面は過固定、深部は固定不足</h2><p class="lead">20%・1日では表面のDNAが傷み、10%・3日では深部（表面から10 mm）のDV200が低下。決めるのは濃度より「厚みと染み込み」でした。</p><img src="assets/m13.jpg" alt="第13話"></section>
+  <section><h2>第14話　冷虚血比べ：肝臓と膵臓を室温で待たせる</h2><p class="lead">湿らせたガーゼの上で30分・3時間・6時間・24時間。膵臓は膵液で自分を溶かし始めます。</p><img src="assets/m14.jpg" alt="第14話"></section>
+  <section><h2>第15話　肝臓は24時間待っても平気だった</h2><p class="lead">肝臓ではDNA・RNAの量も質も24時間まで有意な変化なし。</p><img src="assets/m15.jpg" alt="第15話"></section>
+  <section><h2>第16話　膵臓は24時間でDNAが消えた</h2><p class="lead">膵臓は時間とともに劣化し、24時間でDNAは検出不能、RNA量も有意に減少（30分 vs 24時間、p&lt;0.0001）。臓器差はDIN・RNA量でp&lt;0.0001でした。</p><img src="assets/m16.jpg" alt="第16話"></section>
+  <section><h2>第17話　ヒト編：アーカイブの20検体と、切片の保管実験</h2><p class="lead">東京大学病院の臨床FFPE 20検体（肝・大腸・膵・卵巣・子宮）。未染スライドを室温・4℃・−30℃・−80℃で最長1年保管しました。</p><img src="assets/m17.jpg" alt="第17話"></section>
+  <section><h2>第18話　20検体の素性：新しいブロックほど数値が高い</h2><p class="lead">全体ではDIN 1.8〜4.1、断片長578〜1,986 bp、DV200 51〜81%。1年未満のブロックが高値側に集まります。</p><img src="assets/m18.jpg" alt="第18話"></section>
+  <section><h2>第19話　物差し同士の関係：DINとΔΔCqは裏表、DV200とRINは無関係</h2><p class="lead">DIN・断片長・ΔΔCqは互いに強く相関。一方DV200とRINは相関せず、FFPEではRINが当てになりません。</p><img src="assets/m19.jpg" alt="第19話"></section>
+  <section><h2>第20話　室温に置いた切片：1週間でDINが下がり始める</h2><p class="lead">DINは薄切後1週から、断片長は1か月から低下。ΔΔCqは3か月まで安定し、DV200は1年で有意に低下しました。量とRINはほぼ不変です。</p><img src="assets/m20.jpg" alt="第20話"></section>
+  <section><h2>第21話　冷やせば止まる：4℃以下で劣化を防ぐ</h2><p class="lead">4℃以下ではDIN・断片長の低下が防がれ、DV200も3か月以降良好。ただし−30℃・−80℃では1年後のRNA量がかえって低く、結露が原因候補。著者の結論は「4℃が最適」です。</p><img src="assets/m21.jpg" alt="第21話"></section>
+  <section><h2>第22話　新しいブロックのパラドックス：良いものほど、早く落ちる</h2><p class="lead">1年未満のブロック（n=10）は切片後の劣化が速く（断片長 p=0.0179、RIN p=0.0241）、DV200 60%超の高品質群は1年で低品質群の水準まで低下。もともと低い群はほぼ不変でした。</p><img src="assets/m22.jpg" alt="第22話"></section>
+  <section><h2>第23話　実務への5つの推奨</h2><p class="lead">10% NBF・24時間以内／ブロックは1年未満を優先／薄切は1か月以内／超える切片は4℃以下／臓器ごとの扱い分け。</p><img src="assets/m23.jpg" alt="第23話"></section>
+  <section><h2>第24話　限界：測ったのは「物差し」で、検査の成否そのものではない</h2><p class="lead">正常ブタ組織での実験であり、CGPの成否は未測定。物差しの先にある本当の答え合わせは、これからの検証に残されています。</p><img src="assets/m24.jpg" alt="第24話"></section>
+
+  <footer>
+    本ページは論文の内容を漫画で描き直した解説です。論文の原文・図版は掲載していません。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
