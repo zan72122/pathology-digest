@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヨーロッパで育ったAIは、イラクのスライドを読めたか ― 前立腺病理AIの中東コホート外部検証</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ヨーロッパで育ったAIは、イラクのスライドを読めたか</h1>
+  <p class="sub">病理AIは欧米のデータで作られてきました。では、学習に一切使われていない中東の患者のスライドでも同じように読めるのでしょうか。イラク・クルディスタンの185人・339枚の前立腺生検を3台のスキャナで撮り直し（合計1,017画像）、スウェーデンとノルウェーの51,247枚で学習した3つのAI（専用モデル1つと基盤モデル2つ）を無調整で試した外部検証研究（Virchows Archiv, 2026）を、全28話の図解漫画で解説します。癌の検出AUCは最高0.966、グレーディングの一致は病理医同士の一致とほぼ同じ範囲にあり、小型の安価なスキャナでも判定は大きく揺れませんでした。論文の原文・図は掲載せず、内容を漫画として描き直したものです。数字はすべて論文で確認した値です。</p>
+  <div class="src">
+    出典：Muhammad Ali PJ, Vincent N, Abdulla SS, Mohammed Fadhl HN, Blilie A, Szolnoky K, Mielcarz JA, Ji X, Mulliqi N, Al-Talabani AK, Kartasalo K, et al. Validation of diagnostic artificial intelligence models for prostate pathology in a Middle Eastern cohort. <i>Virchows Archiv</i> 2026. DOI: <a href="https://doi.org/10.1007/s00428-026-04742-5">10.1007/s00428-026-04742-5</a>（出版社全文で確認）。注意点が3つあります。(1) 第23話の「AIと人の一致が人同士の一致とほぼ同じ」は、著者ら自身が明記するとおり同等性・非劣性の証明ではありません（この研究はその検定には設計されていません）。(2) 第24話のスキャナ間一致「κ&gt;0.90」はISUPグレード中心の値で、基盤モデルUNIのグレースンスコアでは平均0.872でした。(3) 検証したAIはすべて研究用アルゴリズムで、臨床診断の規制承認（CE-IVD・FDA等）は受けていません。
+  </div>
+
+  <section><h2>第1話　AIは「作られた場所」でしか試されていない</h2><p class="lead">計算病理のAIはほぼ例外なく北米とヨーロッパのデータで開発されてきました。人口構成・検査室・スキャナが違う場所で性能が落ちる例が報告されており、代表されていない集団での検証が要ります。</p><img src="assets/m01.jpg" alt="第1話"></section>
+  <section><h2>第2話　死亡／発生比：スウェーデン0.13、イラク0.39</h2><p class="lead">前立腺癌の死亡／発生比はスウェーデン0.13に対してイラク0.39。イラクの病理はガラススライド中心で、スキャナやIT環境はまちまち、地域のデータセットも乏しいのが現状です。</p><img src="assets/m02.jpg" alt="第2話"></section>
+  <section><h2>第3話　デジタル化のジレンマ：証拠がないと買えない、買わないと証拠が作れない</h2><p class="lead">本格的なデジタル化には高額スキャナ、画像管理、高速ネットワーク、端末、教育が要ります。しかしAIが役立つ証拠がなければ投資を正当化できず、デジタル化しなければその証拠も作れません。</p><img src="assets/m03.jpg" alt="第3話"></section>
+  <section><h2>第4話　小さなスキャナが輪を断つ、という仮説</h2><p class="lead">著者らの仮説は、低価格の小型スキャナがこの輪を断つ道具になる、というもの。まず自施設のスライドでAIを検証できれば、大投資の前に証拠が作れます。</p><img src="assets/m04.jpg" alt="第4話"></section>
+  <section><h2>第5話　コホート：エルビールの病院、2013〜2024年の連続症例185人</h2><p class="lead">対象はイラク・クルディスタン、エルビールのPAR病院で前立腺癌を疑われ生検を受けた全患者の連続症例。前立腺全摘とTURPは除き、コア針生検だけを集めました。</p><img src="assets/m05.jpg" alt="第5話"></section>
+  <section><h2>第6話　339枚のスライド、1枚に平均6本のコア</h2><p class="lead">185人から339枚のガラススライド。1枚に平均6本の生検コアが載り、154人は左右2枚、31人は全コアが1枚に収まっています。</p><img src="assets/m06.jpg" alt="第6話"></section>
+  <section><h2>第7話　色あせた古いスライドを、ブロックから切り直す</h2><p class="lead">古いスライドは染色が色あせていたため、元のパラフィンブロックから現地で薄切し直し、HE染色をやり直して「今の臨床検体」に近い状態にしました。匿名化してスキャンのためにだけスウェーデンへ送っています。</p><img src="assets/m07.jpg" alt="第7話"></section>
+  <section><h2>第8話　年齢：平均68歳、若い人は33歳、最高95歳</h2><p class="lead">生検時の年齢は平均68歳、範囲33〜95歳、四分位範囲は64〜74歳でした。</p><img src="assets/m08.jpg" alt="第8話"></section>
+  <section><h2>第9話　物差しの中身：良性164枚（48.4%）、高悪性度が厚い</h2><p class="lead">主たる基準病理医の判定では、339枚のうち良性が164枚（48.4%）。ISUPグレード1はわずか7枚（2.1%）で、グレード3が59枚、グレード5が41枚と、高悪性度側に厚い構成です。</p><img src="assets/m09.jpg" alt="第9話"></section>
+  <section><h2>第10話　「良性」の内訳：完全に陰性の75人と、他で癌が見つかった29枚</h2><p class="lead">良性164枚のうち135枚は生検全体が陰性だった75人分。残り29枚は、別の部位で癌が見つかった患者の「腫瘍のない部位」のスライドです。</p><img src="assets/m10.jpg" alt="第10話"></section>
+  <section><h2>第11話　3台のスキャナで同じ339枚を撮る：合計1,017枚の画像</h2><p class="lead">同じ339枚を、浜松とライカの大型スキャナと、Grundiumの小型スキャナの3台で40倍で撮り、合計1,017枚のホールスライド画像を作りました。</p><img src="assets/m11.jpg" alt="第11話"></section>
+  <section><h2>第12話　スキャンの手戻りは2枚だけ：浜松で2/339（1%未満）</h2><p class="lead">自動焦点は安定していて、手動の撮り直しが必要だったのは浜松スキャナの2枚（1%未満）だけでした。</p><img src="assets/m12.jpg" alt="第12話"></section>
+  <section><h2>第13話　正解を作る3人：22年・15年・6年、互いに見せない</h2><p class="lead">基準は病理医3人。経験22年の病理医Iが全339枚を主基準として読み、15年の病理医IIが337枚、泌尿器病理6年の病理医IIIが無作為抽出の59枚を読みました。全員が臨床情報・互いの判定・AIの出力を知らない盲検です。</p><img src="assets/m13.jpg" alt="第13話"></section>
+  <section><h2>第14話　AIは3モデル：専用モデル1つと、基盤モデル2つ</h2><p class="lead">検証したのは、カロリンスカで開発された前立腺専用モデル（TS）と、北米データで事前学習した汎用基盤モデル2つ（UNIとVirchow2）。基盤モデルは土台を凍結し、判定部だけを同じ方法で学習させています。</p><img src="assets/m14.jpg" alt="第14話"></section>
+  <section><h2>第15話　学習量：51,247枚で学び、25,601枚で試され、イラクでは調整なし</h2><p class="lead">3モデルはいずれもスウェーデンとノルウェーの51,247枚でグレーディングを学び、欧州とオーストラリア15施設の25,601枚で既に評価済み。イラクのコホートでは一切の調整・校正をしていません。</p><img src="assets/m15.jpg" alt="第15話"></section>
+  <section><h2>第16話　AIの目の中身：256×256のパッチを集めて、注目で重み付け</h2><p class="lead">組織を検出して256×256ピクセルのパッチに切り分け、各パッチの特徴を「注目（アテンション）」で重み付けしてスライド1枚分の判定に集約する仕組み（ABMIL）。AIが見たのは画像だけで、臨床情報は与えられていません。</p><img src="assets/m16.jpg" alt="第16話"></section>
+  <section><h2>第17話　癌の検出：AUCは専用モデル0.966、基盤モデルは0.916から</h2><p class="lead">良性と悪性の判別（病理医I基準、浜松スキャン）では、AUCは専用モデルTSが0.966で最高、UNIが0.916という範囲でした。</p><img src="assets/m17.jpg" alt="第17話"></section>
+  <section><h2>第18話　感度はどれも高い、特異度で差がつく：TS 94.5%、UNI 85.4%</h2><p class="lead">感度はTS 97.1%、UNI 98.3%、Virchow2 98.9%とどれも高い一方、特異度はTS 94.5%に対してUNI 85.4%、Virchow2 88.4%。基盤モデルは良性を陽性と言い過ぎる傾向がありました。</p><img src="assets/m18.jpg" alt="第18話"></section>
+  <section><h2>第19話　グレーディングの一致：ISUPのκはTS 0.869が最高</h2><p class="lead">全スライドでのISUPグレード一致（二次重み付きκ）はTS 0.869、Virchow2 0.848、UNI 0.788。専用モデルが基盤モデル2つを上回りました。</p><img src="assets/m19.jpg" alt="第19話"></section>
+  <section><h2>第20話　癌だけに絞ると、一致はみんな下がる</h2><p class="lead">癌のあるスライドだけに絞ると、ISUPのκは3モデルとも0.62〜0.66へ低下します。「癌かどうか」より「どのグレードか」の方が、人でもAIでも難しい課題です。</p><img src="assets/m20.jpg" alt="第20話"></section>
+  <section><h2>第21話　大きな間違い：専用モデル5件、基盤モデルは16件と7件</h2><p class="lead">「良性をISUP 2以上と言った」「ISUP 2以上を良性と言った」という重大な食い違いは、337枚中TS 5件（1.5%）、UNI 16件（4.7%）、Virchow2 7件（2.1%）でした。</p><img src="assets/m21.jpg" alt="第21話"></section>
+  <section><h2>第22話　間違いの正体：染めと作りの難しいスライド、決め手は免疫染色だった</h2><p class="lead">複数のモデルが大きく間違えた9枚を病理医IIIが盲検で読み直すと大半の食い違いは解消しましたが、それらは組織の作り・染色が難しく形態も紛らわしい症例で、IIIは全例で「確定には免疫染色が必要だった」と述べています（当時は未実施）。</p><img src="assets/m22.jpg" alt="第22話"></section>
+  <section><h2>第23話　人と人の一致 vs AIと人の一致：ISUP κ 0.801対0.799</h2><p class="lead">3人の病理医と3つのAIが全員読んだ59枚では、ISUPグレードの一致はAI–人で0.801、人–人で0.799。統計的にも差は認められませんでした。ただし著者らが明記するとおり、これは同等性・非劣性の証明ではありません。</p><img src="assets/m23.jpg" alt="第23話"></section>
+  <section><h2>第24話　スキャナを替えても判定は揺れない ― でも例外はある</h2><p class="lead">同じスライドを3台で撮った場合のISUP一致は、TS 0.956、Virchow2 0.929、UNI 0.905と高く、ずれても隣のグレードへの1段ずれが中心でした。一方、グレースンスコアではUNIの平均が0.872まで下がります（出典欄の注意(2)参照）。</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <section><h2>第25話　専用モデルが勝った理由：消費電力は35分の1</h2><p class="lead">専用モデルは前立腺組織だけを深く学んだ分、汎用の基盤モデルより精度でも軽さでも有利でした。生検1件あたりの消費電力はTS 0.63 Whに対しUNI 6.74 Wh、Virchow2 22.09 Wh。一般的なデスクトップPCで動く軽さは、資源の限られた施設では大きな利点です。</p><img src="assets/m25.jpg" alt="第25話"></section>
+  <section><h2>第26話　小型スキャナの先にある道：置いて数分、運んで遠隔診断</h2><p class="lead">小型スキャナは既存のデジタル基盤なしに数分で設置でき、大投資の前に自施設のスライドでAIを検証できます。持ち運んで遠隔地の診断支援に使う道や、国境を越えた読影ネットワークの可能性も著者らは挙げています。</p><img src="assets/m26.jpg" alt="第26話"></section>
+  <section><h2>第27話　限界：ISUP 1は7枚だけ、スキャンは1か所、承認はまだ</h2><p class="lead">限界は、ISUPグレード1が7枚しかなく低悪性度と良性類似病変の見分けは検証不足なこと、スキャンがスウェーデンの1か所で行われ施設間の運用差を覆えていないこと、地域差・検査室差・生物学差を分離できないこと、そして検証したAIが規制承認のない研究用アルゴリズムであることです。</p><img src="assets/m27.jpg" alt="第27話"></section>
+  <section><h2>第28話　データは公開された：中東初の公開データセット</h2><p class="lead">339枚×3スキャナの1,017画像は、CC BYライセンスでBioImage Archive（S-BIAD2323）に公開されました。中東から出た初めての公開データセットとして、各地の追検証の土台になります。</p><img src="assets/m28.jpg" alt="第28話"></section>
+
+  <footer>
+    本ページは論文の内容を漫画で描き直した解説です。論文の原文・図版は掲載していません。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
