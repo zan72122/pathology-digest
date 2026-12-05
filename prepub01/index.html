@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スライドから予後を読む（発表前MVP第1作） ― ユーイング肉腫AI予後モデル（NIHグラント）</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .warn { background:#fff3f3; border:1.5px solid #c0392b; border-radius:10px; padding:12px 14px; font-size:14px; line-height:1.8; color:#7b1d12; margin:14px 0; font-weight:700; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #8a6d1a; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>スライドから予後を読む――まだ始まったばかりの挑戦</h1>
+  <p class="sub">発表前MVP第1作。題材は「論文」ではなく、2026年7月に始まったばかりのNIHグラント（米国国立がん研究所の探索的助成R21）です。ユーイング肉腫は小児の骨・軟部組織にできる希少で悪性度の高いがんで、集学的治療が進んでも患者の約40%が亡くなります。ところが今のリスク層別化は、年齢・腫瘍サイズ・転移の有無という3つの大まかな物差しだけ。組織像の細かな違いは拾えず、検証されたバイオマーカーも計算モデルもありません。そこでこの研究は、H&amp;Eスライドそのものから予後の情報を取り出そうとします。材料はChildren's Oncology Group（COG）が集めた転帰付きの全スライド画像900例超（世界最大と明記）。数百万枚の病理画像で事前学習した基盤モデルの埋め込みと、病理医が定義した定量的な組織学的特徴を重ねて生存予測モデルを作り（Aim 1）、モデルを固定したまま別の約100例（PCDC）で再学習なしに独立検証する（Aim 2）。全8話の短編MVPとして、一次記録で確認できる「狙いと設計」だけを描きました。</p>
+  <div class="warn">これは発表前・未査読の研究です。助成が採択され、研究が始まった段階であり、結果の数値はまだ存在しません。このページに性能や結論は一切書かれていません。</div>
+  <div class="src">
+    出典（一次記録）：NIH RePORTER, Project 1R21CA317725-01 "Developing an AI-Based Prognostic Model for Ewing Sarcoma Using Digital Pathology Images", <a href="https://reporter.nih.gov/project-details/11440620">reporter.nih.gov/project-details/11440620</a>（2026-12-06に全文を確認）。Contact PI: Patrick J. Leavey、Other PI: Ling Cai、UT Southwestern Medical Center（テキサス州ダラス）。助成機関はNational Cancer Institute、FY2026助成額は総額 $426,828（直接費 $257,125／間接費 $169,703）。研究期間は2026年7月2日〜2028年6月30日。一次記録のPublications／Outcomes欄は「該当情報なし」で、論文・結果はまだありません。注意点が3つあります。(1) 第3話は、初回生成が第1〜3話の3段合体画像になったため、その下段を切り出した版を採用しました。(2) 第4話の初回生成には指定外の0/1の数値グリッドが、第7話の初回生成には存在しないはずの生存曲線が描かれたため、どちらも数値・曲線なしの指定で作り直した版を採用しました。(3) 第6話の看板の団体名表記（Children's Oncology Group）には字間の小さな乱れがあります。第8話のクリップボード上の小さな棒グラフは値を伴わないチェックリストのアイコンです。
+  </div>
+
+  <section><h2>第1話　ユーイング肉腫：約40%が死亡する、小児の希少がん</h2><p class="lead">ユーイング肉腫は小児・思春期の骨と軟部組織にできる希少で悪性度の高いがんです。集学的治療の進歩にもかかわらず、患者の約40%がこの病気で亡くなる、と助成記録の要旨に明記されています。</p><img src="assets/p01.jpg" alt="第1話"></section>
+  <section><h2>第2話　今の物差しは3つだけ：年齢・腫瘍サイズ・転移</h2><p class="lead">現在のリスク層別化が頼るのは、年齢、腫瘍の大きさ、転移の有無という大まかな臨床因子です。これでは組織学的・生物学的な不均一性（細かな違い）は捉えられません。</p><img src="assets/p02.jpg" alt="第2話"></section>
+  <section><h2>第3話　検証された目印は、まだ無い</h2><p class="lead">治療を導く検証済みのバイオマーカーも計算モデルも現時点では存在せず、治療の強さを一人ひとりのリスクに合わせて調節することができません。これがこの研究の出発点です。</p><img src="assets/p03.jpg" alt="第3話"></section>
+  <section><h2>第4話　発想：H&amp;Eスライドそのものから予後の情報を取り出す</h2><p class="lead">AIとデジタル病理の進歩で、H&amp;E染色の全スライド画像（WSI）から定量的な予後情報を直接引き出すことが可能になってきました。普段の診断で作るスライドが、そのまま材料になります。</p><img src="assets/p04.jpg" alt="第4話"></section>
+  <section><h2>第5話　土台は「数百万枚で学んだ」基盤モデル</h2><p class="lead">病理基盤モデルは、数百万枚の病理画像で事前学習された大規模ニューラルネットワークです。症例数の少ない希少疾患でも頑健に特徴を抽出できることが、この設計の土台になっています。</p><img src="assets/p05.jpg" alt="第5話"></section>
+  <section><h2>第6話　材料は世界最大：転帰付き900例超（COG）</h2><p class="lead">Children's Oncology Group（COG）を通じて、転帰（その後どうなったか）が分かるユーイング肉腫のデジタル病理データセット900例超が集められました。要旨では「世界最大」と明記されています。希少がんでは、この「集める」こと自体が最初の関門です。</p><img src="assets/p06.jpg" alt="第6話"></section>
+  <section><h2>第7話　作り方（Aim 1＋Aim 2）：AIの埋め込み×病理医の特徴、そして固定して検証</h2><p class="lead">Aim 1では、COGのスライドで基盤モデルの埋め込みと、病理医が定義した定量的な組織学的特徴を組み合わせ、生存を予測するモデルと再現性のある画像バイオマーカーを探します。この「AIの目と病理医の目の融合」は小児腫瘍領域では初めての試みとされます。Aim 2では、モデルを固定（ロック）したまま再学習なしで、Pediatric Cancer Data Commons（PCDC）の約100例で独立検証します。全解析はTRIPOD-AIの報告ガイドラインに従います。なお、絵の中の秤の窓が空なのは意図的です――予測の成績はまだ存在しません。</p><img src="assets/p07.jpg" alt="第7話"></section>
+  <section><h2>第8話　これは「設計図」の段階：2026年開始、結果はまだ無い</h2><p class="lead">研究期間は2026年7月2日から2028年6月30日まで、FY2026の助成額は $426,828。成功すれば、組織像ベースの予後モデリングの実現可能性を示し、より大規模な検証研究の土台になる――それが計画です。結果欄はまだ白紙です。この研究が本当にスライドから予後を読めるのかは、これから出るデータが決めます。</p><img src="assets/p08.jpg" alt="第8話"></section>
+
+  <footer>
+    本ページは発表前の研究（NIHグラント記録）の内容を漫画で描き直した解説です。一次記録の原文は掲載していません。数字はすべて一次記録（NIH RePORTER）で確認した値です。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
