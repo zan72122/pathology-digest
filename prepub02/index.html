@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>夜中のドナー腎生検をAIが肩代わりできるか（発表前MVP第2作） ― 移植前生検AI支援読影AIPA（NIHグラント）</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .warn { background:#fff3f3; border:1.5px solid #c0392b; border-radius:10px; padding:12px 14px; font-size:14px; line-height:1.8; color:#7b1d12; margin:14px 0; font-weight:700; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #8a6d1a; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>夜中のドナー腎生検を、AIが肩代わりできるか</h1>
+  <p class="sub">発表前MVP第2作。題材は「論文」ではなく、実施中のNIHグラント（米国国立糖尿病・消化器・腎疾病研究所のR01）です。脳死ドナーから摘出された腎臓は、理想的とは言えないものを中心に40〜50%が使われずに廃棄され続けています。その廃棄の根拠の約40%は「生検でそう読めた」という所見です。移植前生検の専門家による読影は移植後の転帰とよく結びつくのに、臓器のオファーは真夜中に来ることが多く、経験豊富な腎移植病理医が24時間いる施設は多くありません。代役のオンコール一般病理医の読みは人によってぶれます。そこでこの研究は、自己教師あり学習HPLで組織パターンのアトラスを作り、AI支援読影「AIPA」を、4つの臓器調達機関（OPO）の生検画像10,000枚超で開発し、別の8つのOPOと国際コホートで外部検証しようとしています。全8話の短編MVPとして、一次記録で確認できる「狙いと設計」だけを描きました。</p>
+  <div class="warn">これは発表前・未査読の研究です。助成を受けて実施中の段階であり、結果の数値はまだ存在しません。このページに性能や結論は一切書かれていません。</div>
+  <div class="src">
+    出典（一次記録）：NIH RePORTER, Project R01DK138067 "Optimizing Preimplantation Kidney Transplant Biopsy Interpretation with Artificial Intelligence Assistance"、親レコード <a href="https://reporter.nih.gov/project-details/11181564">reporter.nih.gov/project-details/11181564</a>（5R01DK138067-02）と補足レコード <a href="https://reporter.nih.gov/project-details/11369502">reporter.nih.gov/project-details/11369502</a>（3R01DK138067-02S1）（2026-12-06に全文を確認）。Contact PI: Dorry L. Segev、Other PI: Morgan E. Grams／Aristotelis Tsirigos、New York University School of Medicine（ニューヨーク）。助成機関はNational Institute of Diabetes and Digestive and Kidney Diseases、研究期間は2024年9月5日〜2029年6月30日。FY2025助成額は親レコードで総額 $734,376（直接費 $433,260／間接費 $301,116）、補足レコードで $157,276。一次記録のPublications／Outcomes欄は両レコードとも「該当情報なし」で、論文・結果はまだありません。注意点が3つあります。(1) 第7話では、左右の施設の数（4つと8つ）を示すため、各建物に「OPO」の看板が繰り返し描かれています。(2) 第5話の判定札のチェック印は「使う方向の判定」を示す模式的なアイコンで、実測の成績ではありません。第8話は初回生成で比較カードに合否のような✓✗が入ったため、印のない空の判定札で作り直した版を採用しました。(3) 年間50,000個という摘出腎臓の規模感は一次記録の要旨にありますが、絵の中には数値ラベルとして描いていません（本文でのみ紹介）。
+  </div>
+
+  <section><h2>第1話　摘出された腎臓の40〜50%が、使われずに捨てられている</h2><p class="lead">脳死ドナーから摘出された「理想的とは言えない」腎臓は、40〜50%が廃棄され続けている、と助成記録の要旨に明記されています。廃棄された腎臓の多くは良い転帰をもたらし得たもので、移植を待つ患者の高い死亡を不必要に生んでいます。</p><img src="assets/p01.jpg" alt="第1話"></section>
+  <section><h2>第2話　分岐点は生検所見：廃棄の根拠の約40%</h2><p class="lead">その腎臓を使うか捨てるか――分岐点にあるのが移植前生検の読影です。生検所見は、廃棄の根拠の約40%として挙げられている、と要旨にあります。専門家の読影は臨床的特徴を超えて移植後転帰と強く相関するため、読みの質がそのまま臓器の運命を決めます。</p><img src="assets/p02.jpg" alt="第2話"></section>
+  <section><h2>第3話　専門家は夜中にいない</h2><p class="lead">臓器のオファーは真夜中に来ることが多いのに、多くの移植センターには経験豊富な腎移植病理医の24時間体制がありません。専門家の読影がリアルタイムに得られない――それが現場の実情です。</p><img src="assets/p03.jpg" alt="第3話"></section>
+  <section><h2>第4話　代役のオンコール読影は、読む人でぶれる</h2><p class="lead">代わりにオンコールの一般病理医が読みますが、その読影は信頼性が低く一貫性がない、と要旨は述べます。非専門家による読影は、不適切な廃棄のリスクを高めます。</p><img src="assets/p04.jpg" alt="第4話"></section>
+  <section><h2>第5話　発想：AI支援読影「AIPA」で専門家の読みをいつでも届ける</h2><p class="lead">仮説はこうです。現代のAI技術を使えば、信頼できる移植前生検の読影を、専門家がいない時間帯・施設にも普遍的に届けられ、廃棄を減らせるのではないか。臓器調達機関で生検のデジタル画像化が標準になりつつあることが、その土台です。この支援読影の仕組みはAIPAと名付けられています。</p><img src="assets/p05.jpg" alt="第5話"></section>
+  <section><h2>第6話　土台の技術HPL：ラベルなしで組織のパターンを自分で見つける</h2><p class="lead">中核の技術は、研究チームが開発した自己教師あり深層学習の枠組みHistomorphological Phenotype Learning（HPL）です。正解ラベルを付けなくても、大量の組織画像の中から組織病理学的なパターンの集まり（クラスター）をAI自身が見つけ出します。</p><img src="assets/p06.jpg" alt="第6話"></section>
+  <section><h2>第7話　材料と検証：4機関の1万枚超で作り、別の8機関＋海外で試す</h2><p class="lead">材料は、4つの臓器調達機関（OPO）から共有される生検画像10,000枚超。これで組織病理の包括的で偏りのないアトラスを作るのがAim 1です。Aim 2ではAIPAのモデルを開発し、別の8つのOPOの画像と国際コホートで外部検証して、オンコール病理医の読影（標準治療）や既存の腎生検スコアと比べ、移植後転帰との結びつきを見ます。</p><img src="assets/p07.jpg" alt="第7話"></section>
+  <section><h2>第8話　実装の合意作りまでが研究のうち。そして結果はまだ無い</h2><p class="lead">Aim 3は、関係者の態度を調べ、実装の促進因子と障壁を目録化して、AIPAを臨床へ入れる合意を作ることです。米国で移植候補として摘出される腎臓は年間50,000個――読みの改善が届く範囲は小さくありません。研究期間は2024年9月から2029年6月まで。結果欄はまだ白紙です。夜中の生検をAIが本当に肩代わりできるのかは、これから出るデータが決めます。</p><img src="assets/p08.jpg" alt="第8話"></section>
+
+  <footer>
+    本ページは発表前の研究（NIHグラント記録）の内容を漫画で描き直した解説です。一次記録の原文は掲載していません。数字はすべて一次記録（NIH RePORTER）で確認した値です。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
