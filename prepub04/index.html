@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>細胞診を「数える仕事」に変える（発表前MVP第4作） ― 子宮頸部細胞診の定量化AI「CytoLens」（medRxivプレプリント）</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .warn { background:#fff3f3; border:1.5px solid #c0392b; border-radius:10px; padding:12px 14px; font-size:14px; line-height:1.8; color:#7b1d12; margin:14px 0; font-weight:700; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #8a6d1a; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>細胞診を「数える仕事」に変える</h1>
+  <p class="sub">発表前MVP第4作。題材は査読前のプレプリント（medRxiv）です。子宮頸部細胞診のスクリーニングは、数千個の細胞を目で追い続ける仕事です。「CytoLens」はその仕事を、核を数える／核と細胞を切り分ける／N:C比を測る／Bethesdaカテゴリに分ける／異常候補に点数を付ける、という5つの「測れる作業」に分解したモジュール式の深層学習システムです。新しい患者は集めず、公開済みの細胞診画像データセット5つだけで組み立てと評価を行いました。核検出のF1は0.931、数えた核数は100視野中75視野で±1個以内、別のデータセットへ再学習なしで転用しても輪郭抽出は保たれ、N:C比は病変グレードと並行して階段状に上がりました。全9話の短編MVPとして、プレプリントで確認できる設計・実データ・弱点だけを描きました。</p>
+  <div class="warn">これは発表前・未査読の研究です。数字はすべてプレプリント（査読前原稿）に載っているプレリムデータであり、査読を経た確定した結論ではありません。臨床のスライドや患者で試した検証はまだありません。</div>
+  <div class="src">
+    出典（一次記録）：medRxiv プレプリント Lee K, Yoon RJ, Lee RS, Lee D. "CytoLens: a modular deep learning system for quantitative cervical cytology"、DOI <a href="https://doi.org/10.64898/2026.10.13.26365471">10.64898/2026.10.13.26365471</a>（2026年10月15日掲載、v1。2026-12-06に全文を確認）。注意点が4つあります。(1) 第8話のBethesda分類の正確度は、主モデル単独の0.943（166/176）を使いました。要旨にある「平均0.947」は3つの独立訓練モデルの平均値（範囲0.943–0.955）で、単独モデルの値ではありません。(2) 候補段階のメモにあった「セグメンテーションDice 核0.901／細胞0.847」という全体の単一値は、一次記録の本文・図注では確認できなかったため使わず（原稿のTable 2は取得できませんでした）、確認できた「両方ともDice 0.5以上が99.0%」と転用時の平均Diceを描きました。(3) 著者の所属機関は一次記録のHTML全文に記載がなく、確認できないため書いていません。(4) 評価はすべて公開データセットの上での後ろ向き解析で、スライド単位の診断精度、前向き・多施設検証、読影者との比較はまだ行われていません。コードは公開リポジトリではなく、著者への要請で提供される形です。
+  </div>
+
+  <section><h2>第1話　細胞診は「目で追う仕事」――数える・測るに分解できるか</h2><p class="lead">細胞診スクリーニングの負荷は、膨大な細胞を目で追い、異常らしいものを拾い上げることにあります。CytoLensの発想は、その仕事を「数える」「切り分ける」「測る」「分ける」「点数を付ける」という、答え合わせのできる小さな測定作業に分解することです。</p><img src="assets/p01.jpg" alt="第1話"></section>
+  <section><h2>第2話　材料は患者ではなく、5つの公開データセット</h2><p class="lead">新しい患者は1人も集めていません。材料は公開済みの画像データセット5つ（Cx22、SIPaKMeD、Herlev、CCCID、RIVA）で、混ぜ合わせず、1つのデータセットが1つの測定モジュールに対応します。評価はグループが重ならない分割で行われました。</p><img src="assets/p02.jpg" alt="第2話"></section>
+  <section><h2>第3話　核検出：100視野で核1,296個中1,195個が一致、F1 0.931</h2><p class="lead">最初のモジュールは核に点を打つ検出器です。テスト100視野では、参照となる核1,296個に対して検出1,270個、一致1,195個。precision 0.941、recall 0.922、F1 0.931でした。</p><img src="assets/p03.jpg" alt="第3話"></section>
+  <section><h2>第4話　数える精度：100視野中75視野が±1個以内</h2><p class="lead">検出を「数える仕事」として見ると、100視野のうち42視野で個数が完全一致、75視野が±1個以内、93%が±2個以内に収まり、誤差の平均は1視野あたり1.06個でした。細胞質が大きく重なる難しい視野の層でもF1は0.926を保ちました。</p><img src="assets/p04.jpg" alt="第4話"></section>
+  <section><h2>第5話　切り分け：点1つから核と細胞全体の2枚のマスク</h2><p class="lead">次のモジュールは、核の点を合図に、核だけの輪郭と細胞全体の輪郭の2枚のマスクを描きます。テスト667細胞では、核と細胞全体の両方でDice 0.5以上が99.0%、両方0.7以上でも94.8%でした。この「切り分け」が、次の「測る」を可能にします。</p><img src="assets/p05.jpg" alt="第5話"></section>
+  <section><h2>第6話　再学習なしの転用：別のデータセットHerlevでもDice 0.856</h2><p class="lead">SIPaKMeDで訓練したモデルを、一切再学習せずに別のデータセットHerlevの917細胞へそのまま当てました。平均Diceは核0.878、細胞全体0.834、ペア0.856。以前の版（ペア0.779）から改善し、「別の出どころの画像でも測れる」ことの最初の証拠になっています。</p><img src="assets/p06.jpg" alt="第6話"></section>
+  <section><h2>第7話　N:C比：グレードが上がるほど核の割合が階段状に増える</h2><p class="lead">2枚のマスクの面積比がN:C比です。モデルが測ったN:C比の中央値は、扁平上皮系6クラスの軽い方から重い方へ 0.017、0.048、0.260、0.381、0.468、0.583 と階段状に増え、参照値の並びと一致しました。グレードとの相関はモデル0.832で、参照値そのものの0.837とほぼ同じです。「核が大きい」という目視の印象が、そのまま測れる量になっています。</p><img src="assets/p07.jpg" alt="第7話"></section>
+  <section><h2>第8話　Bethesda 4分類：176スタックで主モデル正確度0.943</h2><p class="lead">分類モジュールは、11枚の焦点面を重ねたスタックを読み、Bethesdaの4カテゴリに分けます。テスト176スタックで主モデルの正確度は0.943（166/176）。内訳はNILM 84/89、LSIL 23/24、HSIL 21/23、SCC/other 38/40で、カテゴリ別のAUROCは0.991〜0.997でした。17細分類まで分けると正確度は0.850（3モデル平均）まで下がります。</p><img src="assets/p08.jpg" alt="第8話"></section>
+  <section><h2>第9話　弱点と留保：8分類は0.514、スライド診断はまだ無い、そして未査読</h2><p class="lead">異常候補への点数付け（RIVA、候補1,996件）はAUROC 0.865とまずまずですが、8カテゴリへの分類となると正確度は0.514にとどまり、AGCは40件中1件しか当てられていません。そもそも評価は公開データの後ろ向き解析だけで、スライド単位の診断、前向き・多施設の検証、読影者研究はまだありません。そして何より、これは査読前のプレプリントです。数字が査読でどう変わるかは、まだ分かりません。</p><img src="assets/p09.jpg" alt="第9話"></section>
+
+  <footer>
+    本ページは発表前の研究（medRxivプレプリント）の内容を漫画で描き直した解説です。一次記録の原文・図は掲載していません。数字はすべて一次記録（medRxivプレプリント全文）で確認した値です。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
