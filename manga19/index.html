@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>切った端まで読めるか ― モーズ手術の凍結切片で基底細胞癌の検出と切片の完全性を同時に判定するAI</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>切った端まで読めるか</h1>
+  <p class="sub">モーズ手術は、腫瘍を切っては凍結切片で断端を確認し、残っていればまた切る、という輪を手術中に回す治療です。その成否は2つにかかっています。腫瘍そのものを見つけられること、そして、切片が欠けていないこと——欠けた切片では「腫瘍なし」が信用できません。シンガポール総合病院の研究チームは、2017〜2025年にモーズ手術を受けた基底細胞癌130人の凍結切片スライド734枚から、この2つを同時に判定するAIを作りました（JAAD International, 2026）。腫瘍検出はタイル単位で正確度0.993・感度0.915・特異度0.996と優秀でした。一方、切片の完全性は、不完全な切片を94.8%捉えるのに、「完全」と太鼓判を押す側の特異度は0.524にとどまりました。論文の原文・図は掲載せず、内容を漫画として描き直したものです。数字はすべて論文で確認した値です。</p>
+  <div class="src">
+    出典：Loo LY, Luo W-B, Lam IH-K, et al. Development and validation of an artificial intelligence model for basal cell carcinoma detection and section completeness assessment in Mohs micrographic surgery in an Asian cohort. <i>JAAD Int</i> 2026;29:15-24. DOI: <a href="https://doi.org/10.1016/j.jdin.2026.08.010">10.1016/j.jdin.2026.08.010</a>（オープンアクセス CC BY 4.0 の出版社版全文で確認。SingHealth倫理審査 CIRB 2020/2036・同意免除。資金は AI Singapore（AI SG 100E4I）と SingHealth Duke-NUS の基金、利益相反は申告なし）。注意点が4つあります。(1) 完全性の判定では、論文の定義どおり「不完全」が見つける側（陽性）です。第22・23話の感度0.948は「不完全を不完全と捉えた割合」を指します。(2) 第20話の偽陽性の内訳は、偽陽性483枚そのものではなく、見直し用に患者層別で抽出した100枚の内訳です。(3) 検出の陽性割合は本文（開発3.77%・試験3.39%）と表の丸め（3.8%・3.4%）がわずかに異なります。本ページでは表の実数を使いました。(4) 第14話の陽性42,997枚・陰性1,110,147枚と第21話の偽陽性領域336個は、絵では割合と枠の分布で表し、数値はリード文に明記しました。第24話の完全性の確率表示は数値のない目盛りゲージで模式的に描いています。
+  </div>
+<section><h2>第1話　第1話 増え続ける基底細胞癌</h2><p class="lead">基底細胞癌は年4〜8%ずつ増えています。顔のような目立つ場所にできやすく、取り残しは許されません。</p><img src="assets/m01.jpg" alt="第1話"></section>
+<section><h2>第2話　第2話 モーズ手術の輪</h2><p class="lead">切除→凍結→薄切→染色→顕微鏡で断端確認→必要なら追加切除。この輪を手術中に何度も回すのがモーズ手術です。</p><img src="assets/m02.jpg" alt="第2話"></section>
+<section><h2>第3話　第3話 欠けた切片では「陰性」と言えない</h2><p class="lead">表皮が欠け、穴が開いた切片では、その向こうに腫瘍が隠れていても見えません。完全性は断端評価の前提です。</p><img src="assets/m03.jpg" alt="第3話"></section>
+<section><h2>第4話　第4話 空だった棚</h2><p class="lead">先行AIは腫瘍検出ばかりで、切片の完全性を定量した研究は無く、アジア人コホートの研究もありませんでした。</p><img src="assets/m04.jpg" alt="第4話"></section>
+<section><h2>第5話　第5話 130人・2つの課題</h2><p class="lead">シンガポール総合病院の後ろ向き研究。2017〜2025年のモーズ手術130人で、検出と完全性の2課題に挑みます（倫理審査2020/2036）。</p><img src="assets/m05.jpg" alt="第5話"></section>
+<section><h2>第6話　第6話 必要な標本数の計算</h2><p class="lead">先行AUCから目標を置き、検出力90%で必要数を逆算すると、検出306切片・完全性289切片でした。</p><img src="assets/m06.jpg" alt="第6話"></section>
+<section><h2>第7話　第7話 130人の姿</h2><p class="lead">平均72.8歳（34〜96歳）、男女ちょうど半々、中国系が90.0%を占めるコホートです。</p><img src="assets/m07.jpg" alt="第7話"></section>
+<section><h2>第8話　第8話 場所は顔に集中</h2><p class="lead">鼻44.6%、頬21.5%、眼周囲9.2%。高リスク部位が大半で、モーズ手術が選ばれる理由そのものです。</p><img src="assets/m08.jpg" alt="第8話"></section>
+<section><h2>第9話　第9話 組織型は結節型が95.4%</h2><p class="lead">浸潤型は5例（3.8%）だけ。希少型の少なさは後で限界として効いてきます。</p><img src="assets/m09.jpg" alt="第9話"></section>
+<section><h2>第10話　第10話 734枚を40倍でスキャン</h2><p class="lead">1人平均6枚のスライドを0.25μm/ピクセルでデジタル化し、匿名化してから解析します。</p><img src="assets/m10.jpg" alt="第10話"></section>
+<section><h2>第11話　第11話 正解は2人で描き、3人目が裁く</h2><p class="lead">皮膚病理医2人が腫瘍の輪郭を描き、毛包・汗管・脂腺にも印を付け、食い違いは3人目が解きました。</p><img src="assets/m11.jpg" alt="第11話"></section>
+<section><h2>第12話　第12話 「完全」の物差し</h2><p class="lead">表皮の欠け・折れ10%未満、穴は面積5%未満かつ1.5mm未満。3条件を満たして初めて「完全」です。</p><img src="assets/m12.jpg" alt="第12話"></section>
+<section><h2>第13話　第13話 ふるいで外れた標本</h2><p class="lead">ピント不良66枚を検出用から、キュレット標本112枚を完全性用から外し、668枚と622枚が残りました。</p><img src="assets/m13.jpg" alt="第13話"></section>
+<section><h2>第14話　第14話 タイル115万枚、陽性は3.7%</h2><p class="lead">切片1,540個を224×224ピクセルのタイルに切り分けると1,153,144枚。腫瘍陽性は42,997枚（3.7%）だけという偏りです。</p><img src="assets/m14.jpg" alt="第14話"></section>
+<section><h2>第15話　第15話 患者単位で分ける</h2><p class="lead">同じ患者のタイルが学習と試験にまたがらないよう、患者単位で分けました。試験は13人・タイル124,619枚・切片155個です。</p><img src="assets/m15.jpg" alt="第15話"></section>
+<section><h2>第16話　第16話 AIの中身</h2><p class="lead">背骨はConvNeXt-Tiny、DINOv3の自己教師あり事前学習を使い、回転・色の揺らし・ぼかし等の拡張で訓練しました。</p><img src="assets/m16.jpg" alt="第16話"></section>
+<section><h2>第17話　第17話 採点の約束事</h2><p class="lead">境目は確率0.5。信頼区間は患者単位で10,000回引き直し、偽陽性100枚は人が見直し、領域単位の評価も行いました。</p><img src="assets/m17.jpg" alt="第17話"></section>
+<section><h2>第18話　第18話 検出の混同行列</h2><p class="lead">試験タイル124,619枚で、偽陽性483枚・偽陰性360枚。残りは正しく仕分けられました。</p><img src="assets/m18.jpg" alt="第18話"></section>
+<section><h2>第19話　第19話 検出の成績</h2><p class="lead">正確度0.993、感度0.915、特異度0.996。PR曲線のAUC 0.957は、当て推量の基準0.034を大きく上回ります。</p><img src="assets/m19.jpg" alt="第19話"></section>
+<section><h2>第20話　第20話 偽陽性の正体</h2><p class="lead">見直した100枚では、炎症37%、線維と角質35%、紛らわしい正常構造26%、アーチファクトは2%だけでした。</p><img src="assets/m20.jpg" alt="第20話"></section>
+<section><h2>第21話　第21話 領域で見ても感度0.910</h2><p class="lead">臨床で見る「領域」単位でも感度は保たれ、偽陽性の領域は1切片あたり平均2.17個でした。</p><img src="assets/m21.jpg" alt="第21話"></section>
+<section><h2>第22話　第22話 完全性の混同行列</h2><p class="lead">こちらでは「不完全」が見つける側。不完全を「完全」と誤ったのは155切片中7個で、誤った安心は5.2%でした。</p><img src="assets/m22.jpg" alt="第22話"></section>
+<section><h2>第23話　第23話 完全性の成績——弱点は特異度</h2><p class="lead">不完全の検出感度は0.948と高い一方、「完全」側の特異度は0.524（信頼区間0.250〜0.857）にとどまりました。</p><img src="assets/m23.jpg" alt="第23話"></section>
+<section><h2>第24話　第24話 限界と結論</h2><p class="lead">単施設で、希少型は少なく、人との直接比較も外部検証もまだ。それでも、完全性を確率で出す仕組みは術中判断への初めての一歩です。人の最終確認は必須です。</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <footer>漫画で読む最新論文 第19号。論文の原文・図は掲載していません。数字はすべて論文の一次全文で確認した値です。<br><a href="../">一覧へ戻る</a></footer>
+</main>
+</body>
+</html>
