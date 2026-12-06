@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEを見た瞬間に免疫染色パネルが発注される（発表前MVP第3作） ― リンパ腫IHCトリアージAI「HATS」（medRxivプレプリント）</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .warn { background:#fff3f3; border:1.5px solid #c0392b; border-radius:10px; padding:12px 14px; font-size:14px; line-height:1.8; color:#7b1d12; margin:14px 0; font-weight:700; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #8a6d1a; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>HEを見た瞬間に、免疫染色パネルが発注される</h1>
+  <p class="sub">発表前MVP第3作。題材は査読前のプレプリント（medRxiv）です。リンパ腫の診断では、病理医がH&amp;Eを見てから免疫染色のパネルを選んで発注するのが通常の流れです。メモリアル・スローン・ケタリングがんセンターのチームが作った「HATS」は、その発注判断をスライドがスキャンされた瞬間に前倒しします。凍結した病理基盤モデルで4,996枚のスライドを読み、10種のリンパ腫への確率を出し、上位の予測に対応する施設のIHCパネル3種のどれかを自動で発注する設計です。分類精度は83.8%でも、行き先が3パネルしかないためパネル精度は92.0%まで上がります。全9話の短編MVPとして、プレプリントで確認できる設計・実データ・弱点だけを描きました。</p>
+  <div class="warn">これは発表前・未査読の研究です。数字はすべてプレプリント（査読前原稿）に載っているプレリムデータであり、査読を経た確定した結論ではありません。</div>
+  <div class="src">
+    出典（一次記録）：medRxiv プレプリント Safa I, Hazoglu M, Galera P, Vanderbilt C, Kamali A, Goldgof G, Veeraraghavan H, Jiang J, Ardon O, Geneslaw L, Li A, Zhu M-L, Dogan A. "Harnessing Pathology Foundation Models to Accelerate Lymphoma Diagnosis Through Automated Immunohistochemistry Triage"、DOI <a href="https://doi.org/10.64898/2026.08.11.26360085">10.64898/2026.08.11.26360085</a>（2026年8月13日掲載、v2。Memorial Sloan Kettering Cancer Center、2026-12-06に全文を確認）。注意点が4つあります。(1) 第7話のリーダー研究は、普段は病歴・フローサイトメトリー・免疫染色も使う病理医を「H&amp;E形態のみ」に制限した条件での比較で、診断そのものの優劣ではありません。数値は図キャプションの精密値（HATS 84.7%／病理医 65.3%）を使い、要旨の丸め値（85%／65%）とは併記しません。(2) 第6話で染色名を描いたのは、原稿の図に構成が明記されていた高悪性度B細胞パネルだけです。低悪性度B細胞パネルと疾患特異的パネルの染色構成は補足表が一次記録で取得できず未検証のため、絵にも本文にも書いていません。(3) 第8話の連続臨床検証について、候補段階の二次メモにあった「647 WSI」という数字は一次記録で確認できなかったため使わず、一次記録の「223症例・608 WSI」を本文に採用しました（絵の中の数値ラベルは症例数だけです）。(4) 検証はすべて同じ施設（MSKCC）のデータで、外部施設での検証はまだありません。コードはGitHub、モデルチェックポイントはHuggingFaceで公開されていますが、臨床データとスライド画像は患者プライバシーのため非公開です。
+  </div>
+
+  <section><h2>第1話　発注は「HEを見た瞬間」に前倒しできるか</h2><p class="lead">リンパ腫の免疫染色は、病理医がH&amp;Eを見てからパネルを選ぶため、発注までに待ち時間が生まれます。スキャン直後にAIがパネルを発注できれば、その待ちを消せるのではないか――それがこの研究の出発点です。</p><img src="assets/p01.jpg" alt="第1話"></section>
+  <section><h2>第2話　材料：リンパ腫10種、4,996枚・1,607人</h2><p class="lead">学習と評価に使ったのは、10カテゴリのリンパ腫のスライド4,996枚（1,607人分）。内訳はFL 1,341枚、DLBCL 1,320枚、PCN 537枚、MZL 511枚、MCL 391枚、CHL 324枚、CLL 266枚、ALCL 127枚、AITL 111枚、BL 68枚と、多い型に厚く希少な型に薄い構成です。患者単位で学習70%・検証15%・テスト15%に分け、10回の独立した学習で評価しています。</p><img src="assets/p02.jpg" alt="第2話"></section>
+  <section><h2>第3話　仕組み：凍らした基盤モデル＋注意機構で10種の確率を出す</h2><p class="lead">スライドを20倍のパッチに切り分け、病理基盤モデルは重みを凍結したまま特徴抽出だけに使います。学習するのは、重要なパッチに重みを付けて集める注意機構MILの分類器だけ。土台の巨大モデルを作り直さないので、小さな計算資源でも組み立てられる設計です。</p><img src="assets/p03.jpg" alt="第3話"></section>
+  <section><h2>第4話　基盤モデル7種の品定め：最良はH-optimus-0、アンサンブルでも伸びない</h2><p class="lead">病理基盤モデル7種を同じ条件で比べると、症例単位精度はH-optimus-0の83.8%が最良で、Virchow2 79.3%、UNI v2 77.6%と続きます。最良の3種を束ねたアンサンブルでも83.9%とほぼ変わらず、「良い土台を1つ選ぶ」ことが効くタイプの課題でした。</p><img src="assets/p04.jpg" alt="第4話"></section>
+  <section><h2>第5話　成績：分類83.8%、パネル選びは92.0%</h2><p class="lead">保持テストセットでの成績は、症例単位精度83.8%（±1.5%）、マクロROC-AUC 0.962、IHCパネル精度92.0%（±1.8%）。分類そのものよりパネル選びの方が当たるのは、第6話のとおり行き先が3パネルしかないからです。正解は上位2候補内に92.4%、上位3候補内に96.1%含まれていました。</p><img src="assets/p05.jpg" alt="第5話"></section>
+  <section><h2>第6話　行き先は3つのパネルだけ：だから分類より当たりやすい</h2><p class="lead">HATSの予測は、施設のIHCパネル3種への振り分けに変換されます。高悪性度B細胞パネル（DLBCL・FL・BL用。図に明記の染色はCD20、CD3、CD10、BCL2、BCL6、MUM1、MYC、CD21、CD23、Ki67）、低悪性度B細胞パネル（CLL・MCL・MZL用）、疾患特異的パネル（CHL・AITL・ALCL・PCN用）。亜型別のパネル精度はFL 99.5%、DLBCL 94.6%など高い一方、AITL 49.8%、ALCL 50.5%と弱い型もあります。余分な染色が混じっても病理医のレビューで臨床判断の前に止められ、不足すれば後から追加発注できる――という安全側の前提で設計されています。</p><img src="assets/p06.jpg" alt="第6話"></section>
+  <section><h2>第7話　形態だけの目隠し対決：HATS 84.7% vs 病理医 65.3%</h2><p class="lead">盲検リーダー研究では、病歴・フローサイトメトリー・免疫染色をすべて伏せ、H&amp;Eスライド118枚（90症例）の6分類を、病理医の独立評価137件と比べました。結果はHATS 84.7%対病理医65.3%。ただしこれは「普段は他の情報も使う病理医を形態だけに制限した」条件でのトリアージ対決で、最終診断の優劣ではありません（出典欄参照）。</p><img src="assets/p07.jpg" alt="第7話"></section>
+  <section><h2>第8話　実臨床の連続230例：十分72.6%、でも誤りも9%</h2><p class="lead">同じ施設の血液病理サービスで5か月間、連続230症例にそのまま適用しました。組織の乏しい7症例は自動判定から外して人手レビューへ回し、残り223症例（608 WSI）で専門病理医が判定したところ、発注されたパネルで十分だったのは72.6%（162例）、部分的に十分が18.4%（41例）、誤ったパネルが9%（20例）。診断が既知の130症例に限るとパネル精度は82%（106/130）でした。</p><img src="assets/p08.jpg" alt="第8話"></section>
+  <section><h2>第9話　弱点と留保：10種の外は苦手、T細胞系が半分、そして未査読</h2><p class="lead">最大の弱点は「閉じた10種」です。実臨床の連続症例で10カテゴリに入ったのは59%だけで、外れた症例ではパネルが不足しがちでした。誤ったパネルの約半数はT細胞系（AITL・ALCL）で、この2種とBLは精度が60%を下回ります。検証は1施設のみで、発注パネルの慣行は施設ごとに違うため、導入時には自施設での較正が要ると著者らも書いています。そして何より、これは査読前のプレプリントです。数字が査読でどう変わるかは、まだ分かりません。</p><img src="assets/p09.jpg" alt="第9話"></section>
+
+  <footer>
+    本ページは発表前の研究（medRxivプレプリント）の内容を漫画で描き直した解説です。一次記録の原文・図は掲載していません。数字はすべて一次記録（medRxivプレプリント全文）で確認した値です。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
