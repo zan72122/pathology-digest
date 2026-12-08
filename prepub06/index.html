@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hスコアを目視から卒業させる（発表前MVP第6作） ― 免疫染色の自動定量「MEL」（medRxivプレプリント）</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .warn { background:#fff3f3; border:1.5px solid #c0392b; border-radius:10px; padding:12px 14px; font-size:14px; line-height:1.8; color:#7b1d12; margin:14px 0; font-weight:700; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #8a6d1a; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hスコアを目視から卒業させる</h1>
+  <p class="sub">発表前MVP第6作。題材は査読前のプレプリント（medRxiv）です。免疫染色のHスコアは、病理医が「染まりの強さ×陽性細胞の割合」を目で見積もる半定量の物差しで、読み手によっても同じ読み手の中でも揺れます。この研究は、腫瘍の領域だけを取り出し、染料DABの平均の濃さを腫瘍面積で重み付けして1つの連続した数字にする自動定量「MEL」を、無料の画像ソフトFijiのオープンソースのプラグインとして作りました。肺腺癌128人（最終解析96人）のBRCA1・GLUT1・QKIで試すと、MELと目視Hスコアの相関は全マーカーで0.61〜0.69、染色バッチの補正でGLUT1は0.391から0.623へ改善し、予後の分かれ方も目視とほぼ並びました。全9話の短編MVPとして、プレプリントで確認できる仕組み・実データ・弱点だけを描きました。</p>
+  <div class="warn">これは発表前・未査読の研究です。数字はすべてプレプリント（査読前原稿）に載っているプレリムデータであり、査読を経た確定した結論ではありません。単施設・後ろ向き・組織マイクロアレイ（研究用の材料）での結果で、独立した外部コホートでの検証はまだこれからです。</div>
+  <div class="src">
+    出典（一次記録）：medRxiv プレプリント Carraro F, Sangüesa M, Irisarri A, Orive D, Sainz C, Arganda-Carreras I, Calvo A, Montuenga LM, Ortiz de Solórzano C, Ariz M, et al. "Development and Validation of an Automated Image-Based Method for Prognostic Stratification in Lung Adenocarcinoma using Immunohistochemical Markers"、DOI <a href="https://doi.org/10.64898/2026.10.22.26366204">10.64898/2026.10.22.26366204</a>（2026年10月26日掲載。ナバラ州立大学／ナバラ大学クリニック、スペイン・パンプローナ。2026-12-09に全文を確認）。注意点が3つあります。(1) 解析対象の人数は、方法の記述では「3マーカー全ての目視Hスコアがあり、各マーカーで評価できるコアがある96人」ですが、臨床背景の表（Table 1）の百分率は89人を分母に計算されており、96と89の食い違いはプレプリントの中で説明されていません。そのため、この表の病期・性別などの内訳は絵にも本文にも使っていません。(2) 分割精度の要旨の範囲「Dice 0.69〜0.99」は背景・腫瘍・間質についてのもので、免疫浸潤は0.171と大きく下回ります（第5話で明示）。(3) MELとの相関の相手は目視Hスコアそのものであり、タンパク量の真値との一致ではありません。コードは公開されています（TSSプラグインとMEL定量パイプライン、いずれもGitHub）。
+  </div>
+
+  <section><h2>第1話　目視の物差しの弱点：Hスコアは読み手で揺れる</h2><p class="lead">Hスコアは「染まりの強さ」と「陽性細胞の割合」を掛け合わせた半定量スコアです。手間がかかるうえ、読み手の間でも、同じ読み手が別の日に読んでも、目盛りが揺れることが知られています。この揺れが、大規模な研究や多施設の比較では効いてきます。</p><img src="assets/p01.jpg" alt="第1話"></section>
+  <section><h2>第2話　MELの発想：腫瘍だけを取り出し、面積で重み付けして測る</h2><p class="lead">MEL（Marker Expression Level）は、まず画像から腫瘍の領域だけを切り出し、その中のDAB染色の平均の濃さを、患者の持つコアごとに腫瘍面積で重み付けして平均した連続値です。道具は無料の画像解析ソフトFiji上で動くオープンソースのプラグインで、誰でも同じ手順を再現できます。</p><img src="assets/p02.jpg" alt="第2話"></section>
+  <section><h2>第3話　材料：肺腺癌128人から96人、3つのマーカー</h2><p class="lead">出発点は、スペイン・ナバラ大学クリニックで手術された肺腺癌128人（病期I〜III）。各マーカーで評価できる組織マイクロアレイ（TMA）のコアがあり、3マーカー全ての目視Hスコアがそろった96人が最終解析対象です。マーカーは、以前に同じグループが検証した予後シグネチャを作る3つ——核に染まるBRCA1、膜に染まるGLUT1、核と細胞質に染まるQKIです。</p><img src="assets/p03.jpg" alt="第3話"></section>
+  <section><h2>第4話　まず組織を4つに分ける：タイル単位の機械学習と、正解60枚</h2><p class="lead">定量の前に、組織を背景・腫瘍・間質・免疫浸潤の4領域に分けます。方法はスーパーピクセルという小さなタイル単位で分類する機械学習（TSSプラグイン）です。正解の塗り分けは専門の読み手3人の合意で、マーカーごとに20枚、合計60枚が用意され、1枚ずつ抜いて試す交差検証で性能が測られました。</p><img src="assets/p04.jpg" alt="第4話"></section>
+  <section><h2>第5話　分割の成績：背景0.986、腫瘍0.694——でも免疫浸潤は0.171</h2><p class="lead">領域の一致度（Dice）は背景0.986、腫瘍0.694、間質0.698と、定量に使う腫瘍の切り出しは実用域でした。一方、免疫浸潤は0.171と低いままです。理由は、免疫浸潤が組織面積のわずか3.83%しかなく、小さくバラバラに散る形だからで、中くらいの大きさの塊に限れば61.2%は捉えられていました。要旨の「0.69〜0.99」という範囲に、この弱点は含まれていません。</p><img src="assets/p05.jpg" alt="第5話"></section>
+  <section><h2>第6話　染まり方は場所ごとに別々に測る：核・細胞質・膜</h2><p class="lead">MELは染まる場所ごとに測り方を変えます。核のBRCA1は核だけを切り出して中の濃さを測り、細胞質のQKIは核を取り除いた残りで測ります。いちばん難しい膜のGLUT1は、核を「種」にして領域を広げ、その境界線を少し太らせて膜とみなして測るという専用の手順です。1つの方法で核・細胞質・膜の全部を測れることが、この道具の売りです。</p><img src="assets/p06.jpg" alt="第6話"></section>
+  <section><h2>第7話　染色のバッチ差という落とし穴：GLUT1のばらつき0.30</h2><p class="lead">6枚のTMAは、前半3枚と後半3枚が別の機会に染められていて、特にGLUT1ではバッチによる濃さのずれがありました。TMA間のばらつきの指標（変動係数）はGLUT1で0.30、BRCA1で0.18、QKIで0.20。興味深いことに、目視のHスコアにはこのずれが見えず、著者らは「読み手がバッチごとに無意識に基準を寄せていたのではないか」と考えています。機械の数字だからこそ見えた技術的なずれで、補正はGLUT1だけにかけられました。</p><img src="assets/p07.jpg" alt="第7話"></section>
+  <section><h2>第8話　目視との突き合わせ：相関0.61〜0.69、補正で0.391→0.623</h2><p class="lead">MELと目視Hスコアの相関（Spearman）は、BRCA1（核）0.690、QKI（核）0.623、QKI（細胞質）0.612、GLUT1（膜）0.623で、すべてp&lt;0.001でした。GLUT1は、バッチ補正の前は0.391しかなく、補正によって0.623まで上がっています。ただし、突き合わせの相手は目視Hスコアそのもので、「タンパクの本当の量」と合っているかは別の話です。</p><img src="assets/p08.jpg" alt="第8話"></section>
+  <section><h2>第9話　予後でも目視と並んだ——ただし発表前・外部検証はこれから</h2><p class="lead">3マーカーの値と病期を合わせた総合予後指標（CPI）を中央で2群に分け、60か月追跡すると、無病生存のハザード比は自動定量4.43・目視4.24、全生存は自動5.12・目視6.35、C統計量は自動0.70〜0.74・目視0.71〜0.75と、ほぼ並びました。ただしこれは単施設・後ろ向きで、材料は日常診療のスライドではなく研究用のTMAです。著者ら自身が、大きな独立コホートと他施設での検証を今後の課題としています。そして何より、これは査読前のプレプリントです。</p><img src="assets/p09.jpg" alt="第9話"></section>
+
+  <footer>
+    本ページは発表前の研究（medRxivプレプリント）の内容を漫画で描き直した解説です。一次記録の原文・図は掲載していません。数字はすべて一次記録（medRxivプレプリント全文）で確認した値です。漫画の画像はChatGPTで生成しました。
+  </footer>
+</main>
+</body>
+</html>
