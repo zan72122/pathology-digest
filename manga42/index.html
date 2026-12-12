@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スキャン画像の「合格」は誰が決めるのか ― WSI品質判定の観察者間一致（60枚×3スキャナ×12人）</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>スキャン画像の「合格」は誰が決めるのか</h1>
+  <p class="sub">全スライド画像（WSI）が診断に使える品質かどうかは、再スキャンするかどうかを決める毎日の関門です。メモリアル・スローン・ケタリングがんセンターで、検証用スライド60枚を3台のスキャナで撮った180枚を、画像技術者・フェロー・アテンディング病理医の各4人（計12人）が合格・不合格だけで判定すると、同じ集団の中の一致κはほぼ全ての組み合わせで弱い（0.21〜0.4）か非常に弱く（0.2未満）、集団を越えたκはスキャナごとに0.277・0.190・0.073でした。厳しさは技術者が最も強く、集団ごとに「一番良いスキャナ」の順位まで入れ替わりました。デジタル病理×WSI品質管理の検証です（Archives of Pathology &amp; Laboratory Medicine, 2026）。</p>
+  <div class="src">出典：Samueli B, Al-Ahmadie H, Baine M, Pulitzer M, Rosenblum M, Alvi E, Mehrotra H, Pujadas E, Carlucci D, Gelfant K, Manzo A, Spencer J, Stetsyk J, Dreiher J, Reuter V, Hameed M, Ardon O. Interobserver Reliability Across Whole Slide Imaging Systems. <i>Arch Pathol Lab Med</i> 2026. DOI: <a href="https://doi.org/10.5858/arpa.2025-0449-OA">10.5858/arpa.2025-0449-OA</a>（PMCで公開された著者原稿の全文で確認。メモリアル・スローン・ケタリングがんセンターを中心とする研究）。注意点が5つあります。(1) κは正解との正確度ではなく、読み手同士の一致です。この研究には合格・不合格の真値は存在しません。(2) 背景値・引用値は本研究の結果ではありません：第2話のCAP指針（60枚＋20枚）、第3話のスキャン後レビュー10〜20%、第22話のメーカーのエラー率1〜3%は、論文が引用・紹介する値です。(3) 低いκの一部は、合格率が高い集団では偶然の一致が増えてκが下がる仕組み（特にアテンディングで一致率95.0%でもκ −0.006となった例）で説明できます。(4) 論文内に表記ゆれがあります：Table 1のアテンディング・NanoZoomerの「全員不合格」行は「0件（3%）」と印字され整合しないため絵では使っていません。本文には「4台のスキャナ」という記述がありますが、スキャナは3台であり絵では使いませんでした。(5) 第8話の経験年数は本の積み重ねの高さによる模式表示で、年数のラベルはありません。第17話の79%は著者らが本文で示した値（47/60件）です。画像はすべて本人のChatGPTで作られたもので、他の作図ツールは使っていません。全話を自分で目視し、数値ラベルが台本どおりで指定外の数値・表・白板・対談がないことを確認しました（作り直しなし）。</div>
+<section><h2>第1話　問題</h2><p class="lead">全スライド画像WSIは診断とAI開発に使える品質でなければならず、足りなければ再スキャンする。だが「足りる」とは何かを示すデータがほとんどない</p><img src="assets/m01.jpg" alt="第1話"></section>
+<section><h2>第2話　物差しの現状</h2><p class="lead">CAPの指針（論文が引用）では、1つの用途につき60枚をガラスと比べて検証し、用途が増えるごとに20枚を追加するとされる</p><img src="assets/m02.jpg" alt="第2話"></section>
+<section><h2>第3話　現場の品質管理</h2><p class="lead">メモリアル・スローン・ケタリングでは、撮影専門の技術者チームがスキャン後の画像の10〜20%を見て、必要なら病理医が見る前に再スキャンする（論文が紹介する運用）</p><img src="assets/m03.jpg" alt="第3話"></section>
+<section><h2>第4話　仮説</h2><p class="lead">写真の専門家である技術者は完璧を求めて厳しくなり、フェローは診断に大事な場所だけ厳しくし、ベテラン病理医は多少粗くても診断できると考えるのではないか</p><img src="assets/m04.jpg" alt="第4話"></section>
+<section><h2>第5話　材料</h2><p class="lead">アーカイブから選んだ検証用スライド60枚。H&E・特殊染色・免疫染色を含み、大きな切除検体から小さな生検まで、細胞の量も細部もさまざま。厚さ5マイクロメートル、凍結切片・血液病理・細胞診は除く</p><img src="assets/m05.jpg" alt="第5話"></section>
+<section><h2>第6話　3台で撮る</h2><p class="lead">同じ60枚をライカGT450・浜松NanoZoomer S360・ヒューロンTissueScope iQの3台で40倍相当（1ピクセル約0.25マイクロメートル）で撮り、画像は全部で180枚になる</p><img src="assets/m06.jpg" alt="第6話"></section>
+<section><h2>第7話　読み手12人</h2><p class="lead">病理医（アテンディング）4人、フェロー4人、画像技術者4人</p><img src="assets/m07.jpg" alt="第7話"></section>
+<section><h2>第8話　経験の幅</h2><p class="lead">アテンディングは研修後4年・18年・19年・43年で、デジタル病理の経験は7〜10年。フェローは研修4〜5年、技術者は1年・1年・2年・4.5年</p><img src="assets/m08.jpg" alt="第8話"></section>
+<section><h2>第9話　判定の仕事</h2><p class="lead">27インチ4Kモニターで各社のビューアを使い、診断はせず、組織の欠け・焦点・アーチファクトを見て「一次診断に出せるか」で合格か不合格かだけを付ける。コメントは任意</p><img src="assets/m09.jpg" alt="第9話"></section>
+<section><h2>第10話　測り方</h2><p class="lead">一致はCohenのκで測る。0.6超が良い、0.41〜0.6が中等度、0.21〜0.4が弱い、0.2未満が非常に弱いという物差しを使う</p><img src="assets/m10.jpg" alt="第10話"></section>
+<section><h2>第11話　結果の見出し</h2><p class="lead">ほぼ全ての組み合わせで、同じ集団の中の一致κは弱い（0.21〜0.4）か非常に弱い（0.2未満）だった</p><img src="assets/m11.jpg" alt="第11話"></section>
+<section><h2>第12話　全体の一致</h2><p class="lead">スキャナごとの集団を越えた一致κはGT450で0.277、NanoZoomerで0.190、TissueScopeで0.073。全スキャナ通算では一致率78.4%でもκは0.183だった</p><img src="assets/m12.jpg" alt="第12話"></section>
+<section><h2>第13話　技術者の一致</h2><p class="lead">技術者同士のκはGT450で0.267、NanoZoomerで0.450、TissueScopeで0.243、通算0.328。一致率は72.7%で3集団で最も低かった</p><img src="assets/m13.jpg" alt="第13話"></section>
+<section><h2>第14話　フェローの一致</h2><p class="lead">フェロー同士のκはGT450で0.584と最も高く、NanoZoomerで0.285、TissueScopeで0.074、通算0.349。一致率は85.9%</p><img src="assets/m14.jpg" alt="第14話"></section>
+<section><h2>第15話　アテンディングの一致</h2><p class="lead">アテンディング同士は一致率が最も高く通算89.9%だが、κは通算0.190。TissueScopeでは一致率95.0%でもκはマイナス0.006だった</p><img src="assets/m15.jpg" alt="第15話"></section>
+<section><h2>第16話　全員一致の合格</h2><p class="lead">4人全員が合格にした割合は、技術者ではGT450 52%・NanoZoomer 45%・TissueScope 35%、アテンディングでは77%・98%・90%と大きく違い、厳しさは技術者、フェロー、アテンディングの順だった</p><img src="assets/m16.jpg" alt="第16話"></section>
+<section><h2>第17話　順位が入れ替わる</h2><p class="lead">少なくとも3人が合格にした割合で順位を付けると、技術者はGT450が79%で首位、フェローはTissueScopeが93%で首位になり、集団ごとに「一番良いスキャナ」が違った</p><img src="assets/m17.jpg" alt="第17話"></section>
+<section><h2>第18話　落とす理由の違い</h2><p class="lead">技術者が落とした理由は焦点のずれが最も多く、次が組織の欠け。病理医（アテンディングとフェロー）は組織の欠けが最も多く、次が焦点だった</p><img src="assets/m18.jpg" alt="第18話"></section>
+<section><h2>第19話　縞の画像</h2><p class="lead">ある画像は技術者4人全員が落としたのに、医師は全員合格にした。欠陥は低倍で目立つ明暗の横縞（バンディング）で、医師の多くも縞には気づいていたが一次診断には使えると判断した</p><img src="assets/m19.jpg" alt="第19話"></section>
+<section><h2>第20話　機械ごとの癖</h2><p class="lead">GT450では明暗の縦縞になる継ぎ目エラーが見られ、色の濃さとコントラストは機械で違い、NanoZoomer S360は白のバランスが一貫してややずれていた。焦点の外れた部分も機械で頻度が違った</p><img src="assets/m20.jpg" alt="第20話"></section>
+<section><h2>第21話　κの落とし穴</h2><p class="lead">合格率が高い集団（特にアテンディング）では、偶然だけでも一致しやすくなるためκは低く出る。低いκの一部はこの仕組みで説明できる</p><img src="assets/m21.jpg" alt="第21話"></section>
+<section><h2>第22話　基準がない代償</h2><p class="lead">「読めるが粗い」画像を全部再スキャンするのは現実的でなく費用もかかる。メーカーが言うエラー率1〜3%（論文が引用する値）も、共通の基準がなければ機械同士を比べる物差しにならない</p><img src="assets/m22.jpg" alt="第22話"></section>
+<section><h2>第23話　自動判定の限界</h2><p class="lead">自動品質管理ツールHistoQCの正解は専門家病理医2人の主観的な評価で作られ、そのHistoQCを物差しにして作られたPathProfilerは、その主観をさらに固定してしまう</p><img src="assets/m23.jpg" alt="第23話"></section>
+<section><h2>第24話　限界と結論</h2><p class="lead">この研究は合格・不合格だけを集め、落とした理由は系統的には数えておらず、合格した画像同士の優劣も比べていない。それでも結論は残る：患者の安全、均一な診療、効率的な再スキャン、臨床に近い画像でのAI開発のために、再現できる統一基準が要る</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <footer>漫画で読む最新論文 第42号。論文の原文・図は掲載していません。数字はすべて論文の一次全文で確認した値です（注意点は出典欄に明記）。<br><a href="../">一覧へ戻る</a></footer>
+</main>
+</body>
+</html>
