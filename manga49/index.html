@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凍結切片だけで育てた基盤モデルCRISP ― 10万枚の術中スライドと3,064人の前向き検証</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>凍結切片だけで育てた基盤モデルCRISP</h1>
+  <p class="sub">術中凍結切片の診断を助けるために、凍結切片そのもの103,797枚で育てた病理基盤モデルCRISPの研究。後ろ向き98課題で最高成績を重ね、中国3施設・連続3,064人の前向き検証でも全体AUC 0.975を保ち、典型例の事前振り分けで病理医の仕事量を34.9%減らせる可能性を示した。術中病理×基盤モデルの臨床検証です（Nature Medicine 2026）。</p>
+  <div class="src"><strong>出典</strong>：Zhao Z, Zhou F, Li R, et al. A clinically oriented foundation model for intraoperative pathology. Nature Medicine. 2026;32(12):4722-4735. DOI: 10.1038/s41591-026-04703-0（PMID 42742185。中山大学がんセンター病理部と香港科技大学が中心となり、複数施設が参加。前向き検証は中山大学がんセンター・復旦大学上海がんセンター・天津医科大学がん研究所病院の3施設）。<br>
+  <strong>注意</strong>：部位の数には2つの数え方があります。データセット全体は論文Fig.1の「25の主要な解剖学的部位」、後ろ向き評価の汎化のまとめは要旨の「24部位・14腫瘍種・6施設」で、本ページでは場面ごとに使い分けています。第24話などで触れる「手術判断に直接関与92.6%」と「補助検査105件の回避」は論文要旨の総括値で、本文の結果で内訳を確認できたのは仕事量34.9%減（要旨では35%と丸められています）とIHC関連の成績です。前向き検証は中国の施設が中心で、この論文は日常診療への導入完了や規制承認を示すものではありません。第4話の部位アイコン、第6話・第9話・第13話・第15話・第23話のタイルやカードの枚数は模式表示で、正確なのは大きな数字ラベルの値です。第21話の年数ラベルは吹き出し状の札に入っていますが、人物の発言ではなくROC曲線上の点への注記です。第1話には作業風景としての人物が含まれます（対談ではありません）。</div>
+  <section>
+    <h2>第1話　問題：手術中の凍結診断</h2>
+    <p class="lead">術中病理は精密な手術の要だが、答えは手術が進んでいる最中に出さなければならない。凍結して薄く切り、染めて読む――その速さと正確さが切除の進め方を決める。</p>
+    <img src="assets/m01.jpg" alt="第1話">
+  </section>
+  <section>
+    <h2>第2話　足りなかったもの</h2>
+    <p class="lead">壁は3つ。診断そのものの複雑さ、質の高い凍結切片データの少なさ、そして計算病理に大規模な前向き検証が不足していたこと。</p>
+    <img src="assets/m02.jpg" alt="第2話">
+  </section>
+  <section>
+    <h2>第3話　CRISPという答え</h2>
+    <p class="lead">CRISP（Clinically-oriented Robust Intraoperative Support for Pathology）は、凍結切片そのもので開発された、術中支援のための臨床志向の基盤モデル。</p>
+    <img src="assets/m03.jpg" alt="第3話">
+  </section>
+  <section>
+    <h2>第4話　データの規模：103,797枚</h2>
+    <p class="lead">集めた凍結切片は103,797枚、主に10の医療センターから、25の主要な解剖学的部位にわたる。これまでで最大級の多施設凍結切片データセットと著者らは位置づける。</p>
+    <img src="assets/m04.jpg" alt="第4話">
+  </section>
+  <section>
+    <h2>第5話　事前学習：81,667枚</h2>
+    <p class="lead">モデルの事前学習に使われたのは、3つの主要センターとTCGAの凍結切片データセットから集めた81,667枚。</p>
+    <img src="assets/m05.jpg" alt="第5話">
+  </section>
+  <section>
+    <h2>第6話　98の課題で試す</h2>
+    <p class="lead">後ろ向き評価は15,000枚超の術中スライドで98の診断課題（良悪の鑑別、術中の意思決定、汎がん検出など）。CRISPが最高のAUROCを取ったのは98課題中92課題（93.9%）だった。</p>
+    <img src="assets/m06.jpg" alt="第6話">
+  </section>
+  <section>
+    <h2>第7話　良悪の鑑別：AUROC 0.970</h2>
+    <p class="lead">5施設・6部位（甲状腺・肺・乳房・脳・卵巣・頭頸部）などの21課題で、平均AUROC 0.970、平均正確度0.945、平均F1 0.924。中央値F1が0.9を超えたのはCRISPだけだった。</p>
+    <img src="assets/m07.jpg" alt="第7話">
+  </section>
+  <section>
+    <h2>第8話　初めての施設でも：0.967</h2>
+    <p class="lead">学習に使っていない施設の14課題では、平均AUC 0.95を超えたのはCRISPだけ（0.967±0.018）で、全課題で0.9を上回った。難しい多施設データでも平均0.957と、Virchow2を3.5%上回った。</p>
+    <img src="assets/m08.jpg" alt="第8話">
+  </section>
+  <section>
+    <h2>第9話　がんを見逃さない：感度94.5%</h2>
+    <p class="lead">21課題のがん1,729件のうち1,634件を正しく同定し、全体の感度は94.5%。感度を90%／95%に固定したときの特異度中央値は0.917／0.790で、次点のモデルを上回った。</p>
+    <img src="assets/m09.jpg" alt="第9話">
+  </section>
+  <section>
+    <h2>第10話　術中の意思決定：20課題</h2>
+    <p class="lead">手術の全行程――序盤の計画、中盤のガイド、終盤の評価――にわたる20の多施設課題でも、CRISPは一貫して最高成績だった。</p>
+    <img src="assets/m10.jpg" alt="第10話">
+  </section>
+  <section>
+    <h2>第11話　中枢神経リンパ腫：64/66</h2>
+    <p class="lead">序盤の課題の例：原発性中枢神経系リンパ腫の検出ではAUC 0.998（中山）／0.987（南方）で、66人中64人を正しく同定。他のモデルは最大で2.5倍も見逃した。細かい中枢神経腫瘍の分類では外部コホートでtop-1正確度が20.4%伸びた。</p>
+    <img src="assets/m11.jpg" alt="第11話">
+  </section>
+  <section>
+    <h2>第12話　中盤の細かい鑑別：0.954</h2>
+    <p class="lead">卵巣・甲状腺・副甲状腺の8コホートで平均マクロAUC 0.954（次点0.934）。副甲状腺の検出ではAUC 0.9超を一貫して保った唯一のモデルで、感度95%での特異度は0.559だった。</p>
+    <img src="assets/m12.jpg" alt="第12話">
+  </section>
+  <section>
+    <h2>第13話　終盤：リンパ節と断端</h2>
+    <p class="lead">終盤の評価（センチネルリンパ節・頸部リンパ節の転移検出、乳癌の断端評価）では平均AUC 0.984／0.992／0.992。陽性263人中254人（96.6%）を同定し、見逃しは次点より40%少なかった。</p>
+    <img src="assets/m13.jpg" alt="第13話">
+  </section>
+  <section>
+    <h2>第14話　汎がん検出の仕掛け</h2>
+    <p class="lead">汎がん検出では、下流の集約器の学習は中山大学がんセンターの1,573枚（6部位）だけ。評価は6つの独立施設の13,851枚で行われた。</p>
+    <img src="assets/m14.jpg" alt="第14話">
+  </section>
+  <section>
+    <h2>第15話　汎がんの成績：0.953〜0.973</h2>
+    <p class="lead">外部3コホートのAUCは0.953・0.973・0.960と全て0.95超。51のサブグループ解析では47で首位、全てで2位以内に入った（Virchow2が首位だったのは16）。</p>
+    <img src="assets/m15.jpg" alt="第15話">
+  </section>
+  <section>
+    <h2>第16話　見たことのない部位でも</h2>
+    <p class="lead">部位別のAUCは0.914〜1.0。未見の部位での次点との差は、リンパ節+10.4%、子宮頸部+9.1%、胆管+9.7%、膵臓+9.2%と大きかった。</p>
+    <img src="assets/m16.jpg" alt="第16話">
+  </section>
+  <section>
+    <h2>第17話　希少がん：AUC 0.983</h2>
+    <p class="lead">希少がん7種では全体AUC 0.983（コホート範囲0.963〜0.993）。希少さの影響は小さく、希少かつ未見の部位の組み合わせでもAUC 0.95超を保った。</p>
+    <img src="assets/m17.jpg" alt="第17話">
+  </section>
+  <section>
+    <h2>第18話　凍結でもFFPEでも</h2>
+    <p class="lead">同じ患者685人の凍結切片とFFPE切片のペアでは、追加の微調整なしでAUCは凍結0.961・FFPE 0.972。作り方が違う標本でも崩れなかった。</p>
+    <img src="assets/m18.jpg" alt="第18話">
+  </section>
+  <section>
+    <h2>第19話　前向き検証：3,064人</h2>
+    <p class="lead">2024年11月11日〜2025年7月1日、3施設で術中相談のあった連続3,064人を前向きに評価。中山大学がんセンター分は甲状腺1,330人・乳房391人・肺350人。集約器は後ろ向きデータだけで学習し、課題ごとの追加学習なしで投入された。</p>
+    <img src="assets/m19.jpg" alt="第19話">
+  </section>
+  <section>
+    <h2>第20話　前向きの成績：0.975</h2>
+    <p class="lead">中山大学がんセンターの6課題合算で全体AUC 0.975、外部の復旦大学上海がんセンター0.966、天津0.984。感度95%での特異度はVirchow2の0.495から0.809へ上がった（+63.4%）。要旨の総括では、CRISPの予測が手術判断に直接関与したのは92.6%とされる。</p>
+    <img src="assets/m20.jpg" alt="第20話">
+  </section>
+  <section>
+    <h2>第21話　病理医との比較</h2>
+    <p class="lead">中山大学がんセンターの読み手試験では、経験10年の上級病理医の動作点はCRISPのROC曲線の上に乗り（全体として同等）、経験2年の若手病理医2人は曲線の下だった。病理医間で診断が割れた214件の解析でも同じ傾向だった。</p>
+    <img src="assets/m21.jpg" alt="第21話">
+  </section>
+  <section>
+    <h2>第22話　難しい症例と微小転移</h2>
+    <p class="lead">凍結報告の不確かさが高い難しい症例371件でもAUC 0.936。センチネルリンパ節の微小転移は8件中7件、巨大転移は41件中40件を同定し、モデルの注意は転移が起きやすいリンパ節の辺縁部に向いていた。誤りの型は、偽陽性はまれな良性腫瘍と凍結のアーチファクト、偽陰性は形態が曖昧なまれな悪性腫瘍に多かった。</p>
+    <img src="assets/m22.jpg" alt="第22話">
+  </section>
+  <section>
+    <h2>第23話　仕事を減らす：34.9%</h2>
+    <p class="lead">中山大学がんセンターの2,071人で、スコアが極端に典型的な723人（陰性152＋陽性571）をCRISPが直接処理する事前振り分けでは、仕事量が34.9%減り、感度・特異度は従来の凍結報告と同等だった。免疫染色が必要だった510人ではAUC 0.963で、感度95%ではIHC陰性の74.5%を正しく拾えた。要旨では、人とAIの協働で補助検査105件が回避されたと総括されている。</p>
+    <img src="assets/m23.jpg" alt="第23話">
+  </section>
+  <section>
+    <h2>第24話　速さと留保、そして結論</h2>
+    <p class="lead">独立した100件の模擬導入では、1件あたりの平均処理時間はCRISP 196.4秒 vs 病理医292.6秒で、典型例65件を拾っても感度・特異度は落ちなかった。診断への自信は典型例で+6.0%、不確かな症例で+42.9%上がった。ただし技師ごとの27の下位群でも成績が保たれたとはいえ、前向き検証は中国の3施設が中心で、他の集団やスキャナ環境での成績、日常診療への導入そのものはこれからの課題。結論：凍結切片で育てた基盤モデルは、後ろ向きの大規模評価だけでなく前向きの実地でも崩れず、典型例の振り分けと難しい症例の後押しに使える段階に来た。</p>
+    <img src="assets/m24.jpg" alt="第24話">
+  </section>
+  <footer>漫画で読む最新論文 第49号。論文の原文・図は掲載していません。数字は論文の一次全文（本文・図表キャプション）と要旨で確認した値です（注意点は出典欄に明記）。<br><a href="../">一覧へ戻る</a></footer>
+</main>
+</body>
+</html>
