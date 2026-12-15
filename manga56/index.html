@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>骨髄生検だけでMDSを見分ける ― ラベルなしで学んだAIが捉えた形態</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>骨髄生検だけでMDSを見分ける ― ラベルなしで学んだAIが捉えた形態</h1>
+  <p class="sub">骨髄異形成腫瘍（MDS）89人、MDS疑いだったが非MDSだった血球減少55人、異常のない対照99人の骨髄生検を、診断ラベルを付けずに学ぶ自己教師あり学習（Barlow Twins）で解析した研究。AIが見つけた形態クラスターは、過形成・異形成巨核球・未熟細胞・線維化といった既知の特徴と重なり、H&amp;Eとレチクリンを合わせるとMDSと対照をAUC 0.82、難しい対照とも0.80で分けた。血液病理×骨髄生検の形態AIの検証です（Blood Neoplasia 2026）。</p>
+  <div class="src"><strong>出典</strong>：Mehrtash V, Le H, Jafarzadeh B, Sharaf M, Flaifel A, Huang X, Ward N, Hasserjian R, Loghavi S, Garcia-Manero G, Tsirigos A, Park CY. Self-supervised learning can distinguish myelodysplastic neoplasms from clinical mimics using bone marrow biopsies. Blood Neoplasia. 2026;3(3):100254. DOI: 10.1016/j.bneo.2026.100254（PMID 42564425、PMCID PMC13443891、CC BY-NC-ND 4.0）。<br>
+  <strong>注意</strong>：NYU単施設で開発し、外部検証はMDアンダーソンのMDS 95人のみで、外部コホートでのAUCは本文に提示されていません（検証されたのはクラスター増減パターンの再現です）。モデルの特異度はバランス動作点で0.52〜0.60と低く、著者らもスクリーニング的な位置づけとしています。非MDS対照の全例に遺伝子情報はなく、クローン性血球減少（CCUS）と特発性血球減少（ICUS）は区別できていません。低形成MDSはNYUで5例のみで独立評価はできていません。他の骨髄系腫瘍との専用比較も未実施です。序論の観察者間変動やガイドラインの十分量1.5cmは引用値です。絵の中の「細網線維」はレチクリン染色の表示で、各話のタイル・目盛り・配置は模式表示です。正確なのは大きな数字ラベルの値です。</div>
+  <section>
+    <h2>第1話　血球が減るのに骨髄では造血がうまくいかないMDS</h2>
+    <p class="lead">MDS（骨髄異形成腫瘍）はクローン性の造血障害で、末梢血の血球が減る一方、骨髄の中では無効造血と異形成が起きている。診断には形態に加えて遺伝子・細胞遺伝学の統合が必要になる。</p>
+    <img src="assets/m01.jpg" alt="第1話">
+  </section>
+  <section>
+    <h2>第2話　異形成を見る目は人によってずれる</h2>
+    <p class="lead">異形成の形態評価は診断の要だが、観察者間でも同じ観察者の中でも判断がずれることが知られている。境界例で閾値が人ごとに違うことが、この研究全体の出発点である。</p>
+    <img src="assets/m02.jpg" alt="第2話">
+  </section>
+  <section>
+    <h2>第3話　穿刺液が使えない日がある</h2>
+    <p class="lead">通常は骨髄穿刺塗抹で3系統の細胞を詳しく見るが、穿刺液は骨髄小片がない、血液で薄まる、作製が悪いといった理由で評価できないことがある。そのとき残るのが骨髄生検（トレフィン）の標本である。</p>
+    <img src="assets/m03.jpg" alt="第3話">
+  </section>
+  <section>
+    <h2>第4話　問い：生検の画像だけで模倣疾患と分けられるか</h2>
+    <p class="lead">先行研究は生検画像から遺伝子亜型を予測したが、MDSと臨床的に似た病気（模倣疾患）を生検画像だけで分けられるかは厳密には検証されていなかった。この研究の問いはそこにある。</p>
+    <img src="assets/m04.jpg" alt="第4話">
+  </section>
+  <section>
+    <h2>第5話　舞台はNYU、243人の生検</h2>
+    <p class="lead">舞台はニューヨーク大学（NYU）。2017〜2023年にMDS疑いで評価された連続例を中心に、骨髄生検243人分が集められた。患者ごとに原則2枚のスライドが解析されている。</p>
+    <img src="assets/m05.jpg" alt="第5話">
+  </section>
+  <section>
+    <h2>第6話　3つの群：MDS89人・難しい対照55人・陰性対照99人</h2>
+    <p class="lead">内訳は、確立した基準で診断されたMDS 89人、MDSが疑われたが自己免疫疾患や慢性肝腎疾患など別の診断になった血球減少の55人（NMCC）、リンパ腫の病期判定で骨髄に異常がなかった99人（NC）。簡単な対照と難しい対照の両方を用意した点が設計の肝である。</p>
+    <img src="assets/m06.jpg" alt="第6話">
+  </section>
+  <section>
+    <h2>第7話　MDS群の内訳と重症度</h2>
+    <p class="lead">MDS 89人は全例が新規診断で、芽球増加IB-1が12人、IB-2が22人、その他が55人。予後スコアIPSS-Rでは超高リスクが30.3%と最も多く、高リスク22.5%が続く。平均年齢は70歳だった。</p>
+    <img src="assets/m07.jpg" alt="第7話">
+  </section>
+  <section>
+    <h2>第8話　2種類の染色：H&amp;Eとレチクリン</h2>
+    <p class="lead">使われたのは日常標本のH&amp;E染色と、線維化を見るレチクリン染色。MDS群ではH&amp;E 159枚・レチクリン74枚が解析された。生検の細胞量は中央値65%だった。</p>
+    <img src="assets/m08.jpg" alt="第8話">
+  </section>
+  <section>
+    <h2>第9話　スライドを小さなタイルに切る</h2>
+    <p class="lead">全スライド画像は224×224ピクセルのタイルに切り分けられ、真っ白な背景だけのタイルは除かれ、染色のばらつきは正規化でならされた。ここから先、人の注釈は入らない。</p>
+    <img src="assets/m09.jpg" alt="第9話">
+  </section>
+  <section>
+    <h2>第10話　ラベルなしで学ぶBarlow Twins</h2>
+    <p class="lead">自己教師あり学習Barlow Twinsは、同じタイルの姿を変えた2つの像の特徴を近づけ、特徴同士の冗長性を減らすことで、診断ラベルなしに形態の特徴を学ぶ仕組みである。土台はResNet-50。</p>
+    <img src="assets/m10.jpg" alt="第10話">
+  </section>
+  <section>
+    <h2>第11話　形態のクラスターHPCが生まれる</h2>
+    <p class="lead">学んだ特徴を集めると、似た形態のタイル同士のクラスター（HPC）が生まれた。H&amp;Eでは31個で、血液病理医2人が各クラスターの中身を確認し、アーチファクトや非造血領域のクラスターは分類に使われていない。</p>
+    <img src="assets/m11.jpg" alt="第11話">
+  </section>
+  <section>
+    <h2>第12話　MDSで増えたクラスター：過形成と異形成巨核球</h2>
+    <p class="lead">MDSで増えたクラスターが捉えていたのは、細胞の詰まった過形成、異形成で疎らに集まる巨核球、未熟な造血細胞の増加、血管の増加、線維化を示唆する細胞の流れといった、病理医が知っているMDSの姿そのものだった。</p>
+    <img src="assets/m12.jpg" alt="第12話">
+  </section>
+  <section>
+    <h2>第13話　MDSで減ったクラスター：正常な成熟と低細胞量</h2>
+    <p class="lead">逆にMDSで減ったのは、正常な形態で成熟する造血細胞のタイルと、脂肪の多い低細胞量のタイル。増えたものだけでなく減ったものも含めて、各患者のクラスター組成が分類の材料になる。</p>
+    <img src="assets/m13.jpg" alt="第13話">
+  </section>
+  <section>
+    <h2>第14話　レチクリンのクラスターは線維化が主役</h2>
+    <p class="lead">レチクリン染色では42個のクラスターができたが、その増減はほぼレチクリン線維化の有無と密度で決まっていた。H&amp;Eで見える細胞の特徴は、レチクリンでは主役にならなかった。</p>
+    <img src="assets/m14.jpg" alt="第14話">
+  </section>
+  <section>
+    <h2>第15話　H&amp;Eだけの成績：AUC 0.79と0.73</h2>
+    <p class="lead">H&amp;Eだけで分類すると、MDSと陰性対照の区別はAUC 0.79、難しい血球減少対照との区別は0.73、両対照を合わせると0.78だった。相手が「似た病気」になるほど成績は下がる。</p>
+    <img src="assets/m15.jpg" alt="第15話">
+  </section>
+  <section>
+    <h2>第16話　2つの染色を合わせると上がる：0.82と0.80</h2>
+    <p class="lead">レチクリン単独では0.77と0.73だったが、H&amp;Eとレチクリンの結果を合わせたアンサンブルでは、陰性対照との区別がAUC 0.82、難しい対照との区別が0.80、統合では0.76まで上がった。線維化の情報がH&amp;Eの形態に上乗せされた形である。</p>
+    <img src="assets/m16.jpg" alt="第16話">
+  </section>
+  <section>
+    <h2>第17話　感度寄りの成績：当てに行く代わりに外しも多い</h2>
+    <p class="lead">バランスの取れた動作点での成績は、陰性対照との比較で感度0.89・特異度0.60・正確度0.75、難しい対照との比較で感度0.84・特異度0.54だった。見逃しを減らす代わりに外しが多い、スクリーニング向きの性格である。</p>
+    <img src="assets/m17.jpg" alt="第17話">
+  </section>
+  <section>
+    <h2>第18話　必要な組織は意外に少ない</h2>
+    <p class="lead">タイル数を変えて試すと、1枚あたり200〜300タイルで全タイル使用と同等の成績に達した。面積にして約2.55〜3.83mm²で、ガイドラインが十分量とする生検長1.5cmよりかなり少ない組織で足りる計算になる。</p>
+    <img src="assets/m18.jpg" alt="第18話">
+  </section>
+  <section>
+    <h2>第19話　外部検証：MDアンダーソンの95人で同じパターン</h2>
+    <p class="lead">別の施設MDアンダーソンのMDS 95人（別のスキャナで撮影、治療歴のある例も含む）でも、線維化や過形成・異形成巨核球のクラスターが増え、正常な成熟や脂肪のクラスターが減るという同じ増減パターンが再現した。ただし外部コホートでのAUC自体は本文に示されていない。</p>
+    <img src="assets/m19.jpg" alt="第19話">
+  </section>
+  <section>
+    <h2>第20話　空間の配置もずれていた</h2>
+    <p class="lead">空間的な近さの解析では、過形成と未熟細胞の領域（HPC4）と骨梁（HPC11）、骨梁と成熟細胞の領域（HPC12）が互いに離れて配置されていた。著者らは、前駆細胞の居場所がずれる骨髄内の配置の乱れをAIが拾ったと解釈している。</p>
+    <img src="assets/m20.jpg" alt="第20話">
+  </section>
+  <section>
+    <h2>第21話　病理医6人との対決：生検だけで90例</h2>
+    <p class="lead">血液病理医6人が、穿刺も末梢血も臨床情報も補助検査もなしに、生検スライドだけで90例（MDS30・血球減少28・陰性32）を3分類した。MDSを見つける感度の平均は62.8%で、読み手によるばらつきが大きく、MDS症例での感度の差は統計的にも有意だった（p=0.0006）。</p>
+    <img src="assets/m21.jpg" alt="第21話">
+  </section>
+  <section>
+    <h2>第22話　同じ90例でのAI：感度68%・AUC 0.82</h2>
+    <p class="lead">同じ90例を、学習を残りの153例だけに完全に分離してAIに解かせると、感度68%・特異度74%・正確度72%・AUC 0.82だった。病理医の平均感度より数値上は高いが、個々の病理医を一貫して上回ったわけではない、と著者らは明記している。</p>
+    <img src="assets/m22.jpg" alt="第22話">
+  </section>
+  <section>
+    <h2>第23話　芽球が少なくても、リスクが高くても</h2>
+    <p class="lead">芽球が増えていない例でもAUCは0.73（対陰性対照）〜0.76（対血球減少対照）を保ち、芽球増加例をまとめると0.84まで上がった。またIPSS-Rの高リスク群ではモデルの出すMDS確率が有意に高く、スコアとの相関は弱いながら正だった（r=0.235）。</p>
+    <img src="assets/m23.jpg" alt="第23話">
+  </section>
+  <section>
+    <h2>第24話　限界と結論：形態だけでも情報はある、でも検証は2施設</h2>
+    <p class="lead">限界は明確である。対照の全例に遺伝子情報がなくクローン性血球減少を区別できない、低形成MDSは5例しかなく評価できない、血管増生のような特徴は他の骨髄系腫瘍でも起こり得て専用比較がない。それでも、分子も臨床もなしに生検の形態だけで模倣疾患とある程度分けられたことは、先行検査が乏しい環境での道具の可能性を示している。臨床導入には多施設での大規模検証が要る。</p>
+    <img src="assets/m24.jpg" alt="第24話">
+  </section>
+  <footer>漫画で読む最新論文 第56号。論文の原文・図は掲載していません。数字は論文の一次全文（PMC、本文・Table 1）で確認した値です（注意点は出典欄に明記）。<br><a href="../">一覧へ戻る</a></footer>
+</main>
+</body>
+</html>
