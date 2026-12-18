@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胸水と腹水の細胞診を、AIはどこまで読めるか</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>胸水と腹水の細胞診を、AIはどこまで読めるか</h1>
+  <p class="sub">台湾の単施設で集めた胸水と腹水の細胞診スライド1,250枚（塗抹とセルブロック）で、深層学習モデルMAMILE-UNIが悪性の検出と原発巣の推定に挑んだ。悪性検出は胸水でAUROC 0.95〜0.97と強く、腹水の塗抹でも特異度0.97を記録したが、腹水塗抹の感度は0.71にとどまる。原発巣当ては全体の正確度0.85でもκ0.42で、膵と希少腫瘍の寄せ集めは1例も当てられなかった。漿液細胞診×深層学習の検証です（npj Digital Medicine 2026）。</p>
+  <div class="src"><strong>出典</strong>：Wang CW, Chu TC, Wu TK, Chung YP, Lin SS, Chao TK. Deep learning for malignancy and tumor origin prediction using cytology or histopathology whole slide images. npj Digital Medicine. 2026;9:175. DOI: 10.1038/s41746-026-02359-1（© 2026 The Author(s)、CC BY-NC-ND 4.0、PMCID PMC12916834）。一次全文（PMC）で全数字を検証した。論文の原文・図表は転載していない。資金は台湾のNational Science and Technology CouncilとTri-Service General Hospital等、利益相反はなしと論文に明記されている。<br>
+<strong>注意</strong>：細胞診のデータは台湾のTri-Service General Hospitalの単施設分で、細胞診課題の外部検証は行われておらず、臨床的有用性は予備的で前向き研究と実臨床での外部検証が必要と著者ら自身が述べています。学習とテストへの分割（2/3と1/3）は同じ施設のデータの中での分割です。第24話のTCGA組織スライドの成績（正確度99%）は、細胞診とは材料も課題も違う別の実験の値で、細胞診の原発当て（全体κ0.42）と混同しないでください。論文冒頭の「総計2,445枚」という表記は内訳の合計（1,250＋1,196＝2,446枚）と1枚食い違うため、本ページでは総計を使わず内訳だけを使いました。第20話の入れ替え実験のAUROCは、他の話の本結果の表とは別集計の値です。序論の感度30–58%・10%・免疫染色パネルの30%未満は論文の引用知見で、本研究の測定ではありません。「病理医は1枚10分以上」という比較も著者らの記述です。各話の棒の高さ・細胞の数と並びは模式表示で、正確なのは大きな数字ラベルの値と本文の数値です。</div>
+  <section><h2>第1話　胸水と腹水は、癌の最初の姿になることがある</h2><p class="lead">悪性体腔液が癌の最初の現れであることは、論文が引用する知見で10%とされる。溜まった水は治療で抜かれることが多く、その水の中の細胞が診断の入口になる。</p><img src="assets/m01.jpg" alt="第1話"></section>
+  <section><h2>第2話　従来の体腔液細胞診の感度は、約30–58%にとどまる</h2><p class="lead">先行研究の報告（引用）では、体腔液細胞診の悪性検出の感度は約30–58%である。微妙な異型、細胞の重なりと喪失、観察者によるばらつきが理由として挙げられる。</p><img src="assets/m02.jpg" alt="第2話"></section>
+  <section><h2>第3話　問いは2つ：悪性か、そして原発はどこか</h2><p class="lead">この研究のAIは、胸水と腹水のスライド全体画像から、悪性かどうかを当てる課題と、癌の原発巣を当てる課題の両方に挑む。</p><img src="assets/m03.jpg" alt="第3話"></section>
+  <section><h2>第4話　材料は1,250枚：胸水382枚と腹水868枚</h2><p class="lead">細胞診の材料は台湾のTri-Service General Hospitalの単施設分で、胸水382枚（塗抹194・セルブロック188）と腹水868枚（塗抹713・セルブロック155）、計1,250枚である。</p><img src="assets/m04.jpg" alt="第4話"></section>
+  <section><h2>第5話　胸水の内訳：塗抹は悪性74・良性120</h2><p class="lead">胸水の塗抹194枚は悪性74枚（38%）と良性120枚（62%）、セルブロック188枚は悪性70枚（37%）と良性118枚（63%）である。</p><img src="assets/m05.jpg" alt="第5話"></section>
+  <section><h2>第6話　腹水の内訳：塗抹は悪性194・良性519</h2><p class="lead">腹水の塗抹713枚は悪性194枚（27%）と良性519枚（73%）、セルブロック155枚は悪性66枚（43%）と良性89枚（57%）である。腹水の塗抹は良性が厚い。</p><img src="assets/m06.jpg" alt="第6話"></section>
+  <section><h2>第7話　準備：Pap染色、スキャン、学習2/3とテスト1/3</h2><p class="lead">塗抹はPap染色で、細胞検査士がスクリーニングし細胞病理医が診断を確定した。スライドはLeica AT Turboでデジタル化され、層化抽出で学習用2/3とテスト用1/3に分けられた。</p><img src="assets/m07.jpg" alt="第7話"></section>
+  <section><h2>第8話　VFEM：細胞のある領域だけをパッチに切る</h2><p class="lead">最初の部品VFEMは、巨大なスライド画像の中から組織や細胞のある前景だけを抽出し、重ならないパッチに切り分ける。空白を相手にしないための前処理である。</p><img src="assets/m08.jpg" alt="第8話"></section>
+  <section><h2>第9話　UNI：1パッチを1,024次元の特徴に変える</h2><p class="lead">特徴エンコーダUNIは、大規模データで自己教師あり事前学習されたViT-L/16で、パッチ1つを1,024次元の特徴に変換する。手作業の印付け（アノテーション）を必要としない設計が売りである。</p><img src="assets/m09.jpg" alt="第9話"></section>
+  <section><h2>第10話　MAMIL：注意で重み付けし、10モデルで投票する</h2><p class="lead">多層注意つき多重インスタンス学習（MAMIL）は、スライドをパッチの袋として扱い、診断に効くパッチへ注意の重みを集める。最後はモデル選択つきアンサンブル（10モデル）の投票で決める。</p><img src="assets/m10.jpg" alt="第10話"></section>
+  <section><h2>第11話　胸水・塗抹：AUROC 0.95、正確度0.91</h2><p class="lead">胸水の塗抹では、正確度0.91・感度0.88・F1 0.88・AUROC 0.95が首位で、特異度0.93とκ0.80だった。κ0.80は「かなり一致」の上限である。</p><img src="assets/m11.jpg" alt="第11話"></section>
+  <section><h2>第12話　胸水・セルブロック：全指標で首位、AUROC 0.97</h2><p class="lead">胸水のセルブロックでは全指標が首位になった。正確度0.94・感度0.91・特異度0.95・AUROC 0.97・AUPRC 0.96・κ0.86（ほぼ完全な一致）である。4課題の中で一番強い結果である。</p><img src="assets/m12.jpg" alt="第12話"></section>
+  <section><h2>第13話　腹水・塗抹：特異度0.97でも、感度は0.71で2位</h2><p class="lead">腹水の塗抹では特異度0.97・正確度0.90・AUROC 0.88が首位の一方、感度は0.71で2位にとどまった。良性519枚に対して悪性194枚という偏りの中で、悪性を見つける側が弱点として残る。</p><img src="assets/m13.jpg" alt="第13話"></section>
+  <section><h2>第14話　腹水・セルブロック：正確度0.88、κ0.79</h2><p class="lead">腹水のセルブロックでは正確度0.88・精度0.89・特異度0.93・F1 0.85が首位で、感度0.81とAUROC 0.90は2位、κ0.79だった。なおこの課題のAUROCとAUPRCではMRAN（0.99）が本法を上回っている。</p><img src="assets/m14.jpg" alt="第14話"></section>
+  <section><h2>第15話　5つの先行法との比較：差は統計でも確認された</h2><p class="lead">比較対象はWSDL・CLAM・TOAD・MRAN・TransMILの5法である。一元配置ANOVAでは6指標すべてに有意差があり（特異度p=0.032、他はp=0.003以下）、Bonferroni補正つきの事後比較ではF1スコアで4法に有意に優位だった。Fisher正確検定でも4課題すべてで予測と悪性状態がp<0.001で相関した。</p><img src="assets/m15.jpg" alt="第15話"></section>
+  <section><h2>第16話　誤りの顔ぶれ：偽陽性は反応性中皮、偽陰性は壊死と少量</h2><p class="lead">病理医1人が不一致例を見直した。偽陰性の原因は癌細胞の広範な壊死4件・腫瘍が少量3件・アーチファクト2件・形態変化が微妙1件・見逃し1件。偽陽性の原因は反応性中皮細胞13件・アーチファクト11件・反応性炎症細胞や間質細胞4件だった。人間が迷う相手と似ている。</p><img src="assets/m16.jpg" alt="第16話"></section>
+  <section><h2>第17話　上位20%に悪性が集まる：腹水塗抹で約70%を捕捉</h2><p class="lead">累積ゲイン曲線では、腹水の塗抹で予測確率の上位約20%の中に悪性例の約70%が捕捉され、リフトは上位20%で3.2を超えた。胸水のセルブロックでもリフトのピークは2.5を超え、決定曲線の純利益も4課題で比較法を上回った。先に見るべき症例を前に並べる力である。</p><img src="assets/m17.jpg" alt="第17話"></section>
+  <section><h2>第18話　注意マップは、病理医の印と6〜7割重なる</h2><p class="lead">モデルの注意ヒートマップと病理医のアノテーションをピクセル単位で比べると、IoUは胸水塗抹0.61・胸水セルブロック0.71・腹水塗抹0.68・腹水セルブロック0.66だった。見る場所はおおむね合っているが、完全には重ならない。</p><img src="assets/m18.jpg" alt="第18話"></section>
+  <section><h2>第19話　速さ：1枚2分未満、圧縮は28:1と42:1</h2><p class="lead">1.1GBのスライド画像で特徴抽出101秒と推論0.6秒、低価格GPU（GTX 1080 Ti）でも1枚2分未満と著者らは述べる（病理医の手作業レビューは1枚少なくとも10分という著者らの記述との比較）。特徴への圧縮は塗抹で28:1（空間節約96%）、セルブロックで42:1（98%）だった。</p><img src="assets/m19.jpg" alt="第19話"></section>
+  <section><h2>第20話　部品の入れ替え実験でも、UNIが一番だった</h2><p class="lead">エンコーダだけを入れ替えた実験（アブレーション）では、胸水塗抹のAUROCがUNI 0.94・CTransPath 0.93・RetCCL 0.83で、UNIが4課題すべてで最良だった。この実験の値は本結果の表とは別集計である。</p><img src="assets/m20.jpg" alt="第20話"></section>
+  <section><h2>第21話　原発当てクイズの材料：悪性260例、6つの行き先</h2><p class="lead">原発巣の同定は、悪性268例から起源不明の8例を除いた260例で行った。内訳は気管支肺49・消化管65・婦人科67・乳房32・膵23・その他24で、起源は組織検査と必要に応じた免疫染色で確定済みである。性別情報も併用された。</p><img src="assets/m21.jpg" alt="第21話"></section>
+  <section><h2>第22話　原発当て：全体の正確度0.85、でもκは0.42</h2><p class="lead">全体では正確度0.85・特異度0.91・AUROC 0.81だが、κは0.42にとどまる。一番得意な気管支肺は正確度0.91・AUROC 0.94・κ0.71、乳房は特異度0.96、婦人科は正確度0.76、消化管は正確度0.72である。悪性当てほどの鮮やかさはない。</p><img src="assets/m22.jpg" alt="第22話"></section>
+  <section><h2>第23話　膵と「その他」は、1例も当てられなかった</h2><p class="lead">膵は正確度0.89と見えるが感度は0.00で、1例も当てられておらず、κは−0.02で統計的にも有意でなかった（p=0.180）。「その他」（肝細胞癌やリンパ腫など希少腫瘍の寄せ集め）も感度0.00だった。正確度の高さは「膵ではない」側の厚みに支えられた見かけである。</p><img src="assets/m23.jpg" alt="第23話"></section>
+  <section><h2>第24話　組織では99%でも、課題が違う。細胞診は単施設・外部検証前</h2><p class="lead">TCGAの組織スライド1,196枚（69施設）では全体の正確度99%・AUROC 100%・κ0.96と桁違いに高いが、これは組織という別の材料の別の課題である。細胞診の方はTSGH単施設のデータで、外部検証と前向き検証はこれから、というのが著者ら自身の位置付けである。</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <footer>漫画で読む最新論文 第66号。画像はChatGPTで生成し、全話を目視で検品した。論文の原文・図表は転載していない。</footer>
+</main>
+</body>
+</html>
