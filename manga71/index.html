@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>H&Eから遺伝子を読む：基盤モデルは汎がん437例でどこまで当たったか</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>H&Eから遺伝子を読む：基盤モデルは汎がん437例でどこまで当たったか</h1>
+  <p class="sub">大阪公立大学の実臨床コホート437人・26がん種で、臨床遺伝子パネルの結果を正解に、5つの病理基盤モデルのスライド埋め込みを微調整なしで比べた。Titanの中央値AUROCは0.77で最も安定し、パッチレベルのCLAMではAPC_SNV 0.916、KRAS_SNV 0.811まで上がった。ただしAPCは大腸癌だけに限ると0.714へ下がり、がん種交絡が全体値を膨らませていた。汎がん×基盤モデル×分子トリアージの単施設検証です（Genes 2026）。</p>
+  <div class="src"><strong>出典</strong>：Ma D, Nishikubo H, Sano T, Yashiro M. Pan-Cancer Prediction of Genomic Alterations from H&amp;E Whole-Slide Images in a Real-World Clinical Cohort. Genes. 2026;17(4):371. DOI: 10.3390/genes17040371（© The Author(s) 2026、CC BY 4.0、PMCID PMC13115582）。一次全文で全数字を検証した。論文の原文・図表は転載していない。著者らは利益相反なしと宣言し、データはプライバシー・倫理上の理由で非公開と明記されている。資金については、論文のFunding欄は「外部資金なし」とし、謝辞にJST SPRING（Grant Number JPMJSP2139）の支援が記されている。<br>
+<strong>注意</strong>：単施設・後ろ向きの437例で、外部検証はありません。エンドポイントは約1,023個と多く、3番目より先は陽性率20%未満のロングテールで、希少イベントの性能は不安定になりえます。APC_SNVの全体値0.916は、症例の78.4%が大腸癌である集団での値で、大腸癌だけでは0.714（95%CI 0.397〜1.000、テスト21例）でした。他の4モデルの中央値AUROCは論文本文に数値がなく、図からの読み取りはしていません。第2話の「4〜6週間」は論文序論の一般論で、本研究の測定ではありません。画像予測は分子検査の代替ではなく、著者らも役割をトリアージと優先順位付けに限っています。各話のタイル・棒の数と並びは模式表示で、正確なのは大きな数字ラベルの値と本文の数値です。</div>
+  <section><h2>第1話　H&Eの中に遺伝子が隠れているか</h2><p class="lead">H&Eの形態には、遺伝子変化と結びつく手がかりが埋もれている可能性がある。それを基盤モデルで読み取れるかを、実臨床のコホートで試した研究である。</p><img src="assets/m01.jpg" alt="第1話"></section>
+  <section><h2>第2話　パネル検査の重さ：時間・組織・費用</h2><p class="lead">遺伝子パネル検査は精密医療の要だが、十分な組織と質が要り、結果まで4〜6週間かかりうる（論文序論の一般論）。画像からの予備推定が、その待ち時間を埋める候補になる。</p><img src="assets/m02.jpg" alt="第2話"></section>
+  <section><h2>第3話　形態に痕跡が残る仕組み</h2><p class="lead">ドライバー変化は細胞構造、核形態、間質の組み立て、免疫環境を変えうる。形態と分子が無関係ではない、というのが予測の前提である。</p><img src="assets/m03.jpg" alt="第3話"></section>
+  <section><h2>第4話　実臨床で試す：26がん種の混在コホート</h2><p class="lead">従来研究は公開データ中心でがん種も課題も限られていた。本研究は病院の実臨床で集まった26がん種の混在コホートで基盤モデルを比べた。</p><img src="assets/m04.jpg" alt="第4話"></section>
+  <section><h2>第5話　533人から437人へ</h2><p class="lead">当初533人を集め、解釈可能なパネル結果と対応するH&E、主要な臨床情報がそろう例だけを残して、最終解析は437人になった。</p><img src="assets/m05.jpg" alt="第5話"></section>
+  <section><h2>第6話　外れた理由：血液腫瘍・低品質・対応付け不能</h2><p class="lead">血液悪性腫瘍、低品質・高度損傷のスライド、信頼できない／対応付けできないパネル結果、重複例が除外された。重複は最新の記録だけが残された。</p><img src="assets/m06.jpg" alt="第6話"></section>
+  <section><h2>第7話　がん種の内訳：膵癌が最多</h2><p class="lead">最多は膵癌87人、次いで大腸癌67人、婦人科癌45人、胆道癌40人で、その他が100人。典型的な実臨床の「汎がん＋ロングテール」の分布である。</p><img src="assets/m07.jpg" alt="第7話"></section>
+  <section><h2>第8話　残りのがん種：乳癌27・食道25・胃24・脳22</h2><p class="lead">乳癌27人、食道癌25人、胃癌24人、脳腫瘍22人が続き、残りはその他100人にまとめられる。</p><img src="assets/m08.jpg" alt="第8話"></section>
+  <section><h2>第9話　40倍でスキャン：0.25 µm/ピクセル</h2><p class="lead">スライドはLeica Aperio CS2で40倍、0.25 µm/ピクセルでスキャンされた。材料は手術検体と生検検体の両方である。</p><img src="assets/m09.jpg" alt="第9話"></section>
+  <section><h2>第10話　3つのパネルが混ざる：約70〜700遺伝子</h2><p class="lead">正解ラベルはFoundationOne、Guardant360、GeneMineTopという3種の臨床パネルから来ており、カバー範囲は約70〜700遺伝子と幅がある。実臨床そのままの混在である。</p><img src="assets/m10.jpg" alt="第10話"></section>
+  <section><h2>第11話　変化を3種に分ける：SNV・CNV・SV</h2><p class="lead">一塩基変異と短い挿入欠失をまとめたSNV、増幅・欠失のCNV、融合・再配列などのSVに分け、「遺伝子×変化種」を1つの問いとした。</p><img src="assets/m11.jpg" alt="第11話"></section>
+  <section><h2>第12話　約1,023個の問い</h2><p class="lead">組み合わせで作られた二値エンドポイントは約1,023個（例：TP53_SNV）。問いの数が非常に多いことが、この研究の難しさでもある。</p><img src="assets/m12.jpg" alt="第12話"></section>
+  <section><h2>第13話　頻度の高い変化</h2><p class="lead">上位はTP53_SNV、KRAS_SNV、APC_SNV、CDKN2A_CNV、CDKN2B_CNV、PIK3CA_SNV、MTAP_CNV、CDKN2A_SNV、SMAD4_SNV、ARID1A_SNVといった代表的なドライバー・腫瘍抑制変化だった。</p><img src="assets/m13.jpg" alt="第13話"></section>
+  <section><h2>第14話　ロングテール：3番目より先は陽性率20%未満</h2><p class="lead">頻度分布は強く偏り、3番目より先のエンドポイントは陽性率20%未満になった。実臨床の多課題モデルでは、クラス不均衡が常態である。</p><img src="assets/m14.jpg" alt="第14話"></section>
+  <section><h2>第15話　がん種で偏る：APCは大腸、KRASは膵・大腸</h2><p class="lead">TP53_SNVは広く分布する一方、KRAS_SNVは膵・大腸に、APC_SNVは主に大腸癌に、PIK3CA_SNVは婦人科・乳房に濃かった。この偏りが後の交絡の伏線になる。</p><img src="assets/m15.jpg" alt="第15話"></section>
+  <section><h2>第16話　パッチを整える：組織だけ残し、低品質を除く</h2><p class="lead">Tridentで組織領域だけを残し、ぼけ・折れ・ペン跡などの低品質パッチを除き、染色正規化を行ってから特徴抽出に入った。</p><img src="assets/m16.jpg" alt="第16話"></section>
+  <section><h2>第17話　5つの基盤モデル：事前学習の規模</h2><p class="lead">比べたのはFeather（24,000 WSI）、GigaPath（171,189）、Prism（587,196）、Chief（60,530）、Titan（335,645）。構造も入力解像度も異なる5モデルである。</p><img src="assets/m17.jpg" alt="第17話"></section>
+  <section><h2>第18話　微調整なしで使う</h2><p class="lead">基盤モデル自体は微調整せず、スライド埋め込みを取り出して、小さな下流分類器だけを学習させた。実臨床でまず試すには軽い方法である。</p><img src="assets/m18.jpg" alt="第18話"></section>
+  <section><h2>第19話　小さな分類器MLP：入力→512→1</h2><p class="lead">分類器は入力→512→1の2層MLPで、ドロップアウト0.3、最大40エポック、早期終了つき。不均衡には逆頻度重み付けで対処した。</p><img src="assets/m19.jpg" alt="第19話"></section>
+  <section><h2>第20話　上位8問で比べる：最低の陽性率9.3%</h2><p class="lead">ベンチマークは陽性率上位8エンドポイントで行い、選ばれた中で最も低い陽性率は9.3%だった。評価は層化3分割交差検証、主指標はAUROCである。</p><img src="assets/m20.jpg" alt="第20話"></section>
+  <section><h2>第21話　Titanが中央値AUROC 0.77で最も安定</h2><p class="lead">微調整なしのスライド埋め込みでは、Titanが中央値AUROC 0.77で最高かつ最も安定していた。他モデルはばらつきの程度が様々だった（本文に他モデルの中央値数値はない）。</p><img src="assets/m21.jpg" alt="第21話"></section>
+  <section><h2>第22話　パッチで深掘りCLAM：APC 0.916、KRAS 0.811</h2><p class="lead">最良のパッチ特徴でCLAMを学習すると、保持テストでAPC_SNVがAUROC 0.916、KRAS_SNVが0.811まで上がった。</p><img src="assets/m22.jpg" alt="第22話"></section>
+  <section><h2>第23話　大腸だけにすると0.714へ下がる：がん種交絡</h2><p class="lead">APC_SNV症例の78.4%は大腸癌だった。大腸癌だけ（テスト21例）に限るとAUROCは0.714（95%CI 0.397〜1.000）まで下がり、全体値はがん種を見分ける近道で膨らんでいたことが分かった。</p><img src="assets/m23.jpg" alt="第23話"></section>
+  <section><h2>第24話　役割はトリアージまで：金標準はシーケンス</h2><p class="lead">正しく当てた陽性例では注意パッチの96.4%が腫瘍部だったが、著者らの結論は明確である。役割は分子検査のトリアージと優先順位付けまでで、金標準はシーケンスであり、単施設・後ろ向きの本研究には前向き多施設検証が要る。</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <footer>漫画で読む最新論文 第71号。画像はChatGPTで生成し、全話を目視で検品した。論文の原文・図表は転載していない。</footer>
+</main>
+</body>
+</html>
