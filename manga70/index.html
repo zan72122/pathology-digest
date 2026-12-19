@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尿細胞診にAIが付くと、感度は上がり、特異度は下がった</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>尿細胞診にAIが付くと、感度は上がり、特異度は下がった</h1>
+  <p class="sub">尿細胞診200枚を、顕微鏡と、AI支援デジタル細胞診システムAIxURO（2種類のスキャナ）で読み比べた。専門家の合意診断を正解にすると、AI支援は感度を79.3%から85.0%／88.3%へ上げ、レビュー時間の中央値を104秒から26秒／29秒へ縮めた。代償に特異度は94.3%から85.7%／82.3%へ下がり、正確度はほぼ互角だった。生検を正解にした検証でも、感度と陰性的中率はAI支援が高かった。尿細胞診×AI支援の単施設検証です（Cancer Cytopathology 2026）。</p>
+  <div class="src"><strong>出典</strong>：Lajara S, Cuda J, Geisler DL, Staniszewski C, Yang WL, Atkison K, Lin CY, Shao G, Liu TJ, Crothers B, Dhir R, Khader SN. Enhancing urothelial carcinoma diagnosis with artificial intelligence-integrated urine cytology: Biopsy-validated accuracy and efficiency gain. Cancer Cytopathology. 2026;134(6):e70110. DOI: 10.1002/cncy.70110（© The Author(s) 2026、CC BY 4.0、PMCID PMC13181225）。一次全文で全数字を検証した。論文の原文・図表は転載していない。研究はAIxUROの開発元であるAIxMed, Inc が全額スポンサーし、著者のうち6人（Yang・Atkison・Lin・Shao・Liu・Crothers）は同社の従業員で、YangとLinは同社株を保有し、Liuは同社からの旅費支援と特許を持つと論文に明記されている。UPMCの検査室はアルゴリズムの学習・開発には参加していない。<br>
+<strong>注意</strong>：単施設・後ろ向き・非連続的に選ばれた200枚で、読み手は3人だけです。正解は専門家2人の合意診断で、2人が一致しなかった難しい症例と、記録診断と食い違った症例は正解作りの段階で除外されています。生検を正解にした解析は尿採取から3か月以内の72件に限られ、生検の陰性側は18件と小さく、特異度は3法とも50〜59%台でした。血尿の16件は事後的な探索的解析で、著者らも仮説生成的としています。読み手に渡された臨床情報は年齢と性別だけで、通常の細胞検査士→病理医のワークフローとも条件が違います。第3話の人手不足の数字と、序論の先行研究の値は、本研究の測定ではなく論文が引く引用知見です。各話の細胞・タイル・棒の数と並びは模式表示で、正確なのは大きな数字ラベルの値と本文の数値です。</div>
+  <section><h2>第1話　尿の中の癌細胞を探す</h2><p class="lead">尿細胞診は非侵襲的に高グレード尿路上皮癌を探す検査である。ただし読みには専門家の目と時間が要る。</p><img src="assets/m01.jpg" alt="第1話"></section>
+  <section><h2>第2話　読みの難しさ：変性とアーチファクト</h2><p class="lead">細胞の変性、アーチファクト、検体の質、形態の幅広さが解釈に主観を入れ、特に異型のカテゴリで読み手の判断が割れる。</p><img src="assets/m02.jpg" alt="第2話"></section>
+  <section><h2>第3話　人手が足りない（引用）</h2><p class="lead">米国の検査室では細胞検査士と病理医の不足が続き、全国調査では検査室の70〜85%超が不足を報告している（論文が引く引用知見）。</p><img src="assets/m03.jpg" alt="第3話"></section>
+  <section><h2>第4話　パリシステムの4つの箱</h2><p class="lead">報告はパリシステム（TPS 2.0）の4カテゴリ、NHGUC（陰性）・AUC（異型）・SHGUC（高グレード疑い）・HGUC（高グレード癌）で行う。</p><img src="assets/m04.jpg" alt="第4話"></section>
+  <section><h2>第5話　200枚を集める：2019〜2023年</h2><p class="lead">対象はUPMCで2019〜2023年に採取された排尿尿のThinPrepスライド200枚。後ろ向きに、連続ではない選び方で集められた。</p><img src="assets/m05.jpg" alt="第5話"></section>
+  <section><h2>第6話　誰の尿か：血尿・感染・既往・症状</h2><p class="lead">検体は泌尿器科の患者のもので、受診のきっかけは原因不明の血尿、尿路感染、尿路上皮癌の既往、腫瘍を示唆する症状だった。</p><img src="assets/m06.jpg" alt="第6話"></section>
+  <section><h2>第7話　正解の作り方：合意できなかった例は外れる</h2><p class="lead">正解は、認定細胞病理医2人が独立に読んで合意した診断である。2人が不一致のスライドと、記録診断と食い違ったスライドは除外された。</p><img src="assets/m07.jpg" alt="第7話"></section>
+  <section><h2>第8話　正解の内訳：NHGUC 100件、陽性側100件</h2><p class="lead">合意診断の内訳はNHGUC 100件・AUC 35件・SHGUC 32件・HGUC 33件で、陰性側とAUC以上がちょうど100件ずつになる構成である。</p><img src="assets/m08.jpg" alt="第8話"></section>
+  <section><h2>第9話　40倍で3層撮る：Zスタックと焦点合成</h2><p class="lead">スライドは2種類のスキャナで40倍撮影され、最適焦点の前後を含む3層の画像を重ねて（焦点合成）1枚の全体像にした。</p><img src="assets/m09.jpg" alt="第9話"></section>
+  <section><h2>第10話　AIが候補細胞に印を付ける</h2><p class="lead">AIxUROは異常細胞を高リスク（suspicious）と低リスク（atypical）に分けて印を付け、各群の数と、核/細胞質比の中央値と核サイズを表示する。</p><img src="assets/m10.jpg" alt="第10話"></section>
+  <section><h2>第11話　AIは診断しない：最後は人が決める</h2><p class="lead">AIの分類はTPSカテゴリそのものではなく、候補を示す確率的な指標である。サムネイルから該当場所へ移動し、最終のカテゴリ付けは人が行う。</p><img src="assets/m11.jpg" alt="第11話"></section>
+  <section><h2>第12話　3つの読み方を比べる：読み手3人・600読み</h2><p class="lead">読み手3人（細胞病理医1人・細胞検査士2人）が、顕微鏡、AIS-1のAI支援、AIS-2のAI支援の3条件を、2週間の間隔を空けて独立に読んだ。読みは合計600件。</p><img src="assets/m12.jpg" alt="第12話"></section>
+  <section><h2>第13話　二値に分ける：NHGUCだけを陰性に</h2><p class="lead">主解析ではNHGUCを陰性、AUC・SHGUC・HGUCをまとめて陽性（AUC以上）とし、100件対100件で二値の性能を比べた。</p><img src="assets/m13.jpg" alt="第13話"></section>
+  <section><h2>第14話　陰性の一致は、AIで下がった</h2><p class="lead">合意NHGUCに対する一致は、顕微鏡94.3%に対してAIS-1 85.7%・AIS-2 82.3%と、AI支援の方が低かった。</p><img src="assets/m14.jpg" alt="第14話"></section>
+  <section><h2>第15話　異型AUCは、もともと割れる</h2><p class="lead">合意AUCに対する一致は顕微鏡でも48.6%しかなく、AI支援では45.7%・42.9%だった。AUCはどの読み方でも半分程度しか合わないカテゴリである。</p><img src="assets/m15.jpg" alt="第15話"></section>
+  <section><h2>第16話　高グレード側の顔：スキャナで違う</h2><p class="lead">SHGUCの一致は顕微鏡34.4%・AIS-2 34.4%と同値で、HGUCは顕微鏡72.7%・AIS-2 72.7%に対しAIS-1は61.6%と低めだった。</p><img src="assets/m16.jpg" alt="第16話"></section>
+  <section><h2>第17話　「陰性」と読んでしまった読みが減る</h2><p class="lead">合意SHGUCをNHGUCと読んだ読みは顕微鏡12件からAI支援で1件／2件へ、合意HGUCでは4件から1件／0件へ減った。これが感度上昇の正体である。</p><img src="assets/m17.jpg" alt="第17話"></section>
+  <section><h2>第18話　感度とNPVは上がる</h2><p class="lead">二値の主結果では、感度は顕微鏡79.3%からAIS-1 85.0%・AIS-2 88.3%へ、NPVは82.0%から85.1%・87.6%へ上がった。</p><img src="assets/m18.jpg" alt="第18話"></section>
+  <section><h2>第19話　代償は特異度とPPV、正確度は互角</h2><p class="lead">特異度は94.3%から85.7%・82.3%へ、PPVは93.3%から85.6%・83.3%へ下がった。正確度は86.8%対85.3%・85.3%でほぼ互角であり、感度と特異度のトレードオフである。</p><img src="assets/m19.jpg" alt="第19話"></section>
+  <section><h2>第20話　なぜ特異度が下がるか：格上げが増える</h2><p class="lead">合意NHGUCをAUCへ格上げした読みは、顕微鏡15件からAIS-1 41件・AIS-2 49件へ増えた。候補細胞を先に示されることで、境界例を陽性側へ倒す読みが増える。</p><img src="assets/m20.jpg" alt="第20話"></section>
+  <section><h2>第21話　時間は約4分の1に：104秒→26秒／29秒</h2><p class="lead">レビュー時間の中央値は顕微鏡104秒に対し、AIS-1 26秒（−75.0%）・AIS-2 29秒（−72.1%）だった（いずれもp&lt;0.0001）。</p><img src="assets/m21.jpg" alt="第21話"></section>
+  <section><h2>第22話　陽性例でも陰性例でも速い</h2><p class="lead">AUC以上の症例では116秒から40秒へ、NHGUC症例では90秒から20秒／25秒へと、どちらの群でも中央値は大きく縮んだ。</p><img src="assets/m22.jpg" alt="第22話"></section>
+  <section><h2>第23話　生検で確かめる：感度とNPVは、ここでもAIが高い</h2><p class="lead">生検報告があったのは98件（49%）で、3か月以内の72件に限ると、生検を正解にした感度は顕微鏡84.6%に対し92.0%・93.2%、NPVは56.1%に対し69.8%・71.1%、正確度は78.2%に対し82.9%・82.4%だった。ただし特異度は3法とも59.3%・55.6%・50.0%と低く、陰性側は18件だけである。</p><img src="assets/m23.jpg" alt="第23話"></section>
+  <section><h2>第24話　血尿16件では全指標が上向き。でも、課題は残る</h2><p class="lead">生検相関のある血尿16件では、感度が90.0%から96.7%・100.0%へ上がり特異度は同値だったが、16件だけの探索的解析である。単施設・読み手3人・合意できなかった症例の除外・メーカー資金という条件のもとで、著者らはより大きな前向き検証を続けている。</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <footer>漫画で読む最新論文 第70号。画像はChatGPTで生成し、全話を目視で検品した。論文の原文・図表は転載していない。</footer>
+</main>
+</body>
+</html>
