@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIが染色を先に発注する：乳腺生検のバイオマーカーTATは約30%短くなった</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>AIが染色を先に発注する：乳腺生検のバイオマーカーTATは約30%短くなった</h1>
+  <p class="sub">ベルギー・アントワープの病理検査室で、乳腺コア針生検のH&E画像をAI（IBEX Breast）が浸潤癌の可能性で3分類し、「高確率」の症例では病理医の初回読影を待たずにLISがER・PR・HER2・Ki-67を自動発注する仕組みを実臨床に導入した実装研究です。染色完了までの時間は 33.91時間から 23.68時間へ、報告書での報告までは 3.06日から 2.19日へ、いずれも約30%短縮し、AIが引き起こした不要な染色は0件でした。乳腺病理×AIワークフロー×ターンアラウンドの研究です（Histopathology 2026）。</p>
+  <div class="src"><strong>出典</strong>：Deman F, Broeckx G, Degotte Q, et al. Optimizing breast core needle biopsy biomarker throughput using an AI-based workflow. Histopathology. 2026;89(3):495-503. DOI: 10.1111/his.70181（© 2026 John Wiley &amp; Sons Ltd. 2026年5月20日オンライン公開。PMID 42163037、PMCID PMC13441346）。一次全文（PMC全文）で全数字を検証した。論文の原文・図表は転載していない。資金はない。著者らは本研究に関連する利益相反はないと報告している。後ろ向き・匿名化データのため同意要件は免除された。<br>
+<strong>注意</strong>：単施設・後ろ向きの前後比較で、ランダム化はなく、因果の断定には限界があります。病理医4人中3人がパートタイムで勤務前日の午後に症例を受け取る施設構造のため、自動発注による時間節約が大きく出やすい条件でした。成功は自施設開発の独自LISに強く依存し、著者ら自身が「一般化可能な解ではなく上限の例示」と位置づけています。他施設での外部検証と費用対効果の評価はまだありません。本文は「自動ワークフローが実行されなかったのは27%（n=53）」と書きますが、Figure 4 の内訳（病理医が速かった11件・中確率31件・低確率2件・LISのバグ2件）は合計46件で、論文内に説明はありません。本ページでは内訳の数値を使いました。AIの性能指標の実数値（感度・特異度など）は補足資料 Table S1 にのみあり対象期間の表記も本文とずれるため、使っていません。ベンチマークの中央値 約31時間は論文が引用した値で、本研究の測定ではありません。要旨の導入前期間の表記は本文・方法と食い違うため本文を採用しました。各話の時計・カレンダー・トレイは模式表示です（正確な値はラベルと本文）。</div>
+<section><h2>第1話　バイオマーカーの遅れが治療を待たせる</h2><p class="lead">乳腺コア針生検のバイオマーカー（ER・PR・HER2・Ki-67）は治療選択に必須。遅れは患者の不安とケア経路に影響する（引用）。施設間ベンチマークの中央値は約31時間（引用値）。</p><img src="assets/m01.jpg" alt="第1話"></section>
+<section><h2>第2話　従来の順番は病理医が読んでから発注</h2><p class="lead">従来は病理医の初回読影が先で、その後にバイオマーカーを発注する。AIの多くは診断支援で、ワークフローの再設計は少ない。</p><img src="assets/m02.jpg" alt="第2話"></section>
+<section><h2>第3話　AIをワークフローのエンジンにする</h2><p class="lead">AI出力をLISに組み込み、高確率なら初回読影を待たずに自動発注する。AIを診断支援でなくワークフローのエンジンにする、実臨床での初実証（著者ら）。</p><img src="assets/m03.jpg" alt="第3話"></section>
+<section><h2>第4話　舞台はアントワープの高ボリューム検査室</h2><p class="lead">ベルギー・アントワープ ZAS。非大学・高ボリュームの病理検査室。乳腺病理医 4人。後ろ向き・単施設の実装研究（2024年12月〜2025年11月）。</p><img src="assets/m04.jpg" alt="第4話"></section>
+<section><h2>第5話　AIは浸潤癌の可能性を3色に分ける</h2><p class="lead">IBEX Breast がH&E画像から浸潤癌の可能性を判定し、低・中・高の3分類に分ける。</p><img src="assets/m05.jpg" alt="第5話"></section>
+<section><h2>第6話　閾値は1,800枚で較正された</h2><p class="lead">多施設 1,800 WSI で閾値を較正。高確率の陽性的中率 97.28%、低確率側の陰性的中率 99.76%。中確率は 9.48% に抑え、高確率の感度が低めなのは意図的設計。</p><img src="assets/m06.jpg" alt="第6話"></section>
+<section><h2>第7話　結果は .json でLISへ流れる</h2><p class="lead">AI結果は構造化 .json ファイルで自施設開発の独自LISへ取り込まれ、ワークリストに表示される。</p><img src="assets/m07.jpg" alt="第7話"></section>
+<section><h2>第8話　高確率なら4染色が自動で走る</h2><p class="lead">高確率なら標準パネル（ER・PR・HER2・Ki-67）を病理医の確認を待たずに自動発注。低・中は従来どおり病理医が読影後に発注。</p><img src="assets/m08.jpg" alt="第8話"></section>
+<section><h2>第9話　複数生検では最高スコアの1つだけ</h2><p class="lead">同一患者の複数生検は最高スコアの1生検だけ発注する。スコアはモデルの確信度で、腫瘍量や代表性ではない。</p><img src="assets/m09.jpg" alt="第9話"></section>
+<section><h2>第10話　本番前に全経路をテストした</h2><p class="lead">導入前に全ICT経路（AI出力→.json→LIS認識→自動発注）をテスト環境で検証した。運用の信頼性と患者安全のため。</p><img src="assets/m10.jpg" alt="第10話"></section>
+<section><h2>第11話　時間の物差しは2つ</h2><p class="lead">TATtech＝割当からIHC染色の技術的完了まで（時間）。TATclin＝割当から報告書での報告まで（日）。LISから後ろ向きに抽出し、Mann–Whitney U検定。</p><img src="assets/m11.jpg" alt="第11話"></section>
+<section><h2>第12話　最後は必ず病理医が見る</h2><p class="lead">全バイオマーカー結果は最終的に病理医がレビューする。AI発注例は最終診断との整合を後ろ向きに確認し、不要だった染色がないか記録する。</p><img src="assets/m12.jpg" alt="第12話"></section>
+<section><h2>第13話　導入の境目は2025年6月</h2><p class="lead">導入前 2024年12月〜2025年5月、導入後 2025年6月〜11月。前年同時期とも比較して季節効果を確認し、導入後6か月を通じて短縮が持続した。</p><img src="assets/m13.jpg" alt="第13話"></section>
+<section><h2>第14話　染色完了は33.91時間から23.68時間へ</h2><p class="lead">TATtech は導入前 33.91時間（n=216）から導入後 23.68時間（n=198）へ。約30%短縮、p&lt;0.01。</p><img src="assets/m14.jpg" alt="第14話"></section>
+<section><h2>第15話　四半期でも導入前は変わらず導入後だけ下がる</h2><p class="lead">Q1 2025 32.74時間、Q2 2025 33.79時間（導入前同士は p=0.48）。Q3 2025（導入後）23.08時間。Q3 2024 は 32.64時間。</p><img src="assets/m15.jpg" alt="第15話"></section>
+<section><h2>第16話　報告までは3.06日から2.19日へ</h2><p class="lead">TATclin は導入前 3.06日（n=216）から導入後 2.19日（n=198）へ。約1営業日・約30%短縮、p&lt;0.01。技術的な速さが臨床報告の速さに届いた。</p><img src="assets/m16.jpg" alt="第16話"></section>
+<section><h2>第17話　臨床時間の四半期と前年のばらつき</h2><p class="lead">Q1 2025 2.99日、Q2 2025 2.80日、Q3 2025（導入後）2.36日。Q3 2024 は 4.05日で、ばらつきが大きい。</p><img src="assets/m17.jpg" alt="第17話"></section>
+<section><h2>第18話　浸潤癌33件は自動発注されなかった</h2><p class="lead">自動発注されなかった浸潤癌は 33件（中確率 31件・低確率 2件）。全例が通常ワークフローで適切に対応された。不要な検査回避と安全を最大感度より優先する設計。</p><img src="assets/m18.jpg" alt="第18話"></section>
+<section><h2>第19話　低確率の2件は目立たない癌だった</h2><p class="lead">1件は非常に目立たない小葉癌（最高確率タイル内には存在していた）。1件はDCIS背景の微小浸潤巣（AIは認識していた）。</p><img src="assets/m19.jpg" alt="第19話"></section>
+<section><h2>第20話　緊急例では病理医の方が速かった</h2><p class="lead">病理医がAIより速かったのは 11件。AI解析はH&E準備後 30〜40分かかり、緊急例では病理医はAIを待たなかった。</p><img src="assets/m20.jpg" alt="第20話"></section>
+<section><h2>第21話　サーバーとLISのバグも起きた</h2><p class="lead">LISコードのバグで発注が実行されなかった 2件。サーバー更新後の再起動失敗で解析されなかった例も 2件あった。外れ値の多くはこうした理由。</p><img src="assets/m21.jpg" alt="第21話"></section>
+<section><h2>第22話　不要な染色はゼロだった</h2><p class="lead">AIが引き起こした不要なIHC染色は 0件。高確率の自動発注は全例で後に診断が確認され、診断の質は損なわれなかった。</p><img src="assets/m22.jpg" alt="第22話"></section>
+<section><h2>第23話　効きやすい施設条件があった</h2><p class="lead">病理医4人中3人がパートタイム（80%または60%）で、勤務前日の午後に症例を受け取る構造。自動発注の時間節約が大きく出やすい条件。他の変更はなかったと著者ら（人員・プロトコル・勤務時間は不変）。</p><img src="assets/m23.jpg" alt="第23話"></section>
+<section><h2>第24話　結論は速さと引き換え条件</h2><p class="lead">成功は自施設開発の柔軟な独自LISに強く依存し、一般化でなく上限の例示（著者ら）。外部検証はこれからで、費用対効果は未評価。資金なし・利益相反なし。結論：LISに組み込んだAI自動発注でバイオマーカーTATが約30%短縮し、不要な染色はなかった。</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <footer>漫画で読む最新論文 第81号。画像はChatGPTで生成し、全話を目視で検品した。論文の原文・図表は転載していない。</footer>
+</main>
+</body>
+</html>
