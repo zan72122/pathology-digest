@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>連続値は合うのに線で割れる：PD-L1 AIスコアリングは1%で特異度4.8%・50%で感度48.7%</title>
+<style>
+  body { margin:0; font-family:"Hiragino Sans","Noto Sans JP",sans-serif; background:#f7f4ee; color:#222; }
+  main { max-width:860px; margin:0 auto; padding:20px 14px 60px; }
+  h1 { font-size:26px; line-height:1.4; margin:10px 0 6px; }
+  .sub { color:#555; font-size:14px; line-height:1.7; margin-bottom:8px; }
+  .src { background:#fff; border:1px solid #ddd; border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.8; color:#444; margin:14px 0 26px; }
+  section { margin:0 0 34px; }
+  h2 { font-size:19px; margin:0 0 4px; padding-left:10px; border-left:6px solid #2e7d6b; line-height:1.4; }
+  .lead { font-size:14px; color:#555; margin:0 0 8px; line-height:1.7; }
+  img { width:100%; height:auto; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.12); background:#fff; }
+  footer { font-size:12px; color:#777; line-height:1.8; border-top:1px solid #ddd; padding-top:14px; }
+  a { color:#1a5fb4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>連続値は合うのに線で割れる：PD-L1 AIスコアリングは1%で特異度4.8%・50%で感度48.7%</h1>
+  <p class="sub">中国の38病院が同じデジタルスライド9枚を読み、人のPD-L1（TPS）評価の一致を測り、同じ施設群とは別に、中国医科大学附属第一医院のNSCLC 280例でNMPA承認AI（SP263用）のスコアリングを病理医合意と比べた研究です。人の連続値の一致は高く（正解とのICC 0.996）見えましたが、9枚だけのパネルの話です。AIは連続値ではICC 0.83でも区分ではκ 0.667止まりで、本来用途のSP263では1%線の特異度が4.8%（正解陰性21例中20例を陽性に）、適応外の22C3では50%線の感度が48.7%でした。境界域だけを見直す安全策も、AI側の帯では不一致の32.9%しか捕まえられません。肺病理×コンパニオン診断IHCのAI検証の研究です（Annals of Medicine 2026）。</p>
+  <div class="src"><strong>出典</strong>：Han F, Xu S, Lv X, Wang J, Wang L. Multi-center pathologist consistency and single-center validation of AI-assisted PD-L1 scoring in NSCLC. Annals of Medicine. 2026;58(1):2775171. DOI: 10.1080/07853890.2026.2775171（© 2026 The Author(s)、CC BY 4.0。2026年12月11日オンライン公開。PMID 43177711、PMCID PMC13872703）。一次全文（PMC全文）で全数字を検証した。論文の原文・図表は転載していない。資金は遼寧省自然科学基金（2024-MS-058）。利益相反はない（AI提供企業・スキャナメーカーとの関係もないと明記）。倫理承認は中国医科大学附属第一医院の倫理委員会（No.2025-961）で、後ろ向き研究のため同意は免除された。著者らは原稿の言語編集にChatGPTを使用したと申告している。<br>
+<strong>注意</strong>：AI検証は単施設のみで、他施設・他スキャナ・他染色バッチでの外部検証はありません。多施設の人の評価はWSI 9枚（クローンあたり3枚）だけで、合格率や一致度は記述的な値です。AIシステム（dInsight P）の承認はSP263のみで、22C3の結果は適応外の探索的解析です。クローン・染色プラットフォーム・承認領域は切り分けられず、アッセイ差を抗体の生物学に帰属できません。正解は病理医の合意であり真値ではなく、裁定前の個人スコアは残っていないためコホート2での人の一致は測れていません。誤り原因の帰属は、限定的に盲検化された事後判断で、帰属自体の信頼性は測定されていません。決定曲線分析は治療・追跡データのないシミュレーションで、境界域レビューは無誤りを前提とした上限値です。SP263の1%線の特異度は分母21例の値で信頼区間が広く、大きさはより大きな系列での確認が必要です。各話のタイル・バー・点の並びは模式表示です（正確な値はラベルと本文）。κの字形は生成画の字体では「k」に近く見える箇所があります。</div>
+<section><h2>第1話　1%と50%の線が治療を分ける</h2><p class="lead">PD-L1 TPS＝染まる腫瘍細胞の割合。線は TPS 1% と 50%で、この線で免疫療法の層別が変わる。</p><img src="assets/m01.jpg" alt="第1話"></section>
+<section><h2>第2話　クローンは互換ではなく、読みは主観的</h2><p class="lead">クローンは概ね調和するが完全には互換でない。薄い染色・低発現・入り組んだ環境で読みが割れる。</p><img src="assets/m02.jpg" alt="第2話"></section>
+<section><h2>第3話　研究は2つの別々の部品</h2><p class="lead">部品1＝38病院・9枚で人の一致を測る。部品2＝単施設280例でAIを検証する。2つは別の研究。</p><img src="assets/m03.jpg" alt="第3話"></section>
+<section><h2>第4話　9枚のパネルと5人の正解</h2><p class="lead">デジタルスライド9枚＝クローンごとに3枚。正解＝認定病理医5人の合意。38病院は正解を知らずに盲検で読み、合格＝3例中2例以上が正解と一致。</p><img src="assets/m04.jpg" alt="第4話"></section>
+<section><h2>第5話　集まった38病院</h2><p class="lead">Grade A三次 84.2%（32/38）、公立 92.1%、総合 92.1%。</p><img src="assets/m05.jpg" alt="第5話"></section>
+<section><h2>第6話　人の合格率は92.1%</h2><p class="lead">全体の合格率 92.1%（105/114）。22C3 86.84%、SP263 100%、E1L3N 89.47%。ただし9枚だけの記述的結果。</p><img src="assets/m06.jpg" alt="第6話"></section>
+<section><h2>第7話　難しいのは陰性と低発現の境目</h2><p class="lead">症例4と9（高発現）は区分の正確度 100%と97.4%。症例2は68.42%・症例7は18.42%。区分の正確度は連続値を9例中8例で上回り、連続値の正確度は症例4・9以外で70%未満。</p><img src="assets/m07.jpg" alt="第7話"></section>
+<section><h2>第8話　ICC 0.996の落とし穴</h2><p class="lead">33病院の正解との一致 ICC 0.996、施設間 ICC 0.881。ただし幅が広い9例ではICCは高く出て、境界での重大な誤りは隠れうる。区分のκは最高帯11病院・弱い帯4病院。</p><img src="assets/m08.jpg" alt="第8話"></section>
+<section><h2>第9話　9枚でのAIパイロット</h2><p class="lead">AIと正解の一致 ICC 0.79（全体）。E1L3N 0.99、22C3 0.59（有意でない）、SP263 0.73（有意でない）。各群わずか3枚。</p><img src="assets/m09.jpg" alt="第9話"></section>
+<section><h2>第10話　単施設280例の材料</h2><p class="lead">NSCLC 280例（2021〜2025年・後ろ向き）。生検215例・切除65例、22C3 157例・SP263 123例。条件＝生存腫瘍細胞100個以上、細胞診検体は除外。</p><img src="assets/m10.jpg" alt="第10話"></section>
+<section><h2>第11話　AIはSP263専用で、中身は非公開</h2><p class="lead">dInsight P＝NMPA承認はSP263のTPS解析のみ。22C3への使用は適応外の探索的解析。内部構造・学習データは非公開で、自施設の症例が学習に使われたかは不明。</p><img src="assets/m11.jpg" alt="第11話"></section>
+<section><h2>第12話　正解は合意で、真値ではない</h2><p class="lead">上級病理医2人が独立に評価し3人目が裁定。裁定前の個人スコアは残っておらず人の一致は測れない。合意は真値ではない（特に線の近く）。</p><img src="assets/m12.jpg" alt="第12話"></section>
+<section><h2>第13話　連続値は合うのに区分は合わない</h2><p class="lead">連続TPSの一致 ICC 0.83。区分の一致は二次重みκ 0.667・重みなしκ 0.52。SP263のICC 0.90 vs 22C3 0.79、区分のκは両群ほぼ同じ（0.641と0.657）。</p><img src="assets/m13.jpg" alt="第13話"></section>
+<section><h2>第14話　釣り合わせても数字は動かない</h2><p class="lead">PSM後は220例（110対110）。共変量は釣り合った（最大SMD 0.079）が、ICC 0.83・二次重みκ 0.670 と不変。測っていない要因（プラットフォーム・前分析・バッチ）は調整できない。</p><img src="assets/m14.jpg" alt="第14話"></section>
+<section><h2>第15話　一致は71.07%、割れるのは両端</h2><p class="lead">AIと人の一致 71.07%（199/280）。22C3 66.88% vs SP263 76.42%。不一致は <1% と ≥50% の両端に集中。</p><img src="assets/m15.jpg" alt="第15話"></section>
+<section><h2>第16話　アッセイで割れ方が正反対</h2><p class="lead">SP263：<1%で不一致95.2%（20/21）、1〜49%は2/67のみ、≥50%は20.0%。22C3：≥50%で51.3%（20/39）、<1%は26.0%、1〜49%は27.9%。SP263ではAIが真の陰性を陽性へ寄せていた。</p><img src="assets/m16.jpg" alt="第16話"></section>
+<section><h2>第17話　1%線・全体の成績</h2><p class="lead">TPS 1%の線（全体280例）で感度 91.4%、特異度 53.5%、正確度 81.8%、誤分類率 18.2%。</p><img src="assets/m17.jpg" alt="第17話"></section>
+<section><h2>第18話　1%線・SP263では陰性が守れない</h2><p class="lead">SP263（本来用途）1%線の特異度 4.8%。正解陰性21例中20例をAIが陽性に。AI値の中央値 4.73%（範囲は最大で差 +16.8ポイント）で、丸め誤差ではない上方への格上げ。ただし分母は21例で区間は広い。</p><img src="assets/m18.jpg" alt="第18話"></section>
+<section><h2>第19話　50%線・22C3では高発現を取りこぼす</h2><p class="lead">TPS 50%の線（全体）感度 63.5%・特異度 98.1%・誤分類率 11.1%。22C3では感度 48.7%、正解高発現39例中20例がAIで50%未満へ格下げ。</p><img src="assets/m19.jpg" alt="第19話"></section>
+<section><h2>第20話　境界域レビューでは捕まえきれない</h2><p class="lead">病理医側の帯（0〜2%と48〜52%）＝280例中118例（42.1%）で不一致82件中53件（64.6%）を捕捉。AI側の帯＝71例（25.4%）で捕捉は27件（32.9%）だけ。現場で使えるのはAI側の帯で、境界域だけのレビューは十分な安全策にならない。</p><img src="assets/m20.jpg" alt="第20話"></section>
+<section><h2>第21話　決定曲線：50%では働き、1%では全員陽性とほぼ同じ</h2><p class="lead">50%線：AIトリアージは SP263で閾値確率7.4%超・22C3で14.8%超から全員陽性を上回る。1%線（SP263）：AIと全員陽性はほぼ区別できず（偽陽性20対21）。境界域レビューはSP263で11/123例（8.9%）・偽陽性20→15、22C3では窓が77/157例（49.0%）を覆い仕事量の利点が消える。これは治療データのないシミュレーション。</p><img src="assets/m21.jpg" alt="第21話"></section>
+<section><h2>第22話　誤りの原因は「腫瘍の見分け」が85.2%</h2><p class="lead">帰属は81例に142件（複数可）。腫瘍同定の誤り 85.2%（69/81）、腫瘍を非腫瘍と誤る 56.8%・非腫瘍を腫瘍と誤る 30.9%、細胞分類の誤り 34.6%、技術的問題 43.2%、検体品質 12.3%。帰属は限定的盲検の事後判断で、帰属自体の信頼性は未測定。</p><img src="assets/m22.jpg" alt="第22話"></section>
+<section><h2>第23話　誤りの型はアッセイで逆向き</h2><p class="lead">腫瘍→非腫瘍は 22C3の誤りの71.2% vs SP263 31.0%。非腫瘍→腫瘍は SP263 58.6% vs 22C3 15.4%。陽性→陰性の誤り15件中12件は22C3。技術的問題は SP263 58.6% vs 22C3 34.6%。ただしこれは共起の観察で機序の証明ではなく、クローン・プラットフォーム・承認領域は切り分けられない。</p><img src="assets/m23.jpg" alt="第23話"></section>
+<section><h2>第24話　切除で割れやすく、結論は「人が確かめる」</h2><p class="lead">不一致は切除 40.0%（26/65） vs 生検 25.6%（55/215）、調整オッズ比 3.10（p=0.001）。発現区分では <1% 46.5%・1〜49% 15.6%・≥50% 36.5%。アッセイの差は調整後に有意でない（OR 0.59、p=0.080）。限界：AI検証は単施設・外部検証なし、パネルは9枚のみ、AIの中身は非公開、治療転帰は未測定。結論：AIのTPSは治療に使う前に病理医が確認する。アッセイごとの較正と多施設の前向き検証が先。</p><img src="assets/m24.jpg" alt="第24話"></section>
+  <footer>漫画で読む最新論文 第79号。画像はChatGPTで生成し、全話を目視で検品した。論文の原文・図表は転載していない。</footer>
+</main>
+</body>
+</html>
